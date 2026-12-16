@@ -11,9 +11,10 @@ Use an authorized environment with Python 3.11, NumPy and an authenticated GitHu
 ```bash
 bash scripts/fetch.sh
 python -m p3.cohort
+python -m p3.splits
 ```
 
-The private **inputs-v1** release contains all 9,703 target episodes, their visit context and the decoded historical P4C reference posterior. Patient timelines remain sensitive after replacing identifiers. Keep the repository private. Do not mirror, fork, send records to an API, or upload to external trackers, file stores or model hubs.
+The separate **assessment-v1** release provides the calibration observations. Read the [data contract](docs/DATA.md) and [operations runbook](docs/OPERATIONS.md). The private **inputs-v1** release contains all 9,703 target episodes, their visit context and the decoded historical P4C reference posterior. Patient timelines remain sensitive after replacing identifiers. Keep the repository private. Do not mirror, fork, send records to an API, or upload to external trackers, file stores or model hubs.
 
 ## Status
 

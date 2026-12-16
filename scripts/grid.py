@@ -6,6 +6,9 @@ cfg=json.loads((root/'config/experiment.json').read_text())
 stage,kind=sys.argv[1:3]
 if not re.fullmatch('[a-z][a-z0-9-]{1,60}',stage): raise ValueError(stage)
 if kind=='smoke': jobs=[dict(seed=i,checkpoint=False) for i in range(2)]
+elif kind=='environments':
+    jobs=[dict(kind=kind,model=m,split="development_panel_only",seed=s,checkpoint=True)
+          for m,s in itertools.product(cfg[kind],cfg['seed'])]
 else:
     models=cfg[kind]
     if kind not in ('environments','twins','policies'):raise ValueError(kind)

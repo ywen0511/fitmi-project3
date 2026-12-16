@@ -1,8 +1,7 @@
-"""Historical P4C parity and fixed-schedule reference. No benchmark training."""
-import json,sys
+"""Historical P4C numerical parity check. No benchmark training."""
+import sys
 import numpy as np
 from .cohort import ROOT,load,episodes,check_files
-from .protocol import TASKS,retained_gain,fixed,TEST_DAYS,dose
 def reference():
     import torch
     sys.path.insert(0,str(ROOT/'reference'))

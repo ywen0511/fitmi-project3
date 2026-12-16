@@ -1,20 +1,20 @@
 {
- "tag": "twin_p2_bridge_v1",
- "created": "2026-10-28",
- "status": "frozen. User: \"开始\" (after agreeing gamma_j = 1 main with sensitivities; REWARD_SPEC unchanged).",
- "scope": "Twin-side adapter, used ONLY when the dynamics layer is the Project 2 mechanistic model (fit on big-data training sets). REWARD_SPEC_v3 (+ amend2) is unchanged; any black-box twin that outputs yhat_test directly does not use this file.",
- "bridge": "yhat_test_ij(t) = alpha_j + gamma_j * L_ij(t), L_ij = b_ij + x_ij (latent training-scale level, reps/s). Test-dose immediate term is a fixed protocol constant and is absorbed in alpha_j.",
- "main": "gamma_j = 1 for all 10 tasks in J. Primary reward is a change (wk26 - wk0), so alpha_j cancels: R = 0.185 * sum_j dL_ij / s_j + 3.236 * ds, s_j from REWARD_SPEC_v3.",
- "sensitivities": {
-  "S1_WF": "gamma_WristFlexion = 0.12, others 1",
-  "S2_B0": "gamma_j = B0 corrected within-person slopes (results/jointobs_B0.json); Finger Tapping (insufficient) = 1",
-  "S3_floor": "all gamma_j = 0.7; used only to give a lower bound for ABSOLUTE ArmCAM changes, not for ranking"
- },
- "assumptions_stated": [
-  "Rukshana training (5-min sets) -> 15 s test is ~1:1 within person (B0: 7/10 tasks consistent with 1, wide CIs; Wrist Flexion flagged; Finger Tapping insufficient)",
-  "big-data training (~1-min home sets) = Rukshana training scale (identity; untestable, no shared participants)",
-  "uncorrected within slopes were mostly 0.6-0.7, so absolute reward magnitudes may be overstated by ~10-30%"
- ],
- "evidence": "results/jointobs_B0.json (plan checks/PLAN_jointobs_B0.json, sha ca51b96669b7)",
- "full_joint_model": "checks/PLAN_jointobs.json stays DRAFT; revisit only if the S1/S2 sensitivities change policy rankings"
+  "tag": "twin_p2_bridge_v1",
+  "created": "2026-10-28",
+  "status": "Frozen. Main gamma is 1. The outcome specification remains unchanged.",
+  "scope": "Twin-side adapter, used ONLY when the dynamics layer is the Project 2 mechanistic model (fit on big-data training sets). REWARD_SPEC_v3 (+ amend2) is unchanged; any black-box twin that outputs yhat_test directly does not use this file.",
+  "bridge": "yhat_test_ij(t) = alpha_j + gamma_j * L_ij(t), L_ij = b_ij + x_ij (latent training-scale level, reps/s). Test-dose immediate term is a fixed protocol constant and is absorbed in alpha_j.",
+  "main": "gamma_j = 1 for all 10 tasks in J. Primary reward is a change (wk26 - wk0), so alpha_j cancels: R = 0.185 * sum_j dL_ij / s_j + 3.236 * ds, s_j from REWARD_SPEC_v3.",
+  "sensitivities": {
+    "S1_WF": "gamma_WristFlexion = 0.12, others 1",
+    "S2_B0": "gamma_j = B0 corrected within-person slopes (results/jointobs_B0.json); Finger Tapping (insufficient) = 1",
+    "S3_floor": "all gamma_j = 0.7; used only to give a lower bound for ABSOLUTE ArmCAM changes, not for ranking"
+  },
+  "assumptions_stated": [
+    "Rukshana training (5-min sets) -> 15 s test is ~1:1 within person (B0: 7/10 tasks consistent with 1, wide CIs; Wrist Flexion flagged; Finger Tapping insufficient)",
+    "big-data training (~1-min home sets) = Rukshana training scale (identity; untestable, no shared participants)",
+    "uncorrected within slopes were mostly 0.6-0.7, so absolute reward magnitudes may be overstated by ~10-30%"
+  ],
+  "evidence": "results/jointobs_B0.json (plan checks/PLAN_jointobs_B0.json, sha ca51b96669b7)",
+  "full_joint_model": "checks/PLAN_jointobs.json stays DRAFT; revisit only if the S1/S2 sensitivities change policy rankings"
 }

@@ -3,6 +3,7 @@ set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:-$PWD}"
 source cluster/offline.sh
 unset GH_TOKEN GITHUB_TOKEN
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
 export P3_JOB_INDEX="${SLURM_ARRAY_TASK_ID:?}"
 export P3_STAGE="$1"
 export P3_EXPORT="$PWD/runs/$1/export/jobs/$P3_JOB_INDEX"
