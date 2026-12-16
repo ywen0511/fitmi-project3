@@ -8,7 +8,7 @@ def config(name):
     return json.loads((ROOT/'config'/f'{name}.json').read_text())
 
 def check_files(directory=ROOT/'data'):
-    for file, spec in config('data').items():
+    for file, spec in {**config('data'), **config('assessment')}.items():
         path = Path(directory)/file
         if path.stat().st_size != spec['bytes'] or hashlib.sha256(path.read_bytes()).hexdigest()!=spec['sha256']:
             raise ValueError('Input failed checksum: '+file)
@@ -81,6 +81,11 @@ def verify():
         day=v[key+'_day']
         np.testing.assert_array_equal((day+weekday)%7,v[key+'_weekday'])
         np.testing.assert_allclose(day+v[key+'_ns']/86400e9-base,v[name],rtol=0,atol=1e-9)
+    study=load("assessment")
+    assert study["performance"].shape==(312,10) and len(np.unique(study["person"]))==26
+    assert np.isfinite(study["performance"]).all(1).sum()==155
+    assert study["bridge_test"].shape==(689,) and len(np.unique(study["bridge_person"]))==24
+    assert study["task_names"].tolist()==config("REWARD_SPEC_v3")["layers"]["reward_layer"]["J"]
     print('PASS: 1,207 people / 9,703 episodes / 840,274 observations / 987,978 visit-task rows / 4,000 posterior draws')
     print('Outer test sizes:',np.bincount(d['fold']),'A:',np.bincount(d['fold'][d['in_a']]))
 
