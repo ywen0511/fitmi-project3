@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Run on a login host with access to Slurm and GitHub. Keep alive with tmux.
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/.."
+stage=${1:?supply a stage id}
+worker=${2:?supply a repo-relative Python worker}
+[[ $stage =~ ^[a-z][a-z0-9-]{1,60}$ && -f $worker ]] || exit 2
+source scripts/private.sh
+[[ $(git remote get-url --push origin) =~ ^(https://github.com/|git@github.com:)ywen0511/fitmi-project3(\.git)?$ ]] || exit 3
+[[ -z "$(git status --porcelain --untracked-files=no)" ]]
+git ls-files --error-unmatch "$worker" >/dev/null
+root="runs/$stage"
+mkdir -p "$root/logs"
+n=$(python -c 'import json,sys; rows=json.load(open(sys.argv[1])); assert isinstance(rows,list) and len(rows)>0; print(len(rows))' "$root/jobs.json")
+id=$(sbatch --parsable --nodes=1 --ntasks=1 --gpus=1 --cpus-per-task="${P3_CPUS:-4}" --time="${P3_TIME:-12:00:00}" --array="0-$((n-1))%${P3_MAX_GPU:-8}" --output="$root/logs/%A-%a.out" --error="$root/logs/%A-%a.err" --job-name="p3-$stage" cluster/worker.sh "$stage" "$worker")
+id=${id%%;*}
+[[ $id =~ ^[0-9]+$ ]]
+echo "$id" > "$root/array.id"
+echo "Submitted $id for $stage"
+bash cluster/monitor.sh "$stage"
+
