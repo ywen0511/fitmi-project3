@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "status": "Proposed execution defaults. Lock before running the relevant comparison.",
+  "seed": [
+    1701,
+    1702,
+    1703
+  ],
+  "outer_folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "history_observations": [
+    0,
+    5,
+    10,
+    20
+  ],
+  "history_weeks": [
+    0,
+    2,
+    4,
+    8
+  ],
+  "forecast_visits": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "forecast_days": [
+    14,
+    30,
+    90,
+    180
+  ],
+  "environments": [
+    "P4C",
+    "GRU-SSM",
+    "Transformer",
+    "Mamba-3",
+    "Neural-CDE",
+    "P4C-GRU-residual",
+    "P4C-Transformer-residual",
+    "LSTM"
+  ],
+  "twins": [
+    "P4C",
+    "P40",
+    "P4D",
+    "GRU",
+    "LSTM",
+    "Transformer",
+    "Mamba-3",
+    "S4",
+    "Neural-ODE",
+    "Neural-CDE",
+    "TE-CDE",
+    "Causal-Transformer",
+    "TFT",
+    "PatchTST",
+    "iTransformer",
+    "Chronos-2",
+    "TimesFM",
+    "Qwen3-8B",
+    "P4C-GRU-residual",
+    "P4C-Transformer-residual"
+  ],
+  "policies": [
+    "equal",
+    "rotation",
+    "greedy",
+    "CEM-MPC",
+    "warm-CEM-MPC",
+    "posterior-MPC",
+    "masked-PPO",
+    "MPC-imitation-PPO",
+    "recurrent-PPO",
+    "hierarchical-PPO",
+    "information-MPC",
+    "sampled-belief-tree",
+    "policy-guided-MPC",
+    "LLM-scheduler"
+  ],
+  "cem": {
+    "horizon": 14,
+    "candidates": 500,
+    "elite": 50,
+    "iterations": 5,
+    "posterior_draws": 20
+  },
+  "bootstrap_patients": 2000,
+  "train_days": 168,
+  "final_day": 182,
+  "minutes_per_day": 60,
+  "minutes_per_week": 180,
+  "step_minutes": 1
+}

@@ -1,0 +1,48 @@
+{
+  "amends": "checks/REWARD_SPEC_v3.json (frozen, sha256 3014b6cb43fc...); adds the test-observation noise; no change to the reward",
+  "created": "2026-10-23",
+  "user": "\"\u53ef\u4ee5\" (add test noise as amend2)",
+  "observation_model": "y_obs = max(0, round(15 * (yhat_test + eps)) ) / 15, eps ~ N(0, sigma_pre_j^2), independent across tasks and visits; one attempt per task per test",
+  "sigma_total_reps_per_s": {
+    "Thumb Opposition": 0.4145,
+    "Wrist Flexion": 0.1613,
+    "Flipping": 0.2013,
+    "Rotation": 0.1396,
+    "Finger Tapping": 0.6718,
+    "Gripping": 0.0489,
+    "Reach to Target #1": 0.1308,
+    "Reach to Target #2": 0.1162,
+    "Wrist Supination": 0.1577,
+    "Shoulder Flexion": 0.0906
+  },
+  "source": {
+    "Thumb Opposition": "chronic biweekly differences (v1.1)",
+    "Wrist Flexion": "chronic biweekly differences (v1.1)",
+    "Flipping": "chronic biweekly differences (v1.1)",
+    "Rotation": "chronic biweekly differences (v1.1)",
+    "Finger Tapping": "imputed: mean sigma/s_j ratio of the 7 estimated tasks (0.449) x s_j",
+    "Gripping": "imputed: mean sigma/s_j ratio of the 7 estimated tasks (0.449) x s_j",
+    "Reach to Target #1": "chronic biweekly differences (v1.1)",
+    "Reach to Target #2": "chronic biweekly differences (v1.1)",
+    "Wrist Supination": "chronic biweekly differences (v1.1)",
+    "Shoulder Flexion": "imputed: mean sigma/s_j ratio of the 7 estimated tasks (0.449) x s_j"
+  },
+  "sigma_pre_rounding_reps_per_s": {
+    "Thumb Opposition": 0.4141,
+    "Wrist Flexion": 0.1601,
+    "Flipping": 0.2004,
+    "Rotation": 0.1383,
+    "Finger Tapping": 0.6715,
+    "Gripping": 0.045,
+    "Reach to Target #1": 0.1294,
+    "Reach to Target #2": 0.1146,
+    "Wrist Supination": 0.1565,
+    "Shoulder Flexion": 0.0886
+  },
+  "notes": [
+    "Three chronic participants. Includes real changes over two weeks. Treat as upper bounds.",
+    "sigma_pre = sqrt(sigma_total^2 - (1/15)^2/12) so that rounding to whole repetitions restores sigma_total",
+    "visit score rule for any future refit: last valid attempt (results/beta_v1_1; checks/PLAN_beta_v11.json)",
+    "beta v1.1 (last valid attempt) gave b = 0.178 vs 0.185; spec v3 kept (difference far below uncertainty)"
+  ]
+}

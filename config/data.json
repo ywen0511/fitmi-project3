@@ -1,0 +1,14 @@
+{
+  "episodes.npz": {
+    "bytes": 73856513,
+    "sha256": "e7e539d70062bbd4201f4d7001b7417990c7106b876c25fc6a5e5b82cd7b2e11"
+  },
+  "p4c_reference.npz": {
+    "bytes": 40523198,
+    "sha256": "4c66093886d7e05280894ecaa2f0d71656683141ad99fe04e92c15d0a50ccee3"
+  },
+  "visits.npz": {
+    "bytes": 23348626,
+    "sha256": "e6b346c8bf107f9cf8f7b91d8216af2b6d1c90acd15e7d23aee489d5d8849a4b"
+  }
+}

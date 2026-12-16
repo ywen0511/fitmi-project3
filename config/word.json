@@ -1,0 +1,11 @@
+{
+  "word_training_mean": [
+    5.684161673307007,
+    5.159285516170879
+  ],
+  "word_training_sd": [
+    1.461521258648519,
+    1.206470699042618
+  ],
+  "feature_formula": "(log1p([D,T_days])-training_mean)/training_sd, D,T reconstructed from legacy columns exactly as word_fixtures.py"
+}

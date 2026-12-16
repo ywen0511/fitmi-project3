@@ -1,0 +1,6 @@
+-r requirements.txt
+# For the optional historical CPU implementation in its own Python 3.11 environment.
+torch==2.11.0
+jax==0.4.28
+jaxlib==0.4.28
+numpyro==0.13.2

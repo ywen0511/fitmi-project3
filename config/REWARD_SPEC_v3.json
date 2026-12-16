@@ -1,0 +1,111 @@
+{
+ "tag": "reward_spec_v3",
+ "created": "2026-10-22",
+ "status": "FROZEN 2026-10-22. Supersedes reward_spec_v2 (sha256 c1915f2f8540...) only in the reward definition (no clipping in the primary reward). User asked \"这样合理吗\" / \"你觉得呢\" and deferred; assistant chose the unclipped linear index.",
+ "layers": {
+  "dynamics_layer": {
+   "role": "replaceable patient model: Project 2 mechanistic model, or a black-box model (RNN / Transformer / ...)",
+   "free": "internal state, dose response, immediate effects, test-vs-training order, noise",
+   "must_output": "for every test day t (biweekly) and every task j in J: yhat_test[i,j,t] = expected paretic-side score in the 15 s FitMi 10-task test, reps/s; plus one noisy sample of it as the agent's observation",
+   "y_definition": "y_test = (paretic-side repetitions completed in the 15 s test) / 15, reps/s; mean over attempts if repeated that day. Observation samples are generated as integer repetition counts / 15 (e.g. Gripping 0-7 reps).",
+   "units_note": "a black-box model is trained to output this quantity directly, or followed by a conversion calibrated on the Rukshana paired data; if it can only sample, the expectation is the mean of repeated rollouts"
+  },
+  "reward_layer": {
+   "role": "fixed; identical for every environment, digital twin and policy",
+   "J": [
+    "Thumb Opposition",
+    "Wrist Flexion",
+    "Flipping",
+    "Rotation",
+    "Finger Tapping",
+    "Gripping",
+    "Reach to Target #1",
+    "Reach to Target #2",
+    "Wrist Supination",
+    "Shoulder Flexion"
+   ],
+   "standardize": "z[i,j,t] = (yhat_test[i,j,t] - m_j) / s_j",
+   "m_j": {
+    "Thumb Opposition": 1.615,
+    "Wrist Flexion": 0.677,
+    "Flipping": 0.68,
+    "Rotation": 0.913,
+    "Finger Tapping": 2.764,
+    "Gripping": 0.297,
+    "Reach to Target #1": 0.828,
+    "Reach to Target #2": 0.808,
+    "Wrist Supination": 0.661,
+    "Shoulder Flexion": 0.709
+   },
+   "s_j": {
+    "Thumb Opposition": 1.059,
+    "Wrist Flexion": 0.254,
+    "Flipping": 0.443,
+    "Rotation": 0.65,
+    "Finger Tapping": 1.497,
+    "Gripping": 0.109,
+    "Reach to Target #1": 0.361,
+    "Reach to Target #2": 0.37,
+    "Wrist Supination": 0.205,
+    "Shoulder Flexion": 0.202
+   },
+   "armcam_mean": "clip_[0,30](A[i,t])  (used for the observation and the secondary report only)",
+   "time_feature": "s[i,t] = (log(1 + weeks since stroke) - 3.2441) / 0.9449",
+   "observation": "ArmCAM_obs = round(clip_[0,30](ArmCAM_mean_unclipped + e)), e ~ N(0, sigma_e^2), biweekly, together with the 10 noisy test scores",
+   "reward": "PRIMARY: R_i = E[A[i, week 26]] - E[A[i, week 0]] = 0.185 * sum_j (E z[i,j,26] - E z[i,j,0]) + 3.236 * (s[i,26] - s[i,0]); zeta0 and zeta_i cancel exactly. Weeks 24-26 are the no-training washout (as v2).",
+   "per_virtual_patient": "zeta_i drawn once from N(0, sd_zeta_i^2); stroke date assigned once; both belong to the reward layer only",
+   "weights": {
+    "main": {
+     "name": "equal",
+     "beta_j": 0.185,
+     "zeta0": 24.405,
+     "zetaT": 3.236,
+     "sd_zeta_i": 4.07,
+     "sigma_e": 2.449
+    },
+    "sensitivity": {
+     "name": "M_shrink",
+     "beta_j": "posterior means in results/beta_v1/weights.json (two negative)",
+     "zeta0": 24.327,
+     "zetaT": 2.982,
+     "sd_zeta_i": 3.96,
+     "sigma_e": 2.459
+    },
+    "why": "per-task betas not identifiable (all 95% CrI include 0; two negative point estimates would penalize improvement on Wrist Flexion and Flipping); equal weights have the best LOPO change RMSE (5.22 vs 5.36); sum of weights the same (~1.9)"
+   },
+   "horizon": {
+    "training_window": "weeks 0-24 (policy chooses daily training under the caps)",
+    "washout": "weeks 24-26: no training (u = 0 for all tasks); the week-24 test still takes place",
+    "final_test": "week 26 (retention test); 13 biweekly tests in total plus baseline",
+    "why": "6 months ~ 26 weeks, matching the Rukshana study (median first-to-6-month ArmCAM span ~26 weeks); 2-week washout = one test interval, removes short-lived performance gains (e.g. pre-test cramming, fast-decaying components in richer environments) while P6C tau (median 444 d, P10 75 d) keeps ~100% (P10 ~80%) of persistent learning",
+    "sensitivity": "washout 1 week and 4 weeks (training window shortened accordingly, final test at week 26)"
+   },
+   "diagnostics": "report per policy: E[ArmCAM week 24] - E[ArmCAM week 26] (transient inflation) and training minutes in weeks 22-24; also reward without washout",
+   "armcam_index": "A[i,t] = zeta0 + zeta_i + sum_j beta_j z[i,j,t] + zetaT s[i,t]  (linear, NOT clipped; ArmCAM-scale index, can exceed 30)",
+   "secondary_reports": [
+    "clipped expected ArmCAM change to week 26: E clip(A[26]) - E clip(A[0])",
+    "observed (noisy, clipped, rounded) ArmCAM change to week 26",
+    "split of the primary reward into the task part 0.185*sum dz and the time part 3.236*ds (time part is identical across policies)"
+   ],
+   "why_v3": "clipping at 30 zeroes the reward for patients near the ceiling (7/26 Rukshana participants ended at 30) and makes the reward depend on zeta_i, a quantity unrelated to the schedule; beta was estimated in the linear model; the ceiling is a property of the measurement, so it stays in the observation, not in the reward",
+   "agent_zeta_update": "agent prior zeta_i ~ N(0, 4.07^2); after each ArmCAM, conjugate normal update with residual r_k = ArmCAM_k - (24.405 + 0.185 sum_j z_jk(measured same day) + 3.236 s_k), sigma_e = 2.449; observations at 30 may be treated as censored. zeta_i does not enter the primary reward."
+  }
+ },
+ "source": "results/beta_v1 (plan checks/PLAN_beta.json, sha256 9d954773...)",
+ "environment_constraints": {
+  "action_set": "tasks in J only; never-selected tasks still enter the reward through their expected test performance",
+  "caps_main": "<= 60 min/day, <= 3 h/week, rest days allowed",
+  "caps_sensitivity": "<= 90 min/day, <= 5-6 h/week",
+  "caps_exploratory": "3 h/day, 15 h/week (outside data support; richer environment only)",
+  "caps_apply_to": "training window only (weeks 0-24); test protocol time excluded"
+ },
+ "clarifications_from_amend1": {
+  "test_time": "the biweekly 10-task test (15 s per task per side) is a fixed protocol, identical for all policies, and does NOT count toward the 60 min/day or 3 h/week caps; the dynamics layer may still treat it as a small fixed dose",
+  "returned_to_agent_after_each_test": [
+   "ArmCAM observation: round(clip_[0,30](expected ArmCAM + e))",
+   "10 measured test y (expected y_test + test noise, generated as integer reps / 15)"
+  ],
+  "returned_on_training_days": "measured training y for each set the agent scheduled",
+  "never_returned": "noise-free expectations, true parameters and true latent states (used only by the environment to compute the reward)"
+ }
+}

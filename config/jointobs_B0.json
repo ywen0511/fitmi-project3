@@ -1,0 +1,289 @@
+{
+ "plan_sha256": "ca51b96669b7df6a21b7f901e05a5935f9b60e97d62bfd4b304d016a083b7e32",
+ "pairs_total": 689,
+ "participants": 24,
+ "flagged": 1,
+ "recommendation": "gamma_j = 1 (B0 points as sensitivity)",
+ "per_task": [
+  {
+   "task": "Thumb Opposition",
+   "pairs": 73,
+   "participants": 18,
+   "participants_within": 16,
+   "median_train_obs_per_pair": 3.0,
+   "mean_x": 0.9262021653996457,
+   "mean_y_test": 1.3936073059360732,
+   "sigma_train": 0.1055910651337733,
+   "slope_within": 0.6238998005516679,
+   "reliability_within": 0.8915147062052851,
+   "slope_within_corrected": 0.699819976282035,
+   "slope_between": 1.585111838428457,
+   "slope_pooled": 1.2341568360833328,
+   "slope_within_ci95": [
+    -0.2254497198355087,
+    0.9909443352988356
+   ],
+   "slope_within_corrected_ci95": [
+    -0.2749895352806113,
+    1.122387169308635
+   ],
+   "slope_between_ci95": [
+    0.9663667184272648,
+    2.27768405310656
+   ],
+   "verdict": "consistent_with_1"
+  },
+  {
+   "task": "Wrist Flexion",
+   "pairs": 82,
+   "participants": 18,
+   "participants_within": 18,
+   "median_train_obs_per_pair": 4.0,
+   "mean_x": 0.785664469764693,
+   "mean_y_test": 0.6609756097560975,
+   "sigma_train": 0.06811489194832913,
+   "slope_within": 0.10098094588377327,
+   "reliability_within": 0.8355900899095012,
+   "slope_within_corrected": 0.120849860599364,
+   "slope_between": 0.8204687081143802,
+   "slope_pooled": 0.7870179928293737,
+   "slope_within_ci95": [
+    -0.24396290000178386,
+    0.4879691433903564
+   ],
+   "slope_within_corrected_ci95": [
+    -0.3176086174255816,
+    0.6260707763306376
+   ],
+   "slope_between_ci95": [
+    0.5716854376831568,
+    0.948915131486041
+   ],
+   "verdict": "flag"
+  },
+  {
+   "task": "Flipping",
+   "pairs": 76,
+   "participants": 19,
+   "participants_within": 17,
+   "median_train_obs_per_pair": 3.0,
+   "mean_x": 0.5934504493715089,
+   "mean_y_test": 0.6964912280701755,
+   "sigma_train": 0.09997534832086902,
+   "slope_within": 0.8731137112773184,
+   "reliability_within": 0.9155881063905147,
+   "slope_within_corrected": 0.9536097129083062,
+   "slope_between": 0.8854286138428905,
+   "slope_pooled": 0.921312111706187,
+   "slope_within_ci95": [
+    0.4331289814210314,
+    1.5296541429795332
+   ],
+   "slope_within_corrected_ci95": [
+    0.8501539635474068,
+    3.276035041158729
+   ],
+   "slope_between_ci95": [
+    0.5984950477132972,
+    1.1685685274138982
+   ],
+   "verdict": "consistent_with_1"
+  },
+  {
+   "task": "Rotation",
+   "pairs": 84,
+   "participants": 19,
+   "participants_within": 19,
+   "median_train_obs_per_pair": 3.0,
+   "mean_x": 0.7592034925143197,
+   "mean_y_test": 0.9134920634920637,
+   "sigma_train": 0.09193100687333082,
+   "slope_within": 0.6175661706357889,
+   "reliability_within": 0.8608380188649669,
+   "slope_within_corrected": 0.7174011336651498,
+   "slope_between": 1.1388202917518848,
+   "slope_pooled": 1.0966824442832446,
+   "slope_within_ci95": [
+    0.29936060547522136,
+    0.8665437987828062
+   ],
+   "slope_within_corrected_ci95": [
+    0.364108559676779,
+    1.1384543129847593
+   ],
+   "slope_between_ci95": [
+    0.7077769504596221,
+    1.5151613293161073
+   ],
+   "verdict": "consistent_with_1"
+  },
+  {
+   "task": "Finger Tapping",
+   "pairs": 18,
+   "participants": 6,
+   "participants_within": 5,
+   "median_train_obs_per_pair": 3.0,
+   "mean_x": 1.8256288034345252,
+   "mean_y_test": 3.088888888888889,
+   "sigma_train": 0.17596961740842038,
+   "slope_within": 1.7148135299181868,
+   "reliability_within": 0.8823168166740131,
+   "slope_within_corrected": 1.9435349043695647,
+   "slope_between": 1.8297397140712932,
+   "slope_pooled": 1.9983409647474066,
+   "slope_within_ci95": [
+    0.23851304774137738,
+    5.331868931196996
+   ],
+   "slope_within_corrected_ci95": [
+    0.27580387234292697,
+    6.983100048448474
+   ],
+   "slope_between_ci95": [
+    0.45453311615445796,
+    3.6055253345016918
+   ],
+   "verdict": "insufficient"
+  },
+  {
+   "task": "Gripping",
+   "pairs": 55,
+   "participants": 10,
+   "participants_within": 6,
+   "median_train_obs_per_pair": 4.0,
+   "mean_x": 0.331062292800142,
+   "mean_y_test": 0.3284848484848483,
+   "sigma_train": 0.04464347020669235,
+   "slope_within": 0.4834345396333805,
+   "reliability_within": 0.838063936161742,
+   "slope_within_corrected": 0.5768468475656733,
+   "slope_between": 0.6993744235265106,
+   "slope_pooled": 0.5028407901980865,
+   "slope_within_ci95": [
+    0.3444610521534574,
+    0.7283488564935432
+   ],
+   "slope_within_corrected_ci95": [
+    0.40484152951587205,
+    1.7220699743396541
+   ],
+   "slope_between_ci95": [
+    0.3191351472186817,
+    1.044998968905246
+   ],
+   "verdict": "consistent_with_1"
+  },
+  {
+   "task": "Reach to Target #1",
+   "pairs": 88,
+   "participants": 20,
+   "participants_within": 18,
+   "median_train_obs_per_pair": 3.0,
+   "mean_x": 0.6285737266366983,
+   "mean_y_test": 0.771969696969697,
+   "sigma_train": 0.0668913810007316,
+   "slope_within": 1.1983186633605236,
+   "reliability_within": 0.8725692620192679,
+   "slope_within_corrected": 1.373322113808385,
+   "slope_between": 0.9702484497033399,
+   "slope_pooled": 0.9583266708203314,
+   "slope_within_ci95": [
+    0.9358459261142411,
+    1.4322887916928668
+   ],
+   "slope_within_corrected_ci95": [
+    1.1024395788507266,
+    1.7211531506407804
+   ],
+   "slope_between_ci95": [
+    0.7877549428206128,
+    1.227751867680226
+   ],
+   "verdict": "CI excludes 1, point in [0.5, 2]"
+  },
+  {
+   "task": "Reach to Target #2",
+   "pairs": 90,
+   "participants": 18,
+   "participants_within": 17,
+   "median_train_obs_per_pair": 4.0,
+   "mean_x": 0.6358810607163081,
+   "mean_y_test": 0.7851851851851851,
+   "sigma_train": 0.09360325010125345,
+   "slope_within": 0.6744637573822831,
+   "reliability_within": 0.7856644476234673,
+   "slope_within_corrected": 0.8584628710417637,
+   "slope_between": 1.1436556783040308,
+   "slope_pooled": 1.0301342937205566,
+   "slope_within_ci95": [
+    0.06136310979475517,
+    1.0868832550229164
+   ],
+   "slope_within_corrected_ci95": [
+    0.08214377409540836,
+    1.3661678014633036
+   ],
+   "slope_between_ci95": [
+    0.9539761436659808,
+    1.312795582252785
+   ],
+   "verdict": "consistent_with_1"
+  },
+  {
+   "task": "Wrist Supination",
+   "pairs": 78,
+   "participants": 17,
+   "participants_within": 15,
+   "median_train_obs_per_pair": 4.0,
+   "mean_x": 0.6755623440496122,
+   "mean_y_test": 0.6128205128205129,
+   "sigma_train": 0.07844580786938062,
+   "slope_within": 0.6835187474782768,
+   "reliability_within": 0.7262526524133059,
+   "slope_within_corrected": 0.9411583492424761,
+   "slope_between": 0.7844757381031529,
+   "slope_pooled": 0.7067807079822934,
+   "slope_within_ci95": [
+    0.4521995498786695,
+    0.9403246869204809
+   ],
+   "slope_within_corrected_ci95": [
+    0.6493529351127577,
+    2.0896262932715644
+   ],
+   "slope_between_ci95": [
+    0.4301565103540965,
+    0.9744578262667739
+   ],
+   "verdict": "consistent_with_1"
+  },
+  {
+   "task": "Shoulder Flexion",
+   "pairs": 45,
+   "participants": 9,
+   "participants_within": 8,
+   "median_train_obs_per_pair": 3.0,
+   "mean_x": 0.9252249542270211,
+   "mean_y_test": 0.7925925925925925,
+   "sigma_train": 0.046799031979382906,
+   "slope_within": 0.9728135562356176,
+   "reliability_within": 0.8334144355337083,
+   "slope_within_corrected": 1.1672626663979486,
+   "slope_between": 0.6709247893710144,
+   "slope_pooled": 0.6234455518031298,
+   "slope_within_ci95": [
+    0.30169103847528006,
+    1.3359968333529004
+   ],
+   "slope_within_corrected_ci95": [
+    0.43546753539686267,
+    2.148190154212933
+   ],
+   "slope_between_ci95": [
+    0.34022184539601397,
+    1.152843148623619
+   ],
+   "verdict": "consistent_with_1"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+  "feature_names": [
+    "intercept",
+    "total",
+    "own",
+    "time"
+  ],
+  "reference_scales": {
+    "total": 100,
+    "own": 10,
+    "time_days": 30
+  },
+  "training_mean": [
+    1.5618388795482316,
+    1.2545723336548618,
+    2.019643213941909
+  ],
+  "training_sd": [
+    0.9460673789212328,
+    0.9396269089462485,
+    0.8930065360642749
+  ],
+  "dose_p95": {
+    "Bicep Curls": 223.54999999999927,
+    "Clapping": 417.25,
+    "Finger Tapping": 906.0,
+    "Flipping": 132.0,
+    "Gripping": 424.0,
+    "Key Pinch": 411.0,
+    "Reach to Target #1": 163.0,
+    "Reach to Target #2": 146.0,
+    "Reach to Target #3": 127.0,
+    "Rolling": 227.5,
+    "Rotation": 125.0,
+    "Shoulder Abduction": 156.0,
+    "Shoulder Flexion": 170.0,
+    "Shoulder Rotation": 150.0,
+    "Thumb Opposition": 609.4499999999998,
+    "Touches": 554.0,
+    "Twisting": 285.0,
+    "Wrist Deviation": 336.0,
+    "Wrist Flexion": 230.0,
+    "Wrist Supination": 142.0
+  },
+  "normalization_scope": "all source tasks of A users, original training blocks only"
+}
