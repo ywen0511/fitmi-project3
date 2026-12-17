@@ -16,6 +16,6 @@ else:
     if kind=='reference':
         from p3.v1.reference import run
     else:
-        modules={"fold":"folds","nuts":"nuts",'audit':'audit','decode':'decode','diagnostic':'posterior','development':'train','inner':'train','refit':'train','screen':'screen','native':'native','fixed':'fixed','milestone':'milestone','selection':'selection'}
+        modules={"partition":"partitions","fold":"folds","nuts":"nuts",'audit':'audit','decode':'decode','diagnostic':'posterior','development':'train','inner':'train','refit':'train','screen':'screen','native':'native','fixed':'fixed','milestone':'milestone','selection':'selection'}
         run=import_module('p3.v2.'+modules[kind]).run
     run(c)

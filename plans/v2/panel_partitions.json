@@ -1,0 +1,7 @@
+{
+ "cell":"fixed-18",
+ "original":"00ac0c9b1affadd3ba85a06b78371ff83b18e76b",
+ "partition":[0,9,16,23,30,37,44,51],
+ "stream":1,"seed":5101,"replicates":16,"plans":48,"days":182,
+ "ordering":"Contiguous half-open offsets into the locked panel validation order. No patient split across workers. Part zero carries forward the authenticated original checkpoint. Merge before running the complete locked feedback probes."
+}

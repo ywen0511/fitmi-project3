@@ -102,6 +102,9 @@ def run(c):
     d=Cohort('panel')
     assert model['preproc']==d.preproc
     s=c.s
+    if m==18 and "partitions" not in s:
+        from .partitions import merge
+        merge(c,d)
     if m==4:
         e=Cohort('devworld')
         other=Cohort('development')

@@ -72,7 +72,7 @@ def verify(k):
 
 def publish(keys,watch):
     cipher()
-    ticket=lock("publisher-extension" if all(JOBS[k]["kind"]=="nuts" for k in keys) else "publisher")
+    ticket=lock("publisher-parts" if all(JOBS[k]["kind"]=="partition" for k in keys) else "publisher-extension" if all(JOBS[k]["kind"]=="nuts" for k in keys) else "publisher")
     pending={}
     while True:
         for k in keys:
