@@ -192,5 +192,8 @@ if __name__=='__main__':
     elif a.mode=='publish':publish(keys,a.watch)
     elif a.mode=='verify':
         for k in keys:
-            if state(k)['status']=='complete':verify(k)
+            if state(k)['status']!='complete':raise SystemExit('missing cell '+k)
+            verify(k)
+            from p3.v2.verify import run as replay
+            replay(k)
         status(keys)

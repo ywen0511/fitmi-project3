@@ -20,8 +20,8 @@ class Adapter(nn.Module):
         return self.cell(token,h)
 
 class Bank:
-    def __init__(self,d,m):
-        group=load('native-'+str(m))[d.role]
+    def __init__(self,d,m,restored=False):
+        group=load('native-'+str(m),restored)[d.role]
         assert group['split']==d.signature
         self.index={k:i for i,k in enumerate(group['keys'])}
         self.x=torch.cat(group['vectors']).float()
