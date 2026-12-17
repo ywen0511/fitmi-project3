@@ -5,26 +5,26 @@ Only authenticated restored results appear here. The primary comparison uses con
 | ID | Candidate | Forecast evidence | Fixed-plan sensitivity | Eligibility |
 |---:|---|---|---|---|
 | 01 | last | restored | — | forecast only |
-| 02 | mixed-ar | restored | planned | pending |
-| 03 | boosting | restored | planned | pending |
-| 04 | lstm | restored | planned | pending |
-| 05 | gru | restored | planned | pending |
-| 06 | transformer | restored | planned | pending |
+| 02 | mixed-ar | restored | complete | pending |
+| 03 | boosting | restored | running | pending |
+| 04 | lstm | restored | running | pending |
+| 05 | gru | restored | complete | pending |
+| 06 | transformer | restored | running | pending |
 | 07 | s4 | complete | planned | pending |
 | 08 | s5 | complete | planned | pending |
 | 09 | mamba2 | complete | planned | pending |
 | 10 | ode-rnn | complete | planned | pending |
-| 11 | ou | restored | planned | pending |
-| 12 | p40 | restored | planned | pending |
-| 13 | p4d | restored | planned | pending |
-| 14 | p4c | complete | planned | pending |
-| 15 | mamba3 | planned | planned | pending |
-| 16 | patchtst | complete | planned | pending |
-| 17 | chronos2 | complete | planned | pending |
-| 18 | qwen3-8b | complete | planned | pending |
+| 11 | ou | restored | complete | pending |
+| 12 | p40 | restored | running | pending |
+| 13 | p4d | restored | running | pending |
+| 14 | p4c | restored | running | pending |
+| 15 | mamba3 | restored | running | pending |
+| 16 | patchtst | restored | running | pending |
+| 17 | chronos2 | restored | running | pending |
+| 18 | qwen3-8b | restored | running | pending |
 | 19 | gru-d | complete | planned | pending |
 | 20 | neural-cde | complete | planned | pending |
-| 21 | p4c-gru | planned | planned | pending |
+| 21 | p4c-gru | complete | planned | pending |
 
 ## Restored conditional scores
 
@@ -66,3 +66,23 @@ Only authenticated restored results appear here. The primary comparison uses con
 | p4d | 5 | 41 | 197 | 0.45865 | 0.26807 | 0.21056 | 0.83953 | 1.0483 | 0.90399 | 1.2491 |
 | p4d | 14 | 37 | 174 | 0.46355 | 0.29883 | 0.21869 | 0.86491 | 1.1253 | 0.92114 | 1.3408 |
 | p4d | 30 | 32 | 184 | 0.5221 | 0.32678 | 0.24601 | 0.83803 | 1.2191 | 0.87598 | 1.4527 |
+| p4c | 1 | 40 | 149 | 0.41074 | 0.27623 | 0.20344 | 0.79747 | 0.93015 | 0.83688 | 1.1083 |
+| p4c | 5 | 41 | 197 | 0.46014 | 0.2684 | 0.20925 | 0.84867 | 1.0524 | 0.91374 | 1.254 |
+| p4c | 14 | 37 | 174 | 0.46351 | 0.30119 | 0.21802 | 0.89757 | 1.1469 | 0.92967 | 1.3666 |
+| p4c | 30 | 32 | 184 | 0.51392 | 0.32154 | 0.24218 | 0.84921 | 1.2647 | 0.88379 | 1.507 |
+| mamba3 | 1 | 40 | 149 | 0.37692 | 0.21981 | 0.15794 | 0.8731 | 0.83169 | 0.89792 | 0.99102 |
+| mamba3 | 5 | 41 | 197 | 0.37636 | 0.23738 | 0.17541 | 0.86818 | 0.9331 | 0.92297 | 1.1119 |
+| mamba3 | 14 | 37 | 174 | 0.4226 | 0.28863 | 0.21482 | 0.78371 | 0.95248 | 0.8523 | 1.1349 |
+| mamba3 | 30 | 32 | 184 | 0.54446 | 0.33423 | 0.25756 | 0.7646 | 0.94064 | 0.79428 | 1.1208 |
+| patchtst | 1 | 40 | 149 | 0.35753 | 0.21528 | 0.1575 | 0.86688 | 0.77897 | 0.875 | 0.9282 |
+| patchtst | 5 | 41 | 197 | 0.3784 | 0.23335 | 0.17536 | 0.86478 | 0.87591 | 0.88891 | 1.0437 |
+| patchtst | 14 | 37 | 174 | 0.40608 | 0.27427 | 0.20712 | 0.77102 | 0.91257 | 0.84478 | 1.0874 |
+| patchtst | 30 | 32 | 184 | 0.47916 | 0.29492 | 0.22667 | 0.75213 | 0.89193 | 0.78619 | 1.0628 |
+| chronos2 | 1 | 40 | 149 | 0.35562 | 0.21098 | 0.15168 | 0.83833 | 0.82901 | 0.94458 | 0.98783 |
+| chronos2 | 5 | 41 | 197 | 0.34137 | 0.2182 | 0.15982 | 0.9072 | 0.97416 | 0.93952 | 1.1608 |
+| chronos2 | 14 | 37 | 174 | 0.38141 | 0.2663 | 0.19431 | 0.83055 | 0.94879 | 0.88585 | 1.1306 |
+| chronos2 | 30 | 32 | 184 | 0.40071 | 0.26525 | 0.19819 | 0.83276 | 0.9179 | 0.86868 | 1.0937 |
+| qwen3-8b | 1 | 40 | 149 | 0.35871 | 0.20856 | 0.14937 | 0.90514 | 0.81069 | 0.94792 | 0.966 |
+| qwen3-8b | 5 | 41 | 197 | 0.34242 | 0.21512 | 0.15805 | 0.9133 | 0.94849 | 0.9133 | 1.1302 |
+| qwen3-8b | 14 | 37 | 174 | 0.38093 | 0.26301 | 0.19172 | 0.81322 | 0.94139 | 0.85714 | 1.1217 |
+| qwen3-8b | 30 | 32 | 184 | 0.40525 | 0.26888 | 0.1991 | 0.82501 | 0.92729 | 0.85523 | 1.1049 |

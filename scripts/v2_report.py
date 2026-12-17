@@ -41,7 +41,7 @@ def report():
             mean=round(sum(s[1] for s in samples)/len(samples),1) if samples else '-'
             peak=round(p['gpu_peak']/2**20) if p['gpu_peak'] else '-'
             delivery.append(f"| [{key}]({link+key}) | {p['seconds']:.2f} | {p['gpu_hours']:.5f} | {len(samples)} | {mean} | {peak} | {p['ram_peak_kib']//1024} | {p['steps']} | {p['examples']} | {data.get('epoch','-')} | {data.get('selected','-')} | {data.get('parameters','-')} |")
-            if key=='posterior' and not v['accepted']:science='failed convergence'
+            if key=="posterior" and not v["accepted"]:science="failed convergence";replay="failed, undefined tail ESS"
             if read(REC/(key+'.replayed')).get('hash')==r['hash']:replay='replayed'
         titles.append(f'| {key} | {phase} | {integrity} | {replay} | {science} | — |')
     slots=read(DIR/'expanded.json') or expand([None]*5)

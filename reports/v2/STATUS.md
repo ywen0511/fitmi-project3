@@ -4,6 +4,6 @@ The assignment and the dated study clock are recorded in [the run ledger](RUN_LE
 
 The input audit matched 1,207 people, 9,703 episodes, 840,274 measured rows and 987,978 visit-task rows. Fold 1 has 809 training, 199 validation, 199 test and 29 paired A cases. Fold 0 has 808 training, 199 validation, 200 test and 30 paired A cases. The reference suite passed after environment provisioning. The embedded feedback checker matched its assignment digest. Only a genuinely responsive fixture passed the paired check. A constant offset, missing probe, swapped fit and private-state leak were rejected. These are mechanical fixture results only.
 
-## Snapshot on 2026-12-17 14:56 UTC
+## Snapshot on 2026-12-17 15:09 UTC
 
-Of 117 initial jobs, 91 finished, 44 passed encrypted restoration, 2 are running and 0 are paused and 24 are planned. 0 currently have failed execution status. All 1514 downstream slots remain pending. See [acceptance](ACCEPTANCE.md), [screening](SCREENING.md), [release and compute accounting](COMPUTE.md) and the [ledger](RUN_LEDGER.md).
+Of 121 jobs including supplemental diagnostics, 98 finished, 68 passed encrypted restoration, 15 are running and 0 are paused and 8 are planned. 0 currently have failed execution status. All 1514 downstream slots remain pending. See [acceptance](ACCEPTANCE.md), [screening](SCREENING.md), [release and compute accounting](COMPUTE.md) and the [ledger](RUN_LEDGER.md).
