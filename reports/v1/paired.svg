@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="440" viewBox="0 0 820 440"><rect width="100%" height="100%" fill="white"/><g font-family="sans-serif" fill="#183346"><text x="18" y="30" font-size="19">Simulated gain differences from P4C-CEM · 95% intervals</text><path d="M455 45V398" stroke="#81909a" stroke-dasharray="5 3"/>
+<text x="18" y="73">p4c</text><line x1="455.0" x2="455.0" y1="68" y2="68" stroke="#396d95" stroke-width="3"/><circle cx="455.0" cy="68" r="5" fill="#a14421"/>
+<text x="18" y="111">p40</text><line x1="481.4835475925919" x2="506.9608123239276" y1="106" y2="106" stroke="#396d95" stroke-width="3"/><circle cx="494.0927593644997" cy="106" r="5" fill="#a14421"/>
+<text x="18" y="149">p4d</text><line x1="450.30784520330025" x2="461.46930725743084" y1="144" y2="144" stroke="#396d95" stroke-width="3"/><circle cx="455.9206440058752" cy="144" r="5" fill="#a14421"/>
+<text x="18" y="187">gru</text><line x1="251.47308620167726" x2="295.88852844882126" y1="182" y2="182" stroke="#396d95" stroke-width="3"/><circle cx="273.0615757648476" cy="182" r="5" fill="#a14421"/>
+<text x="18" y="225">transformer</text><line x1="520.2829118961196" x2="551.6063342860009" y1="220" y2="220" stroke="#396d95" stroke-width="3"/><circle cx="535.5311678495943" cy="220" r="5" fill="#a14421"/>
+<text x="18" y="263">mamba3</text><line x1="573.4375724179117" x2="605.0081961290872" y1="258" y2="258" stroke="#396d95" stroke-width="3"/><circle cx="590.5395267946126" cy="258" r="5" fill="#a14421"/>
+<text x="18" y="301">patchtst</text><line x1="385.24882275051635" x2="465.0598917370743" y1="296" y2="296" stroke="#396d95" stroke-width="3"/><circle cx="425.88006543945335" cy="296" r="5" fill="#a14421"/>
+<text x="18" y="339">chronos</text><line x1="185.0" x2="303.08651539216663" y1="334" y2="334" stroke="#396d95" stroke-width="3"/><circle cx="245.73782159435126" cy="334" r="5" fill="#a14421"/>
+<text x="18" y="377">qwen</text><line x1="484.16259081748706" x2="517.011427953326" y1="372" y2="372" stroke="#396d95" stroke-width="3"/><circle cx="501.13435827359785" cy="372" r="5" fill="#a14421"/>
+<text text-anchor="middle" x="185.0" y="426">-0.202</text>
+<text text-anchor="middle" x="455.0" y="426">0.000</text>
+<text text-anchor="middle" x="725.0" y="426">0.202</text>
+</g></svg>

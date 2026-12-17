@@ -1,6 +1,6 @@
-# V1 progress at 2026-12-17 06:17 UTC
+# V1 progress at 2026-12-17 06:23 UTC
 
-105 of 250 cells finished computation. 40 have downloaded, decrypted and reloaded result packages. 65 finished cells await delivery verification. Recorded GPU time for completed cells totals 0.093 hours.
+116 of 250 cells finished computation. 47 have downloaded, decrypted and reloaded result packages. 69 finished cells await delivery verification. Recorded GPU time for completed cells totals 0.119 hours.
 
 | Family | Expected | Planned | Running | Paused | Failed | Blocked | Computed | Verified | Rechecked |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -10,19 +10,19 @@
 | select | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1 |
 | environment | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1 |
 | native | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 2 | 2 |
-| fit | 27 | 18 | 0 | 0 | 0 | 0 | 9 | 4 | 4 |
-| forecast | 27 | 18 | 0 | 0 | 0 | 0 | 9 | 4 | 4 |
-| explain | 27 | 18 | 0 | 0 | 0 | 0 | 9 | 4 | 4 |
-| intervene | 27 | 18 | 0 | 0 | 0 | 0 | 9 | 4 | 4 |
-| learn | 27 | 18 | 0 | 0 | 0 | 0 | 9 | 3 | 3 |
-| diverse | 27 | 18 | 0 | 0 | 0 | 0 | 9 | 4 | 4 |
-| cem | 27 | 18 | 0 | 0 | 0 | 0 | 9 | 3 | 3 |
+| fit | 27 | 5 | 7 | 0 | 0 | 0 | 15 | 5 | 5 |
+| forecast | 27 | 15 | 0 | 0 | 0 | 0 | 12 | 5 | 5 |
+| explain | 27 | 16 | 2 | 0 | 0 | 0 | 9 | 5 | 5 |
+| intervene | 27 | 16 | 2 | 0 | 0 | 0 | 9 | 5 | 5 |
+| learn | 27 | 16 | 2 | 0 | 0 | 0 | 9 | 5 | 5 |
+| diverse | 27 | 16 | 2 | 0 | 0 | 0 | 9 | 4 | 4 |
+| cem | 27 | 16 | 2 | 0 | 0 | 0 | 9 | 4 | 4 |
 | tune | 12 | 0 | 0 | 0 | 0 | 0 | 12 | 4 | 4 |
 | policy | 19 | 8 | 0 | 0 | 0 | 0 | 11 | 0 | 0 |
 | ppo | 12 | 8 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
-| control | 6 | 0 | 1 | 0 | 0 | 0 | 5 | 0 | 0 |
-| analysis | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Total | 250 | 144 | 1 | 0 | 0 | 0 | 105 | 40 | 40 |
+| control | 6 | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| analysis | 2 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| Total | 250 | 117 | 17 | 0 | 0 | 0 | 116 | 47 | 47 |
 
 Verification here includes source identity, checksums, decryption, checkpoint reload and recovery round trip. Scientific replay and final acceptance are assessed separately. The study remains open until all mandatory checks pass. See [operating instructions](RUNBOOK.md) and [aggregate results](RESULTS.md).
 
@@ -42,7 +42,9 @@ Verification here includes source identity, checksums, decryption, checkpoint re
 - [forecast-p4c-1701](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-forecast-p4c-1701) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-forecast-p4c-1701-53036eb5d80da59e)
 - [explain-p4c-1701](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-explain-p4c-1701) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-explain-p4c-1701-296f0ff766731685)
 - [intervene-p4c-1701](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-intervene-p4c-1701) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-intervene-p4c-1701-991fcc8a0b82c05c)
+- [learn-p4c-1701](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-learn-p4c-1701) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-learn-p4c-1701-5cfa2dfc809b1f9a)
 - [diverse-p4c-1701](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-diverse-p4c-1701) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-diverse-p4c-1701-07a840c300fce503)
+- [cem-p4c-1701](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-cem-p4c-1701) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-cem-p4c-1701-cfe25f44c0d6cce1)
 - [fit-p40-1701](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-fit-p40-1701) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-fit-p40-1701-25553290e0b82d89)
 - [forecast-p40-1701](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-forecast-p40-1701) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-forecast-p40-1701-ec9a21adec68d11d)
 - [explain-p40-1701](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-explain-p40-1701) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-explain-p40-1701-c32deb03478eb6f7)
@@ -68,3 +70,8 @@ Verification here includes source identity, checksums, decryption, checkpoint re
 - [cem-gru-1701](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-cem-gru-1701) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-cem-gru-1701-615543eab26b6a87)
 - [tune-transformer-64](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-tune-transformer-64) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-tune-transformer-64-bc7d0bfe2ea6e2fe)
 - [tune-transformer-128](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-tune-transformer-128) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-tune-transformer-128-5f00bb304e7fa510)
+- [fit-transformer-1701](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-fit-transformer-1701) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-fit-transformer-1701-51a9e86f062049ea)
+- [forecast-transformer-1701](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-forecast-transformer-1701) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-forecast-transformer-1701-54c4af614b64874b)
+- [explain-transformer-1701](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-explain-transformer-1701) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-explain-transformer-1701-3e382a9d5d78f55c)
+- [intervene-transformer-1701](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-intervene-transformer-1701) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-intervene-transformer-1701-10bcd3eeea5f5822)
+- [learn-transformer-1701](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-learn-transformer-1701) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-learn-transformer-1701-6ee18b365dc774d0)
