@@ -30,6 +30,14 @@ def predict(net,d,people,short=False):
     device=net.means.device
     a=torch.tensor(frames,dtype=net.means.dtype,device=device)
     scale=torch.tensor(d.scale,dtype=a.dtype,device=device)
+    if net.m in (17,18):
+        if not hasattr(d,'bank'):
+            from .adapter import Bank
+            d.bank=Bank(d,net.m)
+            d.bank.x=d.bank.x.to(device)
+        if not hasattr(d.bank,'idx'):d.bank.idx={}
+        if key not in d.bank.idx:d.bank.idx[key]=d.bank.validation(people,frames).to(device)
+        lookup=d.bank.idx[key]
     size=len(a)
     ix=torch.arange(size,device=device)*20
     task=torch.arange(20,device=device).repeat(size)
@@ -48,7 +56,7 @@ def predict(net,d,people,short=False):
         pos=ix+j.long()
         st=tuple(s[pos] for s in state)
         dt=(t-previous[pos]).clamp_min(0)
-        updated,mu,sd=net.advance(st,j.long(),sec/60,dt,t,prior,weekday,cross,y,observed,~valid,valid&(episode>=0))
+        updated,mu,sd=net.advance(st,j.long(),sec/60,dt,t,prior,weekday,cross,y,observed,~valid,valid&(episode>=0),d.bank.x[lookup[:,k]] if net.m in (17,18) else None)
         for old,q in zip(state,updated):old.index_copy_(0,pos,q)
         previous[pos]=torch.where(valid&(episode>=0),t,previous[pos])
         out[:,k]=torch.stack([mu,sd,st[-1]],1)

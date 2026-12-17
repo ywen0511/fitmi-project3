@@ -22,6 +22,9 @@ class Patient(nn.Module):
         self.decay=nn.Parameter(torch.full((w,),-4.))
         if m==4:self.transition=nn.LSTMCell(w,w)
         elif m in (5,19,21):self.transition=nn.GRUCell(w,w)
+        elif m in (17,18):
+            from .adapter import Adapter
+            self.transition=Adapter(w)
         elif m in (6,16):
             self.transition=nn.TransformerEncoder(nn.TransformerEncoderLayer(w,4,2*w,dropout=0.,batch_first=True,norm_first=True),2,enable_nested_tensor=False)
             self.position=nn.Parameter(torch.randn(context,w)*.01)
@@ -35,7 +38,7 @@ class Patient(nn.Module):
         sz=task.shape
         h=torch.zeros((*sz,self.width),device=task.device,dtype=self.means.dtype)
         if self.m in (6,16):z=h.new_zeros((*sz,self.context,self.width+1))
-        elif self.m not in (4,5,19,21):z=self.transition.zero(h)
+        elif self.m not in (4,5,17,18,19,21):z=self.transition.zero(h)
         else:z=h.clone()
         return h,z,self.means[task],torch.zeros_like(task,dtype=h.dtype),torch.zeros_like(task,dtype=h.dtype)
 
@@ -51,7 +54,6 @@ class Patient(nn.Module):
         action=minutes.log1p()
         inputs=torch.cat([self.task(task),torch.stack([action,dt.log1p()/4,clock.log1p()/6,prior.log1p()/6,
             weekday/6,cross,lag,age.log1p()/4,seen,rest.to(h.dtype)],-1)],-1)
-        if backbone is not None:h0=h0+self.transition.represent(backbone)
         pred=self.query(torch.cat([inputs,h0*(1+action[...,None])],-1))
         mean=F.softplus(pred[...,0]+torch.log(torch.expm1(self.means[task].clamp_min(.01))))
         sd=.005+F.softplus(pred[...,1]-1.6)
@@ -63,6 +65,8 @@ class Patient(nn.Module):
             h1,z1=self.transition(x,(h0,z*torch.exp(-dt[...,None]*F.softplus(self.decay))))
         elif self.m in (5,19,21):
             h1=self.transition(x,h0);z1=z
+        elif self.m in (17,18):
+            h1=self.transition(x,h0,backbone,observe);z1=z
         elif self.m in (6,16):
             token=torch.cat([x,torch.ones_like(mean[...,None])],-1)
             z1=torch.cat([z[:,1:],token[:,None]],1)
@@ -157,7 +161,16 @@ def train(c,d,setting,drill=False):
     epochs=2 if drill else cfg['epochs']
     if not validation:epochs=load(c.job['dependencies'][s['config']])['selected']
     if not drill:s['preprocess_seconds']=time.monotonic()-started
+    if m in (17,18):
+        from .adapter import Bank
+        d.bank=Bank(d,m)
+        lookup=d.bank.training(keys,data)
     c.cuda()
+    if m in (17,18):
+        lookup=lookup.cuda()
+        d.bank.x=d.bank.x.cuda()
+    def features(ix):
+        return d.bank.x[lookup[ix]] if m in (17,18) else None
     with torch.random.fork_rng(devices=[0]):
         net=Patient(m,w,context,means).float().cuda()
     data,ids=data.cuda(),ids.cuda()
@@ -172,7 +185,7 @@ def train(c,d,setting,drill=False):
         trace=[]
         for step in range(200):
             adam.zero_grad()
-            loss,err,persistence=sequence(clone,probe,pid)
+            loss,err,persistence=sequence(clone,probe,pid,features(slice(16)))
             loss.backward()
             torch.nn.utils.clip_grad_norm_(clone.parameters(),1.,error_if_nonfinite=True)
             adam.step()
@@ -187,7 +200,7 @@ def train(c,d,setting,drill=False):
         for start in range(s.get('cursor',0),len(ids),256):
             ix=s['order'][start:start+256].cuda()
             opt.zero_grad()
-            loss,err,naive=sequence(net,data[ix],ids[ix])
+            loss,err,naive=sequence(net,data[ix],ids[ix],features(ix))
             loss.backward()
             norm=torch.nn.utils.clip_grad_norm_(net.parameters(),1.,error_if_nonfinite=True)
             if 'gradients' not in s:
