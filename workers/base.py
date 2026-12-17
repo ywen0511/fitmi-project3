@@ -55,7 +55,7 @@ for begin in range(state['next'],len(frame),48):
    mu=values[np.arange(len(values)),choices]
    sigma=np.sqrt((probs*(values-mu[:,None])**2).sum(1))
   else:
-   quant,_=model.predict_quantiles(torch.tensor(np.array(series)),prediction_length=30,quantile_levels=[.05,.5,.95])
+   quant,_=model.predict_quantiles(torch.tensor(np.array(series))[:,None,:],prediction_length=30,quantile_levels=[.05,.5,.95])
    vals=np.stack([q.numpy().reshape(-1,30,3)[0,h] for q,h in zip(quant,indices)])
    mu=vals[:,1];sigma=(vals[:,2]-vals[:,0])/3.2897
  assert np.isfinite(mu).all() and np.isfinite(sigma).all()
