@@ -72,6 +72,7 @@ def verify(k):
 def publish(keys,watch):
     cipher()
     ticket=lock('publisher')
+    pending={}
     while True:
         for k in keys:
             if state(k)['status'] not in ('running','complete','paused','failed') or verified(k):continue
@@ -82,14 +83,17 @@ def publish(keys,watch):
             if not done and (src/'last-recovery.json').exists() and time.time()-(src/'last-recovery.json').stat().st_mtime<7200:continue
             env=dict(os.environ,PYTHONPATH=str(src.parents[1]))
             def deliver(arg):
-                return subprocess.run([PYTHON,'scripts/delivery.py',src.name,arg],cwd=src.parents[1],env=env).returncode
+                return subprocess.run([PYTHON,str(ROOT/'scripts/v1_transfer.py'),src.name,arg],cwd=src.parents[1],env=env).returncode
             try:
-                if not done:deliver('--active')
+                if time.time()<pending.get(k,0):continue
+                pending[k]=time.time()+300
+                if not done:
+                    if not deliver('--active'):pending[k]=0
                 elif not deliver('--queue'):verify(k)
             except Exception as e:
-                print(k,'pending',type(e).__name__,flush=True)
+                print(k,'pending',type(e).__name__,e,flush=True)
         if not watch or time.time()>=END or all(verified(k) for k in keys):break
-        time.sleep(20 if any(state(k)['status']=='running' for k in keys) else 300)
+        time.sleep(15)
 
 
 def status(keys):
