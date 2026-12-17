@@ -20,6 +20,8 @@ def report():
     delivery=['# Computation and recovery','','Elapsed time includes initialization. CUDA time measures process access only. Device samples are recorded separately. A dash means unavailable.','',
     '| Job and release | Wall seconds | CUDA hours | Samples | Mean GPU % | Peak CUDA MiB | Peak RSS MiB | Steps | Examples | Epochs | Selected | Parameters |','|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
     values={}
+    from p3.v2.rescore import Cohort,corrected
+    panel=Cohort("panel")
     for key,r in state.items():
         phase=r.get('status','planned')
         totals[phase]+=1
@@ -33,6 +35,7 @@ def report():
             totals['restored']+=1
             data=load(key,True)
             values[key]=v=data['metrics']
+            if key.startswith('screen-'):v['table']=corrected(panel,data)
             p=read(restored(key).parent/'provenance.json')
             samples=data.get('telemetry',[])
             mean=round(sum(s[1] for s in samples)/len(samples),1) if samples else '-'
