@@ -36,3 +36,29 @@ source cluster/offline.sh
 "$UCB_PYTHON" scripts/v1_checks.py
 "$UCB_PYTHON" scripts/v1_pipeline.py
 ```
+
+## Independent verification and final reconciliation
+
+On compute, use the current reviewed audit checkout and an empty CUDA visibility mask. The audit waits for coordinator receipts. It reads the separate restored directory for every dependency. A single cell can be replayed with the second command. Run it after the relevant receipts exist.
+
+```bash
+source scripts/ucb_env.sh --require
+source cluster/offline.sh
+CUDA_VISIBLE_DEVICES="" "$UCB_PYTHON" scripts/v1_audit.py
+CUDA_VISIBLE_DEVICES="" "$UCB_PYTHON" scripts/v1_replay.py forecast-p4c-1701 cem-p4c-1701
+```
+
+Run the following in the reviewed coordinator checkout. Before all downloads are ready, omit the restored flag to build the provisional analysis from restricted computation outputs. To check the restored analysis, compare the regenerated figures and tables with the committed versions. Review changes and commit the aggregate reports before the final encrypted publication. The handoff command without the upload flag is a read-only reconciliation. The final upload requires all 250 receipts and rechecks.
+
+```bash
+source scripts/ucb_env.sh --require
+"$UCB_PYTHON" scripts/v1_status.py
+"$UCB_PYTHON" scripts/v1_report.py analysis --restored
+"$UCB_PYTHON" scripts/v1_handoff.py
+```
+
+After review, from the same pinned source, run the encrypted publication once. Retrying requires the same source and data. Never replace a prior release.
+
+```bash
+"$UCB_PYTHON" scripts/v1_handoff.py --upload
+```
