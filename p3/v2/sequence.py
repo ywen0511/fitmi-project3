@@ -38,6 +38,9 @@ class CDE(nn.Module):
         return path[:,-1],control
 
 def backbone(m,w,context):
+    if m in (9,15):
+        from .selective import Selective
+        return Selective(m,w,context)
     if m==10:return ODERNN(w)
     if m==20:return CDE(w)
     raise ValueError(m)

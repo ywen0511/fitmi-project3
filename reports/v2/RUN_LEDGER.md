@@ -7,3 +7,5 @@ No prior V2 job or delivery queue was found. Preserve previous branches, runs an
 The V1 r1 artifacts are restored for diagnosis only. Old launch and report paths contain a fixed V1 branch, clock, storage root, GPU labels, fold, generator, cardinalities and prose. The separate V2 registry derives eligibility from the new design. Passing an execution or recovery check confers no scientific acceptance.
 
 17 December, 14:45 UTC. The initial unfitted CDE transition with two RK4 steps exceeded the absolute 1e-6 reference threshold at width 64 (2.400e-6). Increased solver resolution to four steps before training. Retained the tolerance, masked long-gap sequence and independent dopri5 reference. Reference comparisons include parameter updates.
+
+14:45 UTC. Dispatch of inner-{10,20}-{0,1} raced the deployment pointer and selected fb83b41 before the sequence module was present. Four import failures before initialization, no optimizer updates or fit artifacts. Kept all original job directories and attempt records under attempts/fb83b41. Started clean attempts for the same four locked cells after verifying deployed revision 76171b7.
