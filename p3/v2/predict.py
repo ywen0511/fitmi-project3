@@ -9,7 +9,7 @@ def frame(d,people,short=False):
     for i in people:
         r=d.rows[i]
         prefix,n=split_rows(r)
-        keys={int(k):h for h,v in targets(r).items() for k in v if not short or h<=5}
+        keys={int(k):h for h,v in targets(getattr(d,'mask_rows',d.rows)[i]).items() for k in v if not short or h<=5}
         a=r[:max(max(keys,default=-1)+1,n)]
         x=np.zeros((len(a),11))
         x[:,:7]=a[:,[1,2,3,6,8,12,9]]

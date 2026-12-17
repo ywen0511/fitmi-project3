@@ -24,6 +24,7 @@ def rollout(net,world,private,d,bank,noise,mode,rng,fixed=None,record=False,poll
     beta=world.beta
     h=None
     records=[];trace=[];tests=[];events=[]
+    plans=[]
     b=len(noise)
     rest=noise.new_zeros(b,10)
     initial=None
@@ -42,7 +43,11 @@ def rollout(net,world,private,d,bank,noise,mode,rng,fixed=None,record=False,poll
             potential=((obs[:,:10]-initial).double()@beta).float()
             logits,v,h=net(obs[:,None],h)
             if mode=='random':logits=logits*0.
-            if fixed is None:
+            if mode in ("equal","cem","greedy") and fixed is None:
+                from .algorithms import decide
+                a,t,rounds=decide(public,d,net.space,mode,w,rng,poll)
+                plans.append(rounds)
+            elif fixed is None:
                 a,t=decode(logits,net.space,'sampled' if mode=='random' else mode,rng)
             else:a,t=fixed['actions'][:,w],fixed['tokens'][:,w]
             lp,ent=likelihood(logits,t,net.space)
@@ -64,7 +69,7 @@ def rollout(net,world,private,d,bank,noise,mode,rng,fixed=None,record=False,poll
     batch.update(gain=gain.float(),tests=tests,rewards=rewards)
     if not all(torch.isfinite(v).all() for v in batch.values()):raise ValueError('nonfinite rollout')
     batch['accounting']=accounting(batch['actions'],batch['tokens'],net.space)
-    if record:batch.update(trace=trace,events=torch.stack(events,1))
+    if record:batch.update(trace=trace,plans=plans,events=torch.stack(events,1))
     return batch
 
 def parity(net,world,private,d,bank,z,rng):

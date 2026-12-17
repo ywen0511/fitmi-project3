@@ -14,7 +14,8 @@ def bind(choices,worlds,eligible,settings):
         reason=''
         if 'slot' in spec:
             if m is None:reason='no eligible member of family '+str(spec['slot']-4)
-            elif not eligible[m] and spec['stage'] in ('updated','alternate','disjoint','fork','shuffled'):
+            elif spec['stage']=='disjoint' and m not in (14,worlds[0]):reason='disjoint sensitivity restricted to P4C and strongest supported rival'
+            elif not eligible[m] and spec['stage'] in ('updated','alternate','fork','shuffled'):
                 reason='unsupported adaptive anchor, retain controls only'
         if 'world' in spec:
             m=worlds[1] if spec['world']=='alternate' else worlds[0]
@@ -38,7 +39,7 @@ def jobs_for(grid,base):
         m=r['model']
         fit=stage=='fit' and not method
         train=method in ('ppo','rppo') and stage in ('fit','prior','credit','parity')
-        diagnostic=stage=='feedback'
+        diagnostic=stage in ('feedback','fork')
         access='development' if fit or train or diagnostic else 'holdout'
         deps=['selection']
         if not fit:
@@ -54,6 +55,9 @@ def jobs_for(grid,base):
         if stage=='analysis':
             deps=[k for k,v in grid.items() if v['fold']==fold and v['stage']!='analysis' and not v['exclusion']]
         gpu=(m in NEURAL) if fit or diagnostic else (stage!='analysis')
+        if stage=='fork':
+            gpu=True
+            deps.append(key.removesuffix('fork')+'feedback')
         if diagnostic and r.get('slot')==0:
             gpu=True
             deps.append(f'f{fold}-world-alternate')

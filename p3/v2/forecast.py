@@ -37,7 +37,7 @@ def surrogate(d,i,entry):
         x[idx,9]=np.diff(x[idx,3],prepend=0.)
     return x,len(original)+k-n
 
-def bind_features(c,m,d,ids):
+def bind_features(c,m,d,ids,stage=None):
     from .native import Backbone
     from .adapter import Bank
     inference=Backbone(c,{17:'chronos',18:'qwen'}[m],d)
@@ -51,21 +51,23 @@ def bind_features(c,m,d,ids):
     bank.index={key:i for i,key in enumerate(histories)}
     size=128 if m==18 else 512
     x=list(histories.values());v=[]
+    if stage=='permute':x=[row[::-1] for row in x]
     for n in range(0,len(x),size):
         v.append(inference(x[n:n+size])[0])
         c.poll()
     bank.x=torch.cat(v).half().float()
     bank.x[0]=0.
+    if stage=='remove':bank.x.zero_()
     c.s['prefix_calls']=inference.calls
     c.s['prefix_seconds']=inference.seconds
     return bank
 
-def predictor(c,model,d,people):
+def predictor(c,model,d,people,stage=None):
     m=model['id']
     if m in NEURAL:
         from .neural import net_for
         from .predict import predict
-        if m in (17,18):d.bank=bind_features(c,m,d,people)
+        if m in (17,18):d.bank=bind_features(c,m,d,people,stage)
         c.cuda()
         net=net_for(model,c.device)
         def generate(view,ids):
