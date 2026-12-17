@@ -18,11 +18,12 @@ if [[ ! -d "$dest/.git" ]]; then
  git -C "$dest" branch -f codex/project3-pilot "$head"
  git -C "$dest" switch -q codex/project3-pilot
  mkdir -p "$dest/runs"
- ln -s "$(pwd -P)/runs/recovery-store" "$dest/runs/recovery-store"
 fi
 target=$dest/runs/$stage
+echo "$(pwd -P)/runs/recovery-store" > "$dest/.git/worker-store"
 mkdir -p "$target"
 cp -p "runs/$stage/"{jobs.json,source.sha} "$target/"
+"$UCB_PYTHON" scripts/mirror.py "$(pwd -P)/runs/recovery-store" "$dest"
 if [[ ${2:-} == active ]]; then
  cd "$dest"
  "$UCB_PYTHON" scripts/delivery.py "$stage" --active || test $? = 75
