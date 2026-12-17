@@ -104,3 +104,16 @@ class Cell:
         dump(self.out/'provenance.json',provenance)
         dump(self.out/'checkpoint.json',dict(files={p.name:digest(p) for p in self.out.iterdir() if p.name in ['state.pt','results.jsonl']},
              reload_command='python scripts/v1.py verify '+self.job['id']))
+
+
+def load(key,restored=False):
+    base=Path(os.environ['UCB_PROJ_ENV']).parent
+    r=json.loads((base/'records'/(key+'.json')).read_text())
+    assert r['status']=='complete'
+    stage=RUN+'-'+key
+    src=base/'restored'/stage if restored else base/'revisions'/r['commit']/'runs'/stage/'export'
+    p=src/'jobs/0/state.pt'
+    assert digest(p)==r['hash']
+    state=torch.load(p,map_location='cpu',weights_only=True)
+    assert state['signature'][0]==r['commit'] and state['payload']['phase']=='complete'
+    return state['payload']
