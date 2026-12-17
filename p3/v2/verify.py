@@ -148,6 +148,9 @@ def run(k):
         result=dict(samples=len(a))
     elif kind=="diagnostic":result=diagnostic(s)
     elif kind=='screen':result=screen(k,s,job)
+    elif kind=='fixed':result=fixed(k,s,job)
+    elif kind in ('development','inner','refit'):result=fit(k,s,job)
+    elif kind=='native':result=native(k,s,job)
     elif kind=='reference':
         rows=s['rows']
         exact([(r['policy'],r['draw']) for r in rows],[(m,j) for m in ('P0','P2') for j in [0,1999,3999]],'historical draw')
@@ -172,3 +175,162 @@ def run(k):
     dump(base/(k+'.replayed'),dict(hash=digest(file),result=result,seconds=time.monotonic()-start,
             verifier=digest(Path(__file__)),run=RUN))
     print(k,'numerical reconstruction verified')
+
+class Replay:
+    def __init__(self):
+        self.s={}
+        self.device='cpu'
+        self.start=time.monotonic()
+    def cuda(self):
+        from .devices import free
+        if self.device=='cuda':return
+        available=free()
+        if not available:raise SystemExit(75)
+        self.uid=os.environ['CUDA_VISIBLE_DEVICES']=available[0]
+        self.device='cuda'
+        self.last=0.
+    def poll(self):
+        from .devices import alone
+        if time.monotonic()-self.start>13200:raise SystemExit(75)
+        if self.device=='cuda' and time.monotonic()-self.last>2:
+            self.last=time.monotonic()
+            if not alone(self.uid):raise SystemExit(75)
+
+def fixed(key,s,j):
+    from .fixed import engine,simulated_truth,PLANS,mechanism_paths,simulate
+    from .probes import groups,lock,support
+    from .milestone import history,branch
+    d=Cohort('panel')
+    m=j['model']
+    name='refit-'+str(m)
+    model=load(name,True)['model']
+    check(model['id']==m and model['preproc']==d.preproc,'source fit')
+    exact([r['person'] for r in s['plans']],d.val,'plan cohort')
+    diff=[]
+    w,beta=pr.weights('main')
+    for r in s['plans']:
+        a=r['paths'].numpy()
+        check(a.shape==(16,48,14,10) and np.isfinite(a).all(),'path axes')
+        q=((a[:,:,13]-a[:,:,0])*beta/pr.SD).sum(2)+w['zetaT']*np.log(79/53)/.9449
+        close(q,r['scores'],'wrong simulated gain')
+        oracle=simulated_truth(d,r['person'])
+        close(oracle,r['known'],'fixture drift')
+        e=q.mean(0)-oracle
+        diff.append(np.abs(e[:,None]-e[None,:]).sum()/(48*47))
+    close(np.mean(diff),s['metrics']['mae'],'contrast error')
+    check(s['metrics']['stable']==(max(float(v['paths'].abs().max()) for v in s['plans'])<=100),'stability mismatch')
+    if not s['metrics']['stable']:return dict(cases=51,stable=False)
+    ids,locked=lock(d)
+    check(s['ids']==ids and locked==s['locked']==json.loads((DIR/'development.lock').read_text())['panel'],'probe digest')
+    trace=[r for b in s['blocks'] for r in b['rows']]
+    check([r['probe'] for r in trace]==ids,'ordered probes')
+    verdict=checker(ids,trace,restored(name),locked)
+    for k,v in verdict.items():check(s['metrics']['feedback'][k]==v,'wrong feedback assessment')
+    f=Replay()
+    twin=engine(f,d,m,model)
+    rates=support(d)
+    # First and last batch within every week and stratum. Never use stored model state.
+    batches=list(groups(d))
+    check(len(batches)==len(s['blocks']),'missing block')
+    hits=0
+    for n,(week,cut,people,keys,plans,labels) in enumerate(batches):
+        record=s['blocks'][n]
+        check(keys==record['keys'] and labels==[r['probe'] for r in record['rows']],'wrong locked key')
+        if not any(i in people for i in d.val[[0,1,-1]]) and not any(i in people for i in d.train[[0,1,-1]]):continue
+        with torch.no_grad():base=history(twin,people,cut,week,rates)
+        for prefix in ('','private_','frozen_'):
+            for level in ('low','high'):
+                code=prefix+level
+                y,result=branch(base,week,keys,plans,rates,code)
+                close(y,[r[code] for r in record['rows']],'contrast replay')
+                for field in ['state','actions','winners','second']:
+                    close(result[field],record['details'][code][field],'behavioral replay')
+                f.poll()
+        hits+=len(labels)
+    check(hits>0,'no repeated probes')
+    return dict(cases=len(d.val),stable=True,repeated=hits,feedback=verdict)
+
+def fit(key,s,j):
+    from .grid import NEURAL
+    from .statistical import forecast
+    from .neural import net_for,matrix,sequence
+    from .predict import predict
+    m=j['model'];kind=j['kind']
+    role='panel' if kind=='refit' else ('devworld' if m==4 else 'development') if kind=='development' else 'inner'
+    d=Cohort(role)
+    model=s['model']
+    check(model['id']==m and model['preproc']==d.preproc,'cohort or model')
+    torch.set_num_threads(2)
+    refit=kind=='refit'
+    cases=d.train[:5] if refit else d.val
+    result={}
+    if refit:
+        entries=[load(dep,True)['metrics'] for dep in j['dependencies']]
+        choice=min(range(len(entries)),key=lambda i:tuple(entries[i][k] for k in ('objective','crps','seconds')))
+        check(choice==s['config'],'configuration')
+    if m in NEURAL:
+        if m in (17,18):
+            from .adapter import Bank
+            d.bank=Bank(d,m,True)
+        session=Replay()
+        if m in (9,15):session.cuda()
+        net=net_for(model,session.device)
+        check(s['parameters']==sum(p.numel() for p in net.parameters()),'model size')
+        check(s['coverage']['late']>0 and s['coverage']['early']>0,'missing coverage')
+        check(s['step']>0 and len(s['curve'])==s['epoch'] and np.isfinite(s['curve']).all(),'learning curve')
+        check(s['selected']==min(s['curve'],key=lambda x:x[2])[0],'wrong checkpoint')
+        data,task,keys,meta=matrix(d,d.train[:5],model['setting'][1])
+        data=data[:16];task=task[:16]
+        vectors=None
+        if hasattr(d,'bank'):vectors=d.bank.x[d.bank.training(keys[:16],data)].to(session.device)
+        loss,_,_=sequence(net,data.to(session.device),task.to(session.device),vectors)
+        loss.backward()
+        for prefix in ('query','event','transition'):
+            params=list(getattr(net,prefix).parameters())
+            check(sum(float(p.grad.norm()) for p in params if p.grad is not None)>0,'missing gradient')
+            for field in ('gradients','changes'):
+                check(sum(v for k,v in s[field].items() if k.startswith(prefix+'.'))>0,'missing training update')
+        result['loss']=float(loss.detach())
+        if not refit:
+            table=score(predict(net,d,cases,True))
+            close(np.mean([table[h]['rmse'] for h in ['1','5']]),s['metrics']['objective'],'validation objective')
+            close(np.mean([table[h]['crps'] for h in ['1','5']]),s['metrics']['crps'],'validation CRPS')
+        result['overfit']=bool(s['overfit'][-1][2]<=(1-CFG['neural']['relative_overfit_reduction'])*s['overfit'][0][2])
+        result['updated_modules']=3
+    else:
+        if m in (12,13,14):
+            from p3.v1.dynamics import predictions
+            rows=list(predictions(model,d,cases,draws=512))
+            check(np.isfinite(s['elbo']).all() and np.all(model['scale'].numpy()>0),'variational fit')
+        elif m in (1,2,3,11):rows=[r for i in cases for r in forecast(model,d,i)]
+        else:raise ValueError('unknown fit')
+        table=score(rows)
+        if not refit:
+            close(rows,s['rows'],'inner forecast')
+            close(np.mean([table[h]['rmse'] for h in ['1','5']]),s['metrics']['objective'],'selection score')
+        result['targets']=len(rows)
+    return result
+
+def native(key,s,j):
+    from .native import Backbone,inputs
+    m=j['model']
+    name={17:'chronos',18:'qwen'}[m]
+    d=Cohort('panel');table=inputs(d)
+    group=s['panel']
+    check(group['keys']==list(table) and group['split']==d.signature,'native keys')
+    expected=score(s['rows'])
+    agreement(expected,s['metrics']['native_next_task'])
+    replay=Replay()
+    backbone=Backbone(replay,name,d)
+    v=torch.cat(group['vectors']);y=torch.cat(group['pred'])
+    count=0
+    for pos in [0,len(table)//2,len(table)-1]:
+        start=(pos//backbone_size(m))*backbone_size(m)
+        ids=group['keys'][start:start+backbone_size(m)]
+        features,mu,sd=backbone([table[i] for i in ids])
+        close(torch.stack((mu,sd),1).cpu(),y[start:start+len(ids)],'native prediction')
+        close(features.half().cpu(),v[start:start+len(ids)],'native feature')
+        count+=len(ids)
+    return dict(calls=3,examples=count)
+
+def backbone_size(m):return 128 if m==18 else 512
