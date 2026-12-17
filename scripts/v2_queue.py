@@ -76,18 +76,21 @@ def queue(mode):
                 action='resume' if phase=='paused' else 'run'
             else:continue
             gpu=jobs[k]['gpu']
+            if action=='verify' and 'method' in jobs[k]['settings'] and mode=='development':
+                # Training record reconstruction is CPU-only. Hide the devices.
+                gpu=False
             if gpu:
                 if busy or cuda_jobs>=7:continue
                 if not free():
                     busy=True
                     continue
-            if not gpu and active>=4:continue
+            if not gpu and active>=10:continue
             work=ROOT
-            if action=='resume':
+            if action=='resume' and mode!='development':
                 work=base/'revisions'/r['commit']
                 check(work.is_dir() and subprocess.check_output(['git','rev-parse','HEAD'],cwd=work,text=True).strip()==r['commit'],'missing pinned revision')
             with (folder/(k+'.log')).open('a') as log:
-                p=subprocess.Popen([sys.executable,'scripts/v2.py',action,k],stdout=log,stderr=log,cwd=work,env=dict(os.environ,PYTHONPATH=str(work)))
+                p=subprocess.Popen([sys.executable,'scripts/v2.py',action,k],stdout=log,stderr=log,cwd=work,env=dict(os.environ,PYTHONPATH=str(work),**({} if gpu else {"CUDA_VISIBLE_DEVICES":""})))
             running[k]=p,action,gpu
             print(k,action,'launched',p.pid,flush=True)
             started=True

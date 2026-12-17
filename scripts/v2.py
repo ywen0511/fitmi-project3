@@ -127,23 +127,35 @@ def execute(k,gpu):
         authorize(job)
     r=state(k)
     if r['status']=='complete':return
-    if r.get('commit',HEAD)!=HEAD:raise SystemExit('Resume in pinned revision '+r['commit'])
+    revision=r.get('commit',HEAD)
+    source=BASE/'revisions'/revision
+    if revision!=HEAD:
+        # Check dependencies with the current verifier. The worker and all
+        # its imports must still originate from the original immutable tree.
+        assert r['status']=='paused' and job.get('access')=='development'
+        assert len(revision)==40 and all(x in '0123456789abcdef' for x in revision)
+        assert source.resolve()==source and source.is_dir()
+        assert run('git','-C',str(source),'rev-parse','HEAD')==revision
+        assert not run('git','-C',str(source),'status','--porcelain','--untracked-files=no')
+        assert json.loads((source/'runs'/job['stage']/'jobs.json').read_text())==[job]
+        assert (source/'runs'/job['stage']/'source.sha').read_text().strip()==revision
+        print('Verified development dependencies before pinned resume',HEAD,revision,flush=True)
     if r.get('pid') and Path('/proc/'+str(r['pid'])).exists():raise SystemExit('Worker still active')
     stage=job['stage']
-    f=ROOT/'runs'/stage
+    f=source/'runs'/stage
     work=f/'work/0'
     out=f/'export/jobs/0'
     for p in [work,out]:p.mkdir(exist_ok=True,parents=True)
     previous=work/'STOP'
     if previous.exists():previous.rename(work/('paused-'+str(time.time_ns())))
     dump(f/'jobs.json',[job])
-    (f/'source.sha').write_text(HEAD+'\n')
+    (f/'source.sha').write_text(revision+'\n')
     env={k:v for k,v in os.environ.items() if k not in ('GH_TOKEN','GITHUB_TOKEN','P3_RELEASE_KEY_FILE','SSH_AUTH_SOCK')}
-    env.update(P3_STAGE=stage,P3_WORK=str(work),P3_EXPORT=str(out),P3_JOB_INDEX='0',CUDA_VISIBLE_DEVICES=gpu or '',P3_JOB_NAME='ucb_proj')
+    env.update(PYTHONPATH=str(source),P3_STAGE=stage,P3_WORK=str(work),P3_EXPORT=str(out),P3_JOB_INDEX='0',CUDA_VISIBLE_DEVICES=gpu or '',P3_JOB_NAME='ucb_proj')
     start=time.time()
     with (work/'worker.log').open('a') as log:
-        proc=subprocess.Popen([PYTHON,'scripts/dispatch.py',stage,'0','workers/v2.py'],env=env,stdout=log,stderr=log,start_new_session=True)
-        record(k,commit=HEAD,status='running',pid=proc.pid,started=start,job='ucb_proj',attempt=r.get('attempt',0)+1,device=gpu or 'cpu')
+        proc=subprocess.Popen([PYTHON,'scripts/dispatch.py',stage,'0','workers/v2.py'],cwd=source,env=env,stdout=log,stderr=log,start_new_session=True)
+        record(k,commit=revision,status='running',pid=proc.pid,started=start,job='ucb_proj',attempt=r.get('attempt',0)+1,device=gpu or 'cpu')
         until=min(END,start+14400)
         while proc.poll() is None:
             if time.time()>until-300:(work/'STOP').touch()
@@ -151,7 +163,7 @@ def execute(k,gpu):
             time.sleep(1)
     result=out/'outcome.json'
     if proc.returncode==0:
-        subprocess.run([PYTHON,'scripts/finish.py',stage,'--index-only'],check=True)
+        subprocess.run([PYTHON,'scripts/finish.py',stage,'--index-only'],cwd=source,env=env,check=True)
         record(k,status='complete',pid=None,elapsed=time.time()-start,hash=digest(out/'state.pt'))
     elif result.exists() and json.loads(result.read_text())['exit']==75 or previous.exists():
         record(k,status='paused',pid=None,reason='checkpoint or device change')

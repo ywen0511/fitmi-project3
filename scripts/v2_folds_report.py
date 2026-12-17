@@ -19,6 +19,9 @@ def report():
         'Validation results are limited to training diagnostics. The primary posterior failure precludes a claim of calibrated P4C uncertainty.',
         '', '| Fit | Batches | Decisions | Optimizer steps | Selected batch | Deterministic gain | Sampled gain | Random gain | Deterministic zero-week fraction | Modal template fraction | Provisional |',
         '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
+    import v2_validation_tables as tables
+    updates,spending=tables.policy_tables()
+    paths=tables.fork_table()
     for k,j in registered().items():
         if j.get('access')!='development' or not (b/(k+'.replayed')).is_file():continue
         r=j['settings'];result=receipt(k)
@@ -30,9 +33,12 @@ def report():
             feedback.append(f"| {k} | {q['probes']} | {q['responsive']} | {q['span'][2]:.6g} | {q['rank_changes']} | {q['action_changes']} | {result['repeated']} | {q['passed']} |")
         elif 'method' in r and r['stage'] in ('fit','prior','credit'):
             s=load(k,True)
+            tables.policy(k,s,updates,spending)
             a=s['validation']['deterministic']
             y=s['validation']['sampled']
             policies.append(f"| {k} | {v['rounds']} | {v['weeks']} | {v['updates']} | {v['selected']} | {a['gain'].mean():.6g} | {y['gain'].mean():.6g} | {s['random']['gain'].mean():.6g} | {a['accounting']['zero']:.4g} | {a['accounting']['modal']:.4g} | {v['provisional']} |")
+        elif r['stage']=='fork':
+            tables.forks(k,load(k,True),r,paths)
         elif r['stage']=='fit':
             if r.get('world')=='disjoint':
                 name='P4C and primary rival'
@@ -44,5 +50,5 @@ def report():
                 else:status='validation reconstructed'
             rows.append(f"| {k} | {name} | {p['steps']} | {p.get('selected') or '—'} | {p['seconds']:.3f} | {status} |")
     if len(policies)==7:policies+=['','No policy training result has completed numerical replay in this snapshot.']
-    (ROOT/'reports/v2/DEVELOPMENT.md').write_text('\n'.join(rows+feedback+policies)+'\n')
+    (ROOT/'reports/v2/DEVELOPMENT.md').write_text('\n'.join(rows+feedback+paths+policies+updates+spending)+'\n')
 if __name__=='__main__':report()
