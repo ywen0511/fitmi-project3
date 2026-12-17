@@ -135,6 +135,8 @@ def fit(c,d,name,small=False):
     if c.job['kind']=='fit' and c.seed==1701:
         winner=min((load(k) for k in c.job['dependencies']),key=lambda a:a['metrics']['criterion'])
         s.update(winner)
+        s.pop('trained',None)
+        s.pop('peak',None)
         s['lineage']='selected seed 1701 training checkpoint'
         return s['model']
     width=c.job['settings'].get('width',64)
@@ -151,6 +153,9 @@ def fit(c,d,name,small=False):
     people=d.val[:5] if small else d.val
     prefix=[split_rows(d.rows[i])[0] for i in people]
     vx=torch.tensor(np.stack([features(a[a[:,1]==j]) for a in prefix for j in range(20)]))
+    if dim:
+        from .native import vector
+        validation_emb=torch.cat([vector(dict(name=name),a) for a in prefix])
     c.cuda()
     vx=vx.cuda();vt=torch.arange(20,device="cuda").repeat(len(people))
     with torch.random.fork_rng(devices=[0]):
@@ -159,7 +164,7 @@ def fit(c,d,name,small=False):
     if 'net' in s:
         net.load_state_dict(s['net']);opt.load_state_dict(s['opt'])
     x,t,f=x.cuda(),t.cuda(),f.cuda()
-    if dim:emb=emb.cuda()
+    if dim:emb=emb.cuda();validation_emb=validation_emb.cuda()
     for epoch in range(s.get('epoch',0),2 if small else 100):
         if s.get('stale',0)>=10:break
         if 'order' not in s:s['order']=torch.randperm(len(x))
@@ -178,9 +183,9 @@ def fit(c,d,name,small=False):
             c.poll()
         model=save_net(net,name,width,dim,residual,d)
         people=d.val[:5] if small else d.val
-        if not dim:
+        if len(people):
             with torch.no_grad():
-                z=net(vx,vt).cpu().numpy().reshape(len(people),20,-1)
+                z=net(vx,vt,validation_emb if dim else None).cpu().numpy().reshape(len(people),20,-1)
                 model["_validation"]=dict(zip(people,z))
         val=criterion(list(predictions(model,d,people)))
         model.pop("_validation",None)
