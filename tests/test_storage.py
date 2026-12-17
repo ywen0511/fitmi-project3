@@ -153,10 +153,10 @@ class StorageTests(unittest.TestCase):
         with self.assertRaises(InvalidTag):
             restore(self.remote, self.base / "wrong-key")
 
-    def test_threshold(self):
+    def test_admission_independent_of_storage(self):
         usage = type(shutil.disk_usage(self.base))
-        for used in (79, 80, 90):
+        for used in (0, 79, 80, 90, 100):
             with patch("storage.shutil.disk_usage", return_value=usage(100, used, 100-used)):
-                self.assertEqual(check([self.base]), used < 80)
-        with patch("storage.subprocess.check_output", return_value="80 example"):
-            self.assertFalse(check([], self.base, 100 * 1024))
+                self.assertTrue(check([self.base], self.base, 1))
+        with patch("storage.shutil.disk_usage", side_effect=OSError):
+            self.assertTrue(check([self.base], self.base, 0))
