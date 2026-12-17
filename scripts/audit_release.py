@@ -38,7 +38,7 @@ def cleanup(folder,store):
 def audit(base,remote,final):
  repo=Path.cwd();root=repo/'.git';dest=base/('github' if remote else 'sealed')
  pending=[]
- for name in stages()+(['analysis-v1'] if final else []):
+ for name in stages()+(['analysis-v2'] if final else []):
   target=dest/name/'restored';target.parent.mkdir(parents=True,exist_ok=True)
   if target.exists():continue
   if remote:
@@ -60,7 +60,7 @@ def audit(base,remote,final):
  analyze(dest,recomputed)
  if final:
   for f in recomputed.iterdir():
-   assert sha(f)==sha(dest/'analysis-v1/restored/jobs/0'/f.name),f.name
+   assert sha(f)==sha(dest/'analysis-v2/restored/jobs/0'/f.name),f.name
   (dest/'verified.json').write_text(json.dumps(dict(verified=time.time(),stages=len(stages())+1,remote=remote)))
  print('Recomputation passed',flush=True)
  return True

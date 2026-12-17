@@ -86,7 +86,7 @@ def analyze(root,out):
   for i in idx:
    a=frames[i];point,lo,hi=ci(a.gain-frames[0].gain)
    gain,gl,gh=ci(a.gain)
-   stats.append(dict(comparison=group,method=SCHEDULE[i] if i else 'P4C-CEM',n=30,gain=gain,lower=gl,upper=gh,task=a.task.mean(),difference=point,paired_lower=lo,paired_upper=hi,regret=(best-a.gain).mean(),S1=a.S1.mean(),S2=a.S2.mean(),seconds=a.seconds.mean(),caps=a.caps.mean(),unused=a.unused.mean(),violations=a.violations.sum()))
+   stats.append(dict(comparison=group,method=SCHEDULE[i] if i else 'P4C-CEM',n=30,gain=gain,lower=gl,upper=gh,task=a.task.mean(),difference=point,paired_lower=lo,paired_upper=hi,regret=(best-a.gain).mean(),S1=a.S1.mean(),S2=a.S2.mean(),seconds=a.seconds.mean(),caps=a.caps.mean(),unused=a.unused.mean(),violations=int(a.violations.sum())))
  pd.DataFrame(stats).to_csv(out/'scheduling.csv',index=False)
  ff=pd.DataFrame(forecast);gains=np.array([x.gain.mean() for x in frames[:7]])
  for h in ['1','5','14','30']:
