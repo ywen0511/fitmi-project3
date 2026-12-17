@@ -31,3 +31,9 @@ The following drills use development histories only. They do not contribute eval
 | `scripts/v2_capability_drill.py` | 8/8 | Run the four capability implementations on two development patients each for P4C and GRU, validate serialization and reload in restricted mode |
 
 All these drills passed without unexpected exceptions. The policy drills test implementation paths only. No policy met its training minimum through these checks.
+
+## Additional reconstructions before fold dispatch
+
+The development capability drill also ran the numerical checks from `p3/v2/foldverify.py`. Eight of eight model and capability combinations passed on the two development patients. These checks recomputed individual errors, contrast scores, interval coverage, paired return or direction denominators as applicable. All six policy checks also passed the independent token, budget and reward reconstruction. The fold fitting verifier reproduced validation scores for the development LSTM, GRU and P4C. None of these tests authorizes holdout access.
+
+The development gate is reported [separately](GATE.md). Its six fresh trajectory replays and 1,152 feedback probes passed. The full forecast screen has 21 of 21 numerical receipts on the corrected panel masks. Separate static plan checks are still in progress.

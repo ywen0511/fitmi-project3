@@ -12,6 +12,10 @@ class Test:
     def finish(self,report):
         import json
         json.dumps(report,allow_nan=False)
+        from p3.v2.foldverify import capability
+        self.s["metrics"]=report
+        stage={"direction":"explain","prefixes":"learn","patients":"intervene","people":"diverse"}[next(iter(report))]
+        capability(self.s,d,e,twin,world,stage)
         b=io.BytesIO()
         torch.save(self.s,b);b.seek(0)
         torch.load(b,weights_only=True,map_location='cpu')

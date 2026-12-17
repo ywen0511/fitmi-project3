@@ -22,6 +22,8 @@ for space in ['free','library','matched']:
     for recurrent in (False,True):
         net=Actor(recurrent,space)
         batch=parity(net,world,private,d,bank,world.f(noise),rng)
+        from p3.v2.foldverify import reward
+        reward(batch,space)
         with torch.no_grad():
             state=private
             tests=[]
