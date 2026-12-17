@@ -86,6 +86,12 @@ def publish(keys,watch):
                 return subprocess.run([PYTHON,str(ROOT/'scripts/v1_transfer.py'),src.name,arg],cwd=src.parents[1],env=env).returncode
             try:
                 if time.time()<pending.get(k,0):continue
+                quota=json.loads(run("gh","api","--hostname","github.com","rate_limit"))["resources"]["core"]
+                if quota["remaining"]<110:
+                    print("GitHub publication waiting for API capacity",quota["remaining"],quota["reset"],flush=True)
+                    if not watch:return
+                    time.sleep(min(285,max(5,quota["reset"]-time.time()+1)))
+                    break
                 pending[k]=time.time()+300
                 if not done:
                     if not deliver('--active'):pending[k]=0
