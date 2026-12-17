@@ -1,0 +1,15 @@
+# Reading the pilot
+
+Use the encrypted analysis release for quantitative comparisons. On the original coordinator, results/report.md and results/differences.png point to the private restored copies. The common runtime was built from a new Conda Python 3.11 installation and managed with uv. The single authorized machine ran the pilot entirely on CPU. The two-node Slurm and GPU-specific smoke checks were inapplicable. No GPU was reserved.
+
+## Scientific choices and limits
+
+- The common forecasting mask uses observed durations as conditional inputs. It measures rate forecasting conditional on those durations. A scheduled action uses the duration solver and training-only dose scales. Missing historical task outcomes have no targets. The history count curves count visit-task observations and may end within a visit. The week curves use elapsed time.
+- P4C, P40 and P4D were compact fixed-scale MAP fits from a neutral start. The conditional level is filtered while unseen-person coefficients and between-person offsets use population centers. The fits do not estimate a new posterior over personal slopes from each prefix. The P4C twin and environment use the same training checkpoint. Agreement on matched deterministic forks is an expected consequence.
+- GRU and Transformer encode each task history into parameters for the action-dependent state decoder. The panel residual model learns offsets on the log parameter scale. PatchTST patches the masked event sequence with explicit timing channels. Mamba-3 uses a compact PyTorch single-head SISO implementation. These are small pilot variants. The shared decoder limits architectural diversity.
+- Qwen selects a valid training-decile token. Chronos uses a sparse time grid. Neither interface accepts hypothetical actions. The two bases therefore contribute forecasts, next-visit adaptation and approximate forecast dispersion. Conditional plan forks, action explanations, regret curves and CEM comparisons are unsupported for those interfaces.
+- CEM uses the same candidate count, elites, iteration count and equal continuation for all eligible twins. It samples six 30-minute days each week. The greedy and PPO schedulers choose among eight weekly patterns. The policy comparison reflects those restricted search spaces. The simulated index uses an assumed 52-week baseline. One-fold, one-seed patient bootstrap intervals do not quantify training uncertainty or establish clinical efficacy.
+
+## Reproducibility and operations
+
+The per-job commits, restricted outputs, forecast masks and costs are in the encrypted exports. The audit script reconstructs tables from fresh restores. Only validated archived generations qualify for rotation. Storage telemetry has no admission threshold. Recovery boundaries are optimizer steps, PPO updates, inference batches and patient completions. A mid-patient interruption replays that case from its deterministic initial state. The test suite exercises signal interruption with a synthetic worker. The scientific workers were checked with reload and replay tests, without deliberate live interruption of every family.

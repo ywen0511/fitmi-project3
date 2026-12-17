@@ -14,3 +14,9 @@ All 24 unit tests passed. After perturbing suffix rates and repetitions in memor
 
 All nine forecasts and the matched history curves are complete locally. The 33 upstream stages passed encrypted local reconstruction. Authenticated GitHub write permission verified for the fixed repository. Publication is underway. Reporting adds Matplotlib after all fitting and evaluation completed. The final stage restores independently from the archived inputs to the analysis.
 The first reporting attempt stopped when serializing a NumPy count. Report-only retry analysis-v2 converts the count to a Python integer. No scientific cell was rerun.
+
+## Final audit on 2026-12-17 at 04:49 UTC
+
+All 34 results releases passed remote download, authenticated decryption and fresh restoration. Recomputed CSV and index files match analysis-v2 byte for byte. All 33 stages with checkpoints have a verified latest recovery receipt. Cleanup retired superseded generations only after recovery verification. No queued deliveries remain. See [release index](RELEASES.md), [method notes](METHOD_NOTES.md) and [operating instructions](OPERATING.md).
+
+The registered experiments ran for every supported cell. Scientific coverage is partial for action-dependent tests of the forecast-only bases. No GPU allocations were made. The supplied synthetic interruption test and scientific checkpoint reloads passed. The full per-family forced-interruption drill and two-node smoke tests were not performed.
