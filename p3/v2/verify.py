@@ -267,7 +267,10 @@ def fit(key,s,j):
     if refit:
         entries=[load(dep,True)['metrics'] for dep in j['dependencies']]
         choice=min(range(len(entries)),key=lambda i:tuple(entries[i][k] for k in ('objective','crps','seconds')))
-        check(choice==s['config'],'configuration')
+        if m in (1,2,3,11):
+            from .grid import registry
+            check(choice==s['selected'] and model['setting']==registry()[m-1]['settings'][choice],'statistical configuration')
+        else:check(choice==s['config'],'configuration')
     if m in NEURAL:
         if m in (17,18):
             from .adapter import Bank

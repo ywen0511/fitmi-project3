@@ -1,0 +1,16 @@
+{
+  "4":{"validated":true,"test":"scripts/v2_arch.py","reference":"torch.nn.LSTM"},
+  "5":{"validated":true,"test":"scripts/v2_arch.py","reference":"torch.nn.GRU"},
+  "6":{"validated":true,"test":"scripts/v2_arch.py","reference":"torch.nn.TransformerEncoder unpadded"},
+  "7":{"validated":false,"test":"scripts/v2_structured.py","reason":"SciPy and upstream HiPPO agreement only. Full S4 upstream comparison unresolved."},
+  "8":{"validated":true,"test":"scripts/v2_structured.py","reference":"s5-pytorch 0.2.1 upstream scan"},
+  "9":{"validated":true,"test":"scripts/v2_selective.py 9","reference":"Mamba2Simple batch forward"},
+  "10":{"validated":true,"test":"scripts/v2_continuous.py","reference":"torchdiffeq adaptive integration, PyTorch GRUCell"},
+  "15":{"validated":true,"test":"scripts/v2_selective.py 15","reference":"Mamba3 upstream SISO batch forward"},
+  "16":{"validated":false,"test":"scripts/v2_arch.py","reason":"Masked patch transformer component checks only. Upstream PatchTST comparison unresolved."},
+  "17":{"validated":true,"test":"scripts/v2.py verify native-17","reference":"pinned local Chronos2Pipeline","require":"fresh calls and removal tests"},
+  "18":{"validated":true,"test":"scripts/v2.py verify native-18","reference":"pinned local Qwen3ForCausalLM","require":"fresh calls and removal tests"},
+  "19":{"validated":false,"test":"scripts/v2_arch.py","reason":"GRU equivalence only. Full GRU-D decay comparison unresolved."},
+  "20":{"validated":true,"test":"scripts/v2_continuous.py","reference":"torchcde causal interpolation against adaptive integration"},
+  "21":{"validated":false,"reason":"P4C prior unsupported and hybrid component removal evidence pending"}
+}
