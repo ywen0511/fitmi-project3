@@ -1,0 +1,9 @@
+{
+  "candidate_days_per_second": 13308.044485307568,
+  "cuda": "13.0",
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "forward_backward_seconds": 1.0290067410096526,
+  "memory": 101973950464,
+  "peak": 56751616,
+  "seconds": 1.09633443900384
+}
