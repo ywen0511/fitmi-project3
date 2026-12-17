@@ -38,6 +38,9 @@ class CDE(nn.Module):
         return path[:,-1],control
 
 def backbone(m,w,context):
+    if m in (7,8):
+        from .structured import Structured
+        return Structured(m,w)
     if m in (9,15):
         from .selective import Selective
         return Selective(m,w,context)
