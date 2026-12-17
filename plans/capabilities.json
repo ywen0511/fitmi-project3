@@ -1,0 +1,65 @@
+[
+  {
+    "twin": 0,
+    "kind": "capabilities",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": false
+  },
+  {
+    "twin": 1,
+    "kind": "capabilities",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": false
+  },
+  {
+    "twin": 2,
+    "kind": "capabilities",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": false
+  },
+  {
+    "twin": 3,
+    "kind": "capabilities",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": false
+  },
+  {
+    "twin": 4,
+    "kind": "capabilities",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": false
+  },
+  {
+    "twin": 5,
+    "kind": "capabilities",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": false
+  },
+  {
+    "twin": 6,
+    "kind": "capabilities",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": false
+  },
+  {
+    "twin": 7,
+    "kind": "capabilities",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": false
+  },
+  {
+    "twin": 8,
+    "kind": "capabilities",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": false
+  }
+]
