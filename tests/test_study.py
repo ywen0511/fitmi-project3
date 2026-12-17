@@ -15,7 +15,7 @@ class Checks(unittest.TestCase):
   self.assertEqual(dose(0,1,1,1),0.)
   self.assertEqual(dose(60,5,2,1),2.073)
  def test_resume(self):
-  for n in ['GRU','Transformer','PatchTST']:
+  for n in ['GRU','Transformer','PatchTST','Mamba-3']:
    a=Encoder(n);b=Encoder(n);b.load_state_dict(a.state_dict())
    x=torch.ones(2,20,24,9);p=torch.ones(20,12)
    torch.testing.assert_close(a(x,p),b(x,p))

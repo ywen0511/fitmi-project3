@@ -146,15 +146,19 @@ class Encoder(nn.Module):
   super().__init__()
   self.patch=name=='PatchTST'
   self.trans=name in ('Transformer','PatchTST')
+  self.mamba=name=="Mamba-3"
   self.embed=nn.Embedding(20,16)
   self.input=nn.Linear(36 if self.patch else 9,16)
   self.pos=nn.Parameter(torch.randn(24,16)*.02)
   self.enc=nn.TransformerEncoder(nn.TransformerEncoderLayer(16,2,32,dropout=0,batch_first=True),2) if self.trans else nn.GRU(16,16,batch_first=True)
+  if self.mamba:
+   from .mamba import Mamba3
+   self.enc=Mamba3()
   self.output=nn.Linear(16,6)
  def forward(self,x,base):
   z=x.reshape(-1,6 if self.patch else 24,36 if self.patch else 9)
   z=self.input(z)+self.pos[:z.size(1)]+self.embed.weight.repeat(len(x),1)[:,None]
-  h=self.enc(z) if self.trans else self.enc(z)[0]
+  h=self.enc(z) if self.trans or self.mamba else self.enc(z)[0]
   delta=self.output(h[:,-1]).view(len(x),20,6)
   return torch.cat([base[:,:6]*torch.exp(2*torch.tanh(delta/2)),base[:,6:].expand(len(x),-1,-1)],2)
 
