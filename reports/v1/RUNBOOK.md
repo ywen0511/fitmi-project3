@@ -27,3 +27,12 @@ source scripts/ucb_env.sh --require
 ```
 
 The watcher reads each pinned source tree. Recovery and result packages use distinct authenticated encrypted releases. Keep the original key and its restricted backup separate from all work products. Never reinitialize a missing key. Local completion alone does not establish delivery. Verify requires a restored package, payload checksums, a matching source revision and a recovery receipt.
+
+The r1 amendment uses records-r1 in the restricted root and immutable stages beginning with v1-20261217a-r1. The original run has a separate ledger and superseded releases. After the corrected panel, start the dependency scheduler on the designated compute host from the newest reviewed deployment. It calls the same execution path as the run command, uses the original deadline and does not keep any device allocated between workers. The second and third training seeds depend on the first-seed analysis.
+
+```bash
+source scripts/ucb_env.sh --require
+source cluster/offline.sh
+"$UCB_PYTHON" scripts/v1_checks.py
+"$UCB_PYTHON" scripts/v1_pipeline.py
+```

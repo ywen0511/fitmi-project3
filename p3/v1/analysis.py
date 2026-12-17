@@ -140,5 +140,12 @@ def run(c):
         c.s['step']=c.s.get('step',0)+1
         c.poll()
     report=analyze(load,d.cases,seeds,tick)
+    from .evidence import ledger,ablate
+    c.s["evidence"]=ledger()
+    for name in ("chronos","qwen"):
+        for seed in seeds:
+            key="fit-"+name+"-"+str(seed)
+            c.s.setdefault("ablations",{})[key]=ablate(load(key)["model"],d,d.cases)
+            tick()
     c.s['report']=report
     c.finish(dict(winner=report['winner'],people=30,models=9,resamples=2000))

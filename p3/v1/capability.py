@@ -30,7 +30,7 @@ def curve(model,d,a):
     return np.array(curves)
 
 
-def paths(model,d,a,plans,n,seed,update=True):
+def paths(model,d,a,plans,n,seed,update=True,stream=1):
     if 'base' in model:
         p,_,sd=condition(model,d,a if update else a[:0])
     else:
@@ -39,7 +39,7 @@ def paths(model,d,a,plans,n,seed,update=True):
     out=np.empty((n,len(plans),14,10))
     for rep in range(n):
         rng=np.random.default_rng([seed,rep,0])
-        z=np.random.default_rng([seed,rep,1]).standard_normal((183,10))
+        z=np.random.default_rng([seed,rep,stream]).standard_normal((183,10))
         if 'base' in model:
             q=perturb(model,p,sd,rng)
             _,u,total,t=history(a,q,len(a),d.mean,d.sd,update)
@@ -52,7 +52,7 @@ def paths(model,d,a,plans,n,seed,update=True):
     return out
 
 
-def intervention(model,d,a,seed,update=True):
+def intervention(model,d,a,seed,update=True,stream=1):
     y=paths(model,d,a,PLANS,16,seed,update)
     return (pr.score(y[:,:,-1],78)-pr.score(y[:,:,0],52)).mean(0)
 
@@ -68,6 +68,8 @@ def compare(p,q):
 def diversity(model,d,a,patient,e,b,seed):
     plans=PLANS[[0,1,12]]
     y=paths(model,d,a,plans,128,seed)
+    paired=paths(model,d,a,plans,128,seed,stream=3)
+    within=np.square(y-paired).mean(0)/2
     truth=paths(patient,e,b,plans,128,seed+10000)
     rng=np.random.default_rng([seed,2])
     measured=np.maximum(0,np.rint(15*(y+pr.NOISE*rng.normal(size=y.shape)))/15)
@@ -78,13 +80,15 @@ def diversity(model,d,a,patient,e,b,seed):
     stats=dict(crps=float(crps.mean()),endpoint_sd=y[:,:,-1].std(0).mean().item(),
         measurement=float((measured-y).var(0).mean()),baseline_parameter=float(y[:,:,0].var(0).mean()),
         change_variance=float((y[:,:,-1]-y[:,:,0]).var(0).mean()))
+    stats["process"]=float(within.mean())
+    stats["parameter"]=float((y.var(0,ddof=1)-within).mean())
     centered=y-y.mean(0)
     stats['lag']=float(np.corrcoef(centered[:,:,1:].ravel(),centered[:,:,:-1].ravel())[0,1])
     for k in [90,95]:
         lo,hi=np.quantile(measured,[(100-k)/200,1-(100-k)/200],axis=0)
         stats['coverage'+str(k)]=float(((obs>=lo)&(obs<=hi)).mean())
         stats['width'+str(k)]=float((hi-lo).mean())
-    return stats,torch.tensor(np.stack([y,measured,truth,obs]),dtype=torch.float32)
+    return stats,torch.tensor(np.stack([y,measured,truth,obs,paired]),dtype=torch.float32)
 
 
 def run(c):
