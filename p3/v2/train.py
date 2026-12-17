@@ -25,6 +25,7 @@ def run(c):
         d=Cohort('inner')
         idx=j['settings']['configuration']
     else:raise ValueError('unknown stage')
+    c.s["config"]=idx
     setting=registry()[m-1]['settings'][idx]
     if m in NEURAL:
         from .neural import train

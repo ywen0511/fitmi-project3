@@ -80,6 +80,10 @@ class Cell:
         pause=self.rec.stopping() or time.time()>=self.deadline
         if self.gpu_start and time.time()-self.last_poll>2:
             self.last_poll=time.time()
+            from .devices import query
+            for uid,util,mem in query("gpu","uuid,utilization.gpu,memory.used"):
+                if uid==os.environ["CUDA_VISIBLE_DEVICES"]:
+                    self.s.setdefault("telemetry",[]).append([self.elapsed(),int(util),int(mem)])
             pause |= not alone(os.environ['CUDA_VISIBLE_DEVICES'])
         if pause or milestone or best or self.rec.due():self.save(best)
         if pause or self.rec.stopping():raise SystemExit(75)

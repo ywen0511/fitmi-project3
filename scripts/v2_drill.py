@@ -8,7 +8,8 @@ from p3.v2 import posterior
 def compare(a,b):
     if isinstance(a,dict):
         assert a.keys()==b.keys()
-        for k in a:compare(a[k],b[k])
+        for k in a:
+            if k!='telemetry':compare(a[k],b[k])
     elif isinstance(a,(tuple,list)):
         assert len(a)==len(b)
         for x,y in zip(a,b):compare(x,y)
