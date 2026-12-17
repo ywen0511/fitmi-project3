@@ -17,5 +17,6 @@ class Acceptance(unittest.TestCase):
         self.assertEqual(len(library()),32)
     def test_grid(self):
         jobs=build()
-        self.assertEqual(sum(j['kind']=='cem' for j in jobs.values()),21)
+        self.assertEqual(sum(j['kind']=='cem' for j in jobs.values()),27)
+        self.assertEqual(len(jobs),250)
         self.assertEqual(sum(j['kind']=='ppo' for j in jobs.values()),12)
