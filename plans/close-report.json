@@ -1,0 +1,1 @@
+[{"kind":"completion-report","seed":1701,"fold":0,"checkpoint":false,"forecast_horizons":[1,5,14,30],"retention_draws":128,"plan":"P2","comparison":"P4C-prefix, P40, P4D, GRU, Transformer, Mamba-3, PatchTST-daily, Chronos-2+action, Qwen3-8B+action","uncertainty":"paired bootstrap, 1000 replicates, all repeated outcomes nested by patient"}]

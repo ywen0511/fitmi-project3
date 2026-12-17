@@ -1,0 +1,62 @@
+{
+  "capabilities": {
+    "exit": 75,
+    "parity": true,
+    "seconds": 2.32
+  },
+  "cem": {
+    "exit": 75,
+    "parity": true,
+    "seconds": 6.29
+  },
+  "chronos": {
+    "exit": 75,
+    "parity": true,
+    "seconds": 27.09
+  },
+  "equal": {
+    "exit": 75,
+    "parity": true,
+    "seconds": 0.85
+  },
+  "fixed": {
+    "exit": 75,
+    "parity": true,
+    "seconds": 3.14
+  },
+  "map": {
+    "exit": 75,
+    "parity": true,
+    "seconds": 1.78
+  },
+  "neural": {
+    "exit": 75,
+    "parity": true,
+    "seconds": 2.94
+  },
+  "patch": {
+    "exit": 75,
+    "parity": true,
+    "seconds": 2.13
+  },
+  "personal": {
+    "exit": 75,
+    "parity": true,
+    "seconds": 0.39
+  },
+  "ppo": {
+    "exit": 75,
+    "parity": true,
+    "seconds": 1.79
+  },
+  "qwen": {
+    "exit": 75,
+    "parity": true,
+    "seconds": 57.37
+  },
+  "rppo": {
+    "exit": 75,
+    "parity": true,
+    "seconds": 2.22
+  }
+}

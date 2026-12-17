@@ -6,6 +6,7 @@ EQUAL=plans()[0]
 CHOICES=plans()[:,:7].copy()
 BETA=.185/pr.SD
 def checkpoint(i):
+ if i>=7:return Path(f"runs/close-fit-v1/restored/jobs/{i-7}/state.pt")
  f=Path(f'runs/fit-{i}-v1/restored/jobs/0/state.pt')
  if i==0:assert digest(f)==json.loads(Path('plans/freeze.json').read_text())['state_sha256']
  return f
@@ -120,10 +121,18 @@ class Policy(nn.Module):
   h=self.body(x)[0] if self.recurrent else self.body(x)
   return torch.distributions.Categorical(logits=self.actor(h).masked_fill(~self.legal,-torch.inf)),self.critic(h).squeeze(-1)
 
-def episode(d,person,patient,twin,method,policy=None,seed=1701):
+def episode(d,person,patient,twin,method,policy=None,seed=1701,resume=None,boundary=None):
  start=time.monotonic();e=Evaluator(d,person,patient,twin,seed,method!='frozen')
  inputs=[]
- for day in range(0,168,7):
+ first=0
+ if resume is not None:
+  assert resume['key']==e.key and resume['method']==method
+  first=resume['day']
+  assert first in range(7,169,7)
+  inputs=[np.array(x,dtype=np.float32) for x in resume['inputs']]
+  for k,v in resume['state'].items():
+   setattr(e,k,np.array(v) if k in ('p','b','a') else v)
+ for day in range(first,168,7):
   e.assess(day)
   if method=='equal':a=CHOICES[0]
   elif policy is not None:
@@ -132,11 +141,16 @@ def episode(d,person,patient,twin,method,policy=None,seed=1701):
   else:
    a=plan(e.b,e.bt,e.t,d,day,np.random.default_rng([1701,int(person),day,3]),method=='greedy')
   e.apply(day,a)
+  if boundary is not None:
+   fields=('p','b','total','bt','obs','a','caps')
+   state={k:(v.tolist() if isinstance(v,np.ndarray) else v) for k in fields for v in [getattr(e,k)]}
+   boundary(dict(key=e.key,method=method,day=day+7,state=state,inputs=[v.tolist() for v in inputs]))
  row=e.result();row.update(seconds=time.monotonic()-start,gpu_hours=0)
  return row
 
-def update_ppo(d,policy,opt,people,params,step):
- envs=[Evaluator(d,i,r,r,1701+step) for i,r in zip(people,params)]
+def update_ppo(d,policy,opt,people,params,step,twins=None):
+ if twins is None:twins=params
+ envs=[Evaluator(d,i,r,b,1701+step) for i,r,b in zip(people,params,twins)]
  x=[];act=[];old=[];vs=[];rewards=[]
  with torch.no_grad():
   for day in range(0,168,7):

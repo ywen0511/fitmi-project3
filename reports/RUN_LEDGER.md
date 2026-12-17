@@ -20,3 +20,7 @@ The first reporting attempt stopped when serializing a NumPy count. Report-only 
 All 34 results releases passed remote download, authenticated decryption and fresh restoration. Recomputed CSV and index files match analysis-v2 byte for byte. All 33 stages with checkpoints have a verified latest recovery receipt. Cleanup retired superseded generations only after recovery verification. No queued deliveries remain. See [release index](RELEASES.md), [method notes](METHOD_NOTES.md) and [operating instructions](OPERATING.md).
 
 The registered experiments ran for every supported cell. Scientific coverage is partial for action-dependent tests of the forecast-only bases. No GPU allocations were made. The supplied synthetic interruption test and scientific checkpoint reloads passed. The full per-family forced-interruption drill and two-node smoke tests were not performed.
+
+## Completion pass, 2026-12-17 05:07 UTC
+
+The owner requested completion of the missing cells. Retain the frozen simulator, patient keys, trajectories of unchanged models, one training seed and the original deadline. The archived P4C best generation supplies training-only priors. Test the two added action adapters, prefix personalization and daily patches under plans/completion.json. Use only the authorized single host and the local CPU scheduler. The original forecast-only outputs remain distinct.

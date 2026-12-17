@@ -247,6 +247,9 @@ def fit(d,name,rec,out,anchor=None):
 def predict(file,d,people,axis='v',cut=5):
  s=torch.load(file,weights_only=True,map_location='cpu')
  assert s['signature']==d.signature
+ if s.get("adapted"):
+  from .adapt import adapted
+  return adapted(s,d,people,axis,cut)
  w=s['winner']
  if 'net' not in w:return np.repeat(w['base'].numpy()[None],len(people),0)
  net=Encoder(s['name']);net.load_state_dict(w['net'])
