@@ -36,14 +36,14 @@ class Recurrent:
                 yes=r[:,0]>=0
                 prior=a[(a[:,2]<row[2])&(a[:,8]>=0)]
                 cross=self.f([prior[:,5].sum()/(len(prior)+5)])
-                nxt,_,_=self.net.advance(section,r[:,0].long(),r[:,5]/60,r[:,2]-when[j],r[:,2],r[:,6],r[:,8],cross,r[:,4],yes,~yes,yes)
+                nxt,_,_=self.net.advance(section,r[:,0].long(),r[:,5]/60,r[:,2]-when[j],r[:,2],r[:,6],r[:,8],cross,r[:,4],yes,~yes,yes,self.prefix(i,idx,j) if hasattr(self,"prefix") else None)
                 for old,new in zip(state,nxt):old[j]=new[0]
                 when[j]=r[0,2];hist+=r[0,4];count+=1
             t=float(a[-1,3]) if len(a) else 0.
             day=float(a[-1,12]) if len(a) else 0.
             all_states.append((*[x[self.ids] for x in state],self.f(a[:,4].sum()),self.f(t),self.f(day),hist,count,self.f(t)-when[self.ids]))
         return tuple(torch.stack(items) for items in zip(*all_states))
-    def event(self,state,minutes,day,test=False,observed=None):
+    def event(self,state,minutes,day,test=False,observed=None,representation=None):
         *latent,total,origin,dow,hist,count,dt=state
         b=len(total)
         flat=lambda a:a.reshape(b*10,*a.shape[2:])
@@ -59,7 +59,7 @@ class Recurrent:
             peek=list(args);peek[2]=torch.zeros_like(task,dtype=minutes.dtype)
             peek[8]=torch.zeros_like(peek[8]);peek[9]=torch.zeros_like(peek[9])
             _,base,_=self.net.advance(*peek)
-        new,mu,sd=self.net.advance(*args)
+        new,mu,sd=self.net.advance(*args,backbone=representation)
         mu=mu.view(b,10)
         y_actual=mu if observed is None else observed
         uptake=(minutes*60*y_actual/self.scale).clamp(0,2.073)

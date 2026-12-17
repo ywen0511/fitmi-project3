@@ -41,11 +41,14 @@ def mechanism_paths(model,d,i,seed,plans=PLANS,n=16):
     return np.array(tests)
 
 @torch.no_grad()
-def simulate(twin,i,seed,plans=PLANS,n=16,stream=1,poll=lambda:None,chunk=48):
+def simulate(twin,i,seed,plans=PLANS,n=16,stream=1,poll=lambda:None,chunk=48,recovery=None):
     state=twin.initial([i])
     eps=np.stack([np.random.default_rng([seed,i,r,stream]).standard_normal((183,2,10)) for r in range(n)])
-    blocks=[]
-    for first in range(0,len(plans),chunk):
+    if recovery is None:recovery={}
+    if recovery:assert recovery['id']==[i,seed,stream,chunk,n]
+    recovery['id']=[i,seed,stream,chunk,n]
+    blocks=[x.numpy() for x in recovery.get('completed',[])]
+    for first in range(len(blocks)*chunk,len(plans),chunk):
         x=plans[first:first+chunk]
         size=n*len(x)
         current=tuple(q.repeat_interleave(size,0) for q in state)
@@ -53,7 +56,10 @@ def simulate(twin,i,seed,plans=PLANS,n=16,stream=1,poll=lambda:None,chunk=48):
         actions=twin.f(np.tile(x,(n,1,1)))
         noise=twin.f(eps).repeat_interleave(len(x),0)
         test_noise=twin.f(pr.NOISE)
-        for day in range(183):
+        if 'state' in recovery:
+            current=tuple(x.to(actions.device) for x in recovery['state'])
+            tests=[x.to(actions.device) for x in recovery['tests']]
+        for day in range(recovery.get('next_day',0),183):
             for test in ([True] if day%14==0 else [])+([False] if day<182 else []):
                 a=torch.full_like(actions[:,0],.25) if test else actions[:,day]
                 _,mu,sd,_=twin.event(current,a,day,test)
@@ -62,8 +68,13 @@ def simulate(twin,i,seed,plans=PLANS,n=16,stream=1,poll=lambda:None,chunk=48):
                     y=(15*(mu+test_noise*noise[:,day,0])).round().clamp_min(0)/15
                 else:y=torch.where(a>0,(mu+sd*noise[:,day,1]).clamp_min(0),0.)
                 current=twin.event(current,a,day,test,y)[0]
-            if day%14==0:poll()
+            if day%14==0 or hasattr(twin,'stats'):
+                recovery.update(next_day=day+1,state=current,tests=tests)
+                poll()
         blocks.append(torch.stack(tests,1).reshape(n,len(x),14,10).cpu().numpy())
+        for k in ('state','tests','next_day'):recovery.pop(k,None)
+        recovery.setdefault('completed',[]).append(torch.from_numpy(blocks[-1]))
+    recovery.clear()
     return np.concatenate(blocks,1)
 
 def analyse(tests):
@@ -111,7 +122,7 @@ def run(c):
         for person in people[len(saved):]:
             i=int(person)
             if isinstance(t,Mechanism):a=mechanism_paths(model,d,i,5101)
-            else:a=simulate(t,i,5101,stream=stream,poll=c.poll,chunk=4 if m in (6,7,9,15,16) else 48)
+            else:a=simulate(t,i,5101,stream=stream,poll=c.poll,recovery=s.setdefault('boundary',{}),chunk=4 if m in (6,7,9,15,16) else 48)
             scores=analyse(a)
             saved.append(pack(dict(person=i,paths=a,scores=scores,known=simulated_truth(d,i),peak=float(abs(a).max()))))
             s.update(step=s.get('step',0)+1,examples=s.get('examples',0)+16*48)
