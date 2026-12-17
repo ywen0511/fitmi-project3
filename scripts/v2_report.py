@@ -15,6 +15,7 @@ def report():
     jobs=registered()
     from p3.v2.lateverify import code
     state={k:read(REC/(k+'.json')) for k in jobs}
+    architecture=read(DIR/'architecture.json')
     totals=collections.Counter()
     titles=['# Acceptance register','','Execution, integrity, implementation validity and benefit are independent. A dash means an assessment has not been made. Unassigned slots stay visible until the signed selection is available.','',
     '| Cell | Execution | Integrity | Numerical replay | Scientific acceptance | Benefit |','|---|---|---|---|---|---|']
@@ -22,17 +23,22 @@ def report():
     '| Job and release | Wall seconds | CUDA hours | Samples | Mean GPU % | Peak CUDA MiB | Peak RSS MiB | Steps | Examples | Epochs | Selected | Parameters |','|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
     values={}
     intervals={}
-    probe=['# Restored panel feedback','','Each comparison uses 786 locked probes across weeks 2, 12 and 22, with warm, cold and observed training histories. The last column counts probes at which the executed allocation changed after both rounds. The same person contributes multiple probes. The cancellation check alone cannot establish improved outcomes.','','| Model | Responsive | Independently repeated | Median span | Maximum span | Ranking changes | Allocation changes |','|---|---:|---:|---:|---:|---:|---:|']
+    probe=['# Restored panel feedback','','Each comparison uses 786 locked probes across weeks 2, 12 and 22, with warm, cold and observed training histories. The last column counts probes at which the selected allocation changed after both rounds. The same person contributes multiple probes. The cancellation check alone cannot establish improved outcomes.','','| Model | Responsive | Independently repeated | Median span | Maximum span | Ranking changes | Allocation changes |','|---|---:|---:|---:|---:|---:|---:|']
     from p3.v2.analysis import forecast_intervals
     from p3.v2.rescore import expand as masks
     from p3.v2.rescore import Cohort,corrected
     panel=Cohort("panel")
     for key,r in state.items():
-        phase=r.get('status','planned')
+        phase=r.get('status',jobs[key].get('status','planned'))
         totals[phase]+=1
         integrity='pending'
         replay='pending'
-        science='pending'
+        science=jobs[key]['settings'].get('exclusion') or 'pending'
+        model=jobs[key]['model']
+        if phase!='excluded' and str(model) in architecture and not architecture[str(model)]['validated']:
+            science='upstream or component evidence unresolved'
+        if model in (12,13,14,21) and key!='posterior' and not key.startswith('nuts-'):
+            science='posterior unsupported for adaptive claims'
         if (REC/(key+'.verified')).exists():
             receipt=read(REC/(key+'.verified'))
             assert r['commit']==receipt['commit'] and r['hash']==digest(restored(key))
@@ -52,22 +58,33 @@ def report():
             proof=read(REC/(key+'.replayed'))
             if proof.get('hash')==r['hash'] and proof.get('verifier')==code(key):
                 replay='replayed'
+                totals['replayed']+=1
+                if key=='milestone':science='development loop passed'
+                if key.startswith('fixed-') and not proof['result'].get('stable'):science='unstable'
+                elif key.startswith('fixed-') and not proof['result']['feedback']['passed']:science='nonresponsive on locked probes'
                 if key.startswith('fixed-') and proof['result'].get('stable'):
                     f=v['feedback']
                     probe.append(f"| [{NAMES[jobs[key]['model']-1]}]({link+key}) | {f['responsive']} | {proof['result']['repeated']} | {f['span'][2]:.6g} | {f['max_span']:.6g} | {f['rank_changes']} | {f['action_changes']} |")
         titles.append(f'| {key} | {phase} | {integrity} | {replay} | {science} | — |')
     slots=read(DIR/'expanded.json') or expand([None]*5)
-    for k in sorted(slots.keys()-jobs.keys()):titles.append(f'| {k} | planned | — | — | pending | — |')
+    for k in (k for k in slots if k not in jobs):titles.append(f'| {k} | planned | — | — | pending | — |')
     write('ACCEPTANCE',titles)
     write('COMPUTE',delivery)
-    screen=['# Development panel screening','','Only authenticated restored results appear here. The primary comparison uses conditional visit predictions with observed duration as a proxy. The native controls have their own next-task target. No family has passed the full promotion procedure yet.','',
+    screen=['# Development panel screening','','Only authenticated restored results appear here. The primary comparison uses conditional visit predictions with observed duration as a proxy. The native controls have their own next-task target. The eligibility column distinguishes blocked adaptive claims from forecast evidence.','',
     '| ID | Candidate | Forecast evidence | Fixed-plan sensitivity | Eligibility |','|---:|---|---|---|---|']
     scores=['','## Restored conditional scores','','| Candidate | Horizon | Patients | Rows | RMSE | MAE | CRPS | Coverage 90 | Width 90 | Coverage 95 | Width 95 |','|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
     for i,name in enumerate(NAMES,1):
         k='screen-'+str(i)
         fixed='fixed-'+str(i)
         eligibility='forecast only' if i==1 else 'pending'
+        if str(i) in architecture and not architecture[str(i)]['validated']:eligibility=architecture[str(i)]['reason']
+        if i in (12,13,14):eligibility='Posterior convergence failed. Control only.'
+        if 'selection' in values and (REC/'selection.replayed').exists():
+            row=values['selection']['rows'][i-1]
+            eligibility=', '.join(row['reasons']) or ('retained' if i in CFG['anchors']+values['selection']['winners'] else 'eligible, outside promotion cutoff')
         phase='restored' if k in values else state[k].get('status','planned')
+        if i==18 and fixed not in values and any(state['panelpart-'+str(j)].get('status')=='running' for j in range(7)):
+            state[fixed]={'status':'running in partitions'}
         screen.append(f"| {i:02} | {name} | {phase} | {state.get(fixed,{}).get('status','—' if i==1 else 'planned')} | {eligibility} |")
         for h,t in values.get(k,{}).get('table',{}).items():
             nums=' | '.join(format(t[x],'.5g') for x in ['rmse','mae','crps','coverage90','width90','coverage95','width95'])
@@ -82,7 +99,7 @@ def report():
     write('FEEDBACK',probe)
     status=(OUT/'STATUS.md').read_text().split('## Snapshot')[0].rstrip()
     date=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
-    write('STATUS',[status,'','## Snapshot on '+date,'',f"Of {len(jobs)} jobs including supplemental diagnostics, {totals['complete']} finished, {totals['restored']} passed encrypted restoration, {totals['running']} are running and {totals['paused']} are paused and {totals['planned']} are planned. {totals['failed']} currently have failed execution status. All {len(slots)} downstream slots remain pending. See [acceptance](ACCEPTANCE.md), [screening](SCREENING.md), [release and compute accounting](COMPUTE.md) and the [ledger](RUN_LEDGER.md)."])
+    write('STATUS',[status,'','## Snapshot on '+date,'',f"Of {len(jobs)} jobs including supplemental diagnostics, {totals['complete']} finished, {totals['restored']} passed encrypted restoration, {totals['replayed']} passed numerical replay, {totals['running']} running, {totals['paused']} paused and {totals['planned']} planned. {totals['failed']} currently have failed execution status. All {len(slots)} downstream slots remain pending. See [acceptance](ACCEPTANCE.md), [screening](SCREENING.md), [release and compute accounting](COMPUTE.md) and the [ledger](RUN_LEDGER.md)."])
     print(totals)
 
 def gate():

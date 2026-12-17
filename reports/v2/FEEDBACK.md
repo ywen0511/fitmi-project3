@@ -1,6 +1,6 @@
 # Restored panel feedback
 
-Each comparison uses 786 locked probes across weeks 2, 12 and 22, with warm, cold and observed training histories. The last column counts probes at which the executed allocation changed after both rounds. The same person contributes multiple probes. The cancellation check alone cannot establish improved outcomes.
+Each comparison uses 786 locked probes across weeks 2, 12 and 22, with warm, cold and observed training histories. The last column counts probes at which the selected allocation changed after both rounds. The same person contributes multiple probes. The cancellation check alone cannot establish improved outcomes.
 
 | Model | Responsive | Independently repeated | Median span | Maximum span | Ranking changes | Allocation changes |
 |---|---:|---:|---:|---:|---:|---:|

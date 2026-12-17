@@ -8,10 +8,10 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | audit-decoding | complete | restored | replayed | pending | — |
 | history | complete | restored | replayed | pending | — |
 | posterior | complete | restored | failed, undefined tail ESS | failed convergence | — |
-| development-14 | complete | restored | replayed | pending | — |
+| development-14 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
 | development-5 | complete | restored | replayed | pending | — |
 | development-4 | complete | restored | replayed | pending | — |
-| milestone | running | pending | pending | pending | — |
+| milestone | complete | pending | pending | pending | — |
 | inner-1-0 | complete | restored | replayed | pending | — |
 | refit-1 | complete | restored | replayed | pending | — |
 | screen-1 | complete | restored | replayed | pending | — |
@@ -24,7 +24,7 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | inner-3-1 | complete | restored | replayed | pending | — |
 | refit-3 | complete | restored | replayed | pending | — |
 | screen-3 | complete | restored | replayed | pending | — |
-| fixed-3 | running | pending | pending | pending | — |
+| fixed-3 | complete | pending | pending | pending | — |
 | inner-4-0 | complete | restored | replayed | pending | — |
 | inner-4-1 | complete | restored | replayed | pending | — |
 | refit-4 | complete | restored | replayed | pending | — |
@@ -40,16 +40,16 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | refit-6 | complete | restored | replayed | pending | — |
 | screen-6 | complete | restored | replayed | pending | — |
 | fixed-6 | complete | restored | replayed | pending | — |
-| inner-7-0 | complete | restored | replayed | pending | — |
-| inner-7-1 | complete | restored | replayed | pending | — |
-| refit-7 | complete | restored | replayed | pending | — |
-| screen-7 | complete | restored | replayed | pending | — |
-| fixed-7 | complete | pending | pending | pending | — |
+| inner-7-0 | complete | restored | replayed | upstream or component evidence unresolved | — |
+| inner-7-1 | complete | restored | replayed | upstream or component evidence unresolved | — |
+| refit-7 | complete | restored | replayed | upstream or component evidence unresolved | — |
+| screen-7 | complete | restored | replayed | upstream or component evidence unresolved | — |
+| fixed-7 | complete | pending | pending | upstream or component evidence unresolved | — |
 | inner-8-0 | complete | restored | replayed | pending | — |
 | inner-8-1 | complete | restored | replayed | pending | — |
 | refit-8 | complete | restored | replayed | pending | — |
 | screen-8 | complete | restored | replayed | pending | — |
-| fixed-8 | running | pending | pending | pending | — |
+| fixed-8 | complete | pending | pending | pending | — |
 | inner-9-0 | complete | restored | replayed | pending | — |
 | inner-9-1 | complete | restored | replayed | pending | — |
 | refit-9 | complete | restored | replayed | pending | — |
@@ -59,72 +59,79 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | inner-10-1 | complete | restored | replayed | pending | — |
 | refit-10 | complete | restored | replayed | pending | — |
 | screen-10 | complete | restored | replayed | pending | — |
-| fixed-10 | running | pending | pending | pending | — |
+| fixed-10 | complete | pending | pending | pending | — |
 | inner-11-0 | complete | restored | replayed | pending | — |
 | inner-11-1 | complete | restored | replayed | pending | — |
 | refit-11 | complete | restored | replayed | pending | — |
 | screen-11 | complete | restored | replayed | pending | — |
 | fixed-11 | complete | restored | replayed | pending | — |
-| inner-12-0 | complete | restored | replayed | pending | — |
-| inner-12-1 | complete | restored | replayed | pending | — |
-| inner-12-2 | complete | restored | replayed | pending | — |
-| refit-12 | complete | restored | replayed | pending | — |
-| screen-12 | complete | restored | replayed | pending | — |
-| fixed-12 | running | pending | pending | pending | — |
-| inner-13-0 | complete | restored | replayed | pending | — |
-| inner-13-1 | complete | restored | replayed | pending | — |
-| inner-13-2 | complete | restored | replayed | pending | — |
-| refit-13 | complete | restored | replayed | pending | — |
-| screen-13 | complete | restored | replayed | pending | — |
-| fixed-13 | running | pending | pending | pending | — |
-| inner-14-0 | complete | restored | replayed | pending | — |
-| inner-14-1 | complete | restored | replayed | pending | — |
-| inner-14-2 | complete | restored | replayed | pending | — |
-| refit-14 | complete | restored | replayed | pending | — |
-| screen-14 | complete | restored | replayed | pending | — |
-| fixed-14 | running | pending | pending | pending | — |
+| inner-12-0 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
+| inner-12-1 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
+| inner-12-2 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
+| refit-12 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
+| screen-12 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
+| fixed-12 | complete | pending | pending | posterior unsupported for adaptive claims | — |
+| inner-13-0 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
+| inner-13-1 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
+| inner-13-2 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
+| refit-13 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
+| screen-13 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
+| fixed-13 | complete | pending | pending | posterior unsupported for adaptive claims | — |
+| inner-14-0 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
+| inner-14-1 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
+| inner-14-2 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
+| refit-14 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
+| screen-14 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
+| fixed-14 | complete | pending | pending | posterior unsupported for adaptive claims | — |
 | inner-15-0 | complete | restored | replayed | pending | — |
 | inner-15-1 | complete | restored | replayed | pending | — |
 | refit-15 | complete | restored | replayed | pending | — |
 | screen-15 | complete | restored | replayed | pending | — |
-| fixed-15 | running | pending | pending | pending | — |
-| inner-16-0 | complete | restored | replayed | pending | — |
-| inner-16-1 | complete | restored | replayed | pending | — |
-| refit-16 | complete | restored | replayed | pending | — |
-| screen-16 | complete | restored | replayed | pending | — |
-| fixed-16 | complete | pending | pending | pending | — |
+| fixed-15 | complete | pending | pending | pending | — |
+| inner-16-0 | complete | restored | replayed | upstream or component evidence unresolved | — |
+| inner-16-1 | complete | restored | replayed | upstream or component evidence unresolved | — |
+| refit-16 | complete | restored | replayed | upstream or component evidence unresolved | — |
+| screen-16 | complete | restored | replayed | upstream or component evidence unresolved | — |
+| fixed-16 | complete | pending | pending | upstream or component evidence unresolved | — |
 | native-17 | complete | restored | replayed | pending | — |
 | inner-17-0 | complete | restored | replayed | pending | — |
 | inner-17-1 | complete | restored | replayed | pending | — |
 | refit-17 | complete | restored | replayed | pending | — |
 | screen-17 | complete | restored | replayed | pending | — |
-| fixed-17 | running | pending | pending | pending | — |
+| fixed-17 | complete | pending | pending | pending | — |
 | native-18 | complete | restored | replayed | pending | — |
 | inner-18-0 | complete | restored | replayed | pending | — |
 | inner-18-1 | complete | restored | replayed | pending | — |
 | refit-18 | complete | restored | replayed | pending | — |
 | screen-18 | complete | restored | replayed | pending | — |
-| fixed-18 | running | pending | pending | pending | — |
-| inner-19-0 | complete | restored | replayed | pending | — |
-| inner-19-1 | complete | restored | replayed | pending | — |
-| refit-19 | complete | restored | replayed | pending | — |
-| screen-19 | complete | restored | replayed | pending | — |
-| fixed-19 | complete | pending | pending | pending | — |
+| fixed-18 | paused | pending | pending | pending | — |
+| inner-19-0 | complete | restored | replayed | upstream or component evidence unresolved | — |
+| inner-19-1 | complete | restored | replayed | upstream or component evidence unresolved | — |
+| refit-19 | complete | restored | replayed | upstream or component evidence unresolved | — |
+| screen-19 | complete | restored | replayed | upstream or component evidence unresolved | — |
+| fixed-19 | complete | pending | pending | upstream or component evidence unresolved | — |
 | inner-20-0 | complete | restored | replayed | pending | — |
 | inner-20-1 | complete | restored | replayed | pending | — |
 | refit-20 | complete | restored | replayed | pending | — |
 | screen-20 | complete | restored | replayed | pending | — |
 | fixed-20 | complete | pending | pending | pending | — |
-| inner-21-0 | complete | restored | replayed | pending | — |
-| inner-21-1 | complete | restored | replayed | pending | — |
-| refit-21 | complete | restored | replayed | pending | — |
-| screen-21 | complete | restored | replayed | pending | — |
-| fixed-21 | complete | pending | pending | pending | — |
+| inner-21-0 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
+| inner-21-1 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
+| refit-21 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
+| screen-21 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
+| fixed-21 | complete | pending | pending | posterior unsupported for adaptive claims | — |
 | selection | planned | pending | pending | pending | — |
 | nuts-27101 | running | pending | pending | pending | — |
 | nuts-27102 | running | pending | pending | pending | — |
 | nuts-27103 | running | pending | pending | pending | — |
 | nuts-27104 | running | pending | pending | pending | — |
+| panelpart-0 | planned | pending | pending | pending | — |
+| panelpart-1 | running | pending | pending | pending | — |
+| panelpart-2 | running | pending | pending | pending | — |
+| panelpart-3 | running | pending | pending | pending | — |
+| panelpart-4 | running | pending | pending | pending | — |
+| panelpart-5 | running | pending | pending | pending | — |
+| panelpart-6 | running | pending | pending | pending | — |
 | f1-world-primary | planned | — | — | pending | — |
 | f1-world-alternate | planned | — | — | pending | — |
 | f1-world-disjoint | planned | — | — | pending | — |

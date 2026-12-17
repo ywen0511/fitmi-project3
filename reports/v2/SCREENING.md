@@ -1,30 +1,30 @@
 # Development panel screening
 
-Only authenticated restored results appear here. The primary comparison uses conditional visit predictions with observed duration as a proxy. The native controls have their own next-task target. No family has passed the full promotion procedure yet.
+Only authenticated restored results appear here. The primary comparison uses conditional visit predictions with observed duration as a proxy. The native controls have their own next-task target. The eligibility column distinguishes blocked adaptive claims from forecast evidence.
 
 | ID | Candidate | Forecast evidence | Fixed-plan sensitivity | Eligibility |
 |---:|---|---|---|---|
 | 01 | last | restored | — | forecast only |
 | 02 | mixed-ar | restored | complete | pending |
-| 03 | boosting | restored | running | pending |
+| 03 | boosting | restored | complete | pending |
 | 04 | lstm | restored | complete | pending |
 | 05 | gru | restored | complete | pending |
 | 06 | transformer | restored | complete | pending |
-| 07 | s4 | restored | complete | pending |
-| 08 | s5 | restored | running | pending |
+| 07 | s4 | restored | complete | SciPy and upstream HiPPO agreement only. Full S4 upstream comparison unresolved. |
+| 08 | s5 | restored | complete | pending |
 | 09 | mamba2 | restored | running | pending |
-| 10 | ode-rnn | restored | running | pending |
+| 10 | ode-rnn | restored | complete | pending |
 | 11 | ou | restored | complete | pending |
-| 12 | p40 | restored | running | pending |
-| 13 | p4d | restored | running | pending |
-| 14 | p4c | restored | running | pending |
-| 15 | mamba3 | restored | running | pending |
-| 16 | patchtst | restored | complete | pending |
-| 17 | chronos2 | restored | running | pending |
-| 18 | qwen3-8b | restored | running | pending |
-| 19 | gru-d | restored | complete | pending |
+| 12 | p40 | restored | complete | Posterior convergence failed. Control only. |
+| 13 | p4d | restored | complete | Posterior convergence failed. Control only. |
+| 14 | p4c | restored | complete | Posterior convergence failed. Control only. |
+| 15 | mamba3 | restored | complete | pending |
+| 16 | patchtst | restored | complete | Masked patch transformer component checks only. Upstream PatchTST comparison unresolved. |
+| 17 | chronos2 | restored | complete | pending |
+| 18 | qwen3-8b | restored | running in partitions | pending |
+| 19 | gru-d | restored | complete | GRU equivalence only. Full GRU-D decay comparison unresolved. |
 | 20 | neural-cde | restored | complete | pending |
-| 21 | p4c-gru | restored | complete | pending |
+| 21 | p4c-gru | restored | complete | P4C prior unsupported and hybrid component removal evidence pending |
 
 ## Restored conditional scores
 
