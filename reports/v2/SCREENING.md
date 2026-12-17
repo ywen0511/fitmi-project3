@@ -5,26 +5,26 @@ Only authenticated restored results appear here. The primary comparison uses con
 | ID | Candidate | Forecast evidence | Fixed-plan sensitivity | Eligibility |
 |---:|---|---|---|---|
 | 01 | last | restored | — | forecast only |
-| 02 | mixed-ar | restored | complete | pending |
-| 03 | boosting | restored | complete | pending |
-| 04 | lstm | restored | complete | pending |
-| 05 | gru | restored | complete | pending |
-| 06 | transformer | restored | complete | pending |
+| 02 | mixed-ar | restored | complete | eligible, outside promotion cutoff |
+| 03 | boosting | restored | complete | retained |
+| 04 | lstm | restored | complete | eligible, outside promotion cutoff |
+| 05 | gru | restored | complete | retained |
+| 06 | transformer | restored | complete | retained |
 | 07 | s4 | restored | complete | SciPy and upstream HiPPO agreement only. Full S4 upstream comparison unresolved. |
-| 08 | s5 | restored | complete | pending |
-| 09 | mamba2 | restored | complete | pending |
-| 10 | ode-rnn | restored | complete | pending |
-| 11 | ou | restored | complete | pending |
-| 12 | p40 | restored | complete | Posterior convergence failed. Control only. |
-| 13 | p4d | restored | complete | Posterior convergence failed. Control only. |
-| 14 | p4c | restored | complete | Posterior convergence failed. Control only. |
-| 15 | mamba3 | restored | complete | pending |
+| 08 | s5 | restored | complete | eligible, outside promotion cutoff |
+| 09 | mamba2 | restored | complete | retained |
+| 10 | ode-rnn | restored | complete | retained |
+| 11 | ou | restored | complete | eligible, outside promotion cutoff |
+| 12 | p40 | restored | complete | unsupported posterior uncertainty |
+| 13 | p4d | restored | complete | unsupported posterior uncertainty |
+| 14 | p4c | restored | complete | unsupported posterior uncertainty, ELBO convergence |
+| 15 | mamba3 | restored | complete | eligible, outside promotion cutoff |
 | 16 | patchtst | restored | complete | Masked patch transformer component checks only. Upstream PatchTST comparison unresolved. |
-| 17 | chronos2 | restored | complete | pending |
-| 18 | qwen3-8b | restored | running in partitions | pending |
+| 17 | chronos2 | restored | complete | retained |
+| 18 | qwen3-8b | restored | complete | retained |
 | 19 | gru-d | restored | complete | GRU equivalence only. Full GRU-D decay comparison unresolved. |
-| 20 | neural-cde | restored | complete | pending |
-| 21 | p4c-gru | restored | complete | P4C prior unsupported and hybrid component removal evidence pending |
+| 20 | neural-cde | restored | complete | eligible, outside promotion cutoff |
+| 21 | p4c-gru | restored | complete | unsupported posterior uncertainty, P4C prior unsupported and hybrid component removal evidence pending |
 
 ## Restored conditional scores
 

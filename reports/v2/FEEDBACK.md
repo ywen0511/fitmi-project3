@@ -20,6 +20,7 @@ Each comparison uses 786 locked probes across weeks 2, 12 and 22, with warm, col
 | [mamba3](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-fixed-15) | 786 | 114 | 0.00670253 | 0.0181524 | 786 | 553 |
 | [patchtst](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-fixed-16) | 786 | 114 | 0.0050853 | 0.00889898 | 786 | 240 |
 | [chronos2](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-fixed-17) | 786 | 114 | 0.0394919 | 0.452141 | 786 | 58 |
+| [qwen3-8b](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-fixed-18) | 786 | 114 | 0.0289136 | 0.166768 | 786 | 199 |
 | [gru-d](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-fixed-19) | 786 | 114 | 0.00837694 | 0.0128675 | 786 | 46 |
 | [neural-cde](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-fixed-20) | 786 | 114 | 0.0263343 | 0.298601 | 786 | 259 |
 | [p4c-gru](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-fixed-21) | 786 | 114 | 0.00167063 | 0.00491659 | 786 | 126 |

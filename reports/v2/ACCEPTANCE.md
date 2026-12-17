@@ -104,7 +104,7 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | inner-18-1 | complete | restored | replayed | pending | — |
 | refit-18 | complete | restored | replayed | pending | — |
 | screen-18 | complete | restored | replayed | pending | — |
-| fixed-18 | planned | pending | pending | pending | — |
+| fixed-18 | complete | restored | replayed | pending | — |
 | inner-19-0 | complete | restored | replayed | upstream or component evidence unresolved | — |
 | inner-19-1 | complete | restored | replayed | upstream or component evidence unresolved | — |
 | refit-19 | complete | restored | replayed | upstream or component evidence unresolved | — |
@@ -120,1529 +120,1529 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | refit-21 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
 | screen-21 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
 | fixed-21 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
-| selection | planned | pending | pending | pending | — |
+| selection | complete | restored | replayed | pending | — |
 | nuts-27101 | complete | restored | replayed | combined chains failed convergence | — |
 | nuts-27102 | complete | restored | replayed | combined chains failed convergence | — |
 | nuts-27103 | complete | restored | replayed | combined chains failed convergence | — |
 | nuts-27104 | complete | restored | replayed | combined chains failed convergence | — |
-| panelpart-0 | running | pending | pending | pending | — |
+| panelpart-0 | complete | restored | replayed | pending | — |
 | panelpart-1 | complete | restored | replayed | pending | — |
 | panelpart-2 | complete | restored | replayed | pending | — |
 | panelpart-3 | complete | restored | replayed | pending | — |
 | panelpart-4 | complete | restored | replayed | pending | — |
 | panelpart-5 | complete | restored | replayed | pending | — |
 | panelpart-6 | complete | restored | replayed | pending | — |
-| f1-world-primary | planned | — | — | pending | — |
-| f1-world-alternate | planned | — | — | pending | — |
-| f1-world-disjoint | planned | — | — | pending | — |
-| f1-s1701-t0-fit | planned | — | — | pending | — |
-| f1-s1701-t0-feedback | planned | — | — | pending | — |
-| f1-s1701-t0-history | planned | — | — | pending | — |
-| f1-s1701-t0-conditional | planned | — | — | pending | — |
-| f1-s1701-t0-explain | planned | — | — | pending | — |
-| f1-s1701-t0-intervene | planned | — | — | pending | — |
-| f1-s1701-t0-learn | planned | — | — | pending | — |
-| f1-s1701-t0-diverse | planned | — | — | pending | — |
-| f1-s1701-t0-fixed | planned | — | — | pending | — |
-| f1-s1701-t0-updated | planned | — | — | pending | — |
-| f1-s1701-t0-frozen | planned | — | — | pending | — |
-| f1-s1701-t0-shuffled | planned | — | — | pending | — |
-| f1-s1701-t0-universal | planned | — | — | pending | — |
-| f1-s1701-t0-state-only | planned | — | — | pending | — |
-| f1-s1701-t0-cold | planned | — | — | pending | — |
-| f1-s1701-t0-other-task | planned | — | — | pending | — |
-| f1-s1701-t0-fork | planned | — | — | pending | — |
-| f1-s1701-t0-alternate | planned | — | — | pending | — |
-| f1-s1701-t0-disjoint | planned | — | — | pending | — |
-| f1-s1701-t0-population | planned | — | — | pending | — |
-| f1-s1701-t1-fit | planned | — | — | pending | — |
-| f1-s1701-t1-feedback | planned | — | — | pending | — |
-| f1-s1701-t1-history | planned | — | — | pending | — |
-| f1-s1701-t1-conditional | planned | — | — | pending | — |
-| f1-s1701-t1-explain | planned | — | — | pending | — |
-| f1-s1701-t1-intervene | planned | — | — | pending | — |
-| f1-s1701-t1-learn | planned | — | — | pending | — |
-| f1-s1701-t1-diverse | planned | — | — | pending | — |
-| f1-s1701-t1-fixed | planned | — | — | pending | — |
-| f1-s1701-t1-updated | planned | — | — | pending | — |
-| f1-s1701-t1-frozen | planned | — | — | pending | — |
-| f1-s1701-t1-shuffled | planned | — | — | pending | — |
-| f1-s1701-t1-universal | planned | — | — | pending | — |
-| f1-s1701-t1-state-only | planned | — | — | pending | — |
-| f1-s1701-t1-cold | planned | — | — | pending | — |
-| f1-s1701-t1-other-task | planned | — | — | pending | — |
-| f1-s1701-t1-fork | planned | — | — | pending | — |
-| f1-s1701-t1-alternate | planned | — | — | pending | — |
-| f1-s1701-t1-disjoint | planned | — | — | pending | — |
-| f1-s1701-t2-fit | planned | — | — | pending | — |
-| f1-s1701-t2-feedback | planned | — | — | pending | — |
-| f1-s1701-t2-history | planned | — | — | pending | — |
-| f1-s1701-t2-conditional | planned | — | — | pending | — |
-| f1-s1701-t2-explain | planned | — | — | pending | — |
-| f1-s1701-t2-intervene | planned | — | — | pending | — |
-| f1-s1701-t2-learn | planned | — | — | pending | — |
-| f1-s1701-t2-diverse | planned | — | — | pending | — |
-| f1-s1701-t2-fixed | planned | — | — | pending | — |
-| f1-s1701-t2-updated | planned | — | — | pending | — |
-| f1-s1701-t2-frozen | planned | — | — | pending | — |
-| f1-s1701-t2-shuffled | planned | — | — | pending | — |
-| f1-s1701-t2-universal | planned | — | — | pending | — |
-| f1-s1701-t2-state-only | planned | — | — | pending | — |
-| f1-s1701-t2-cold | planned | — | — | pending | — |
-| f1-s1701-t2-other-task | planned | — | — | pending | — |
-| f1-s1701-t2-fork | planned | — | — | pending | — |
-| f1-s1701-t2-alternate | planned | — | — | pending | — |
-| f1-s1701-t2-disjoint | planned | — | — | pending | — |
-| f1-s1701-t3-fit | planned | — | — | pending | — |
-| f1-s1701-t3-feedback | planned | — | — | pending | — |
-| f1-s1701-t3-history | planned | — | — | pending | — |
-| f1-s1701-t3-conditional | planned | — | — | pending | — |
-| f1-s1701-t3-explain | planned | — | — | pending | — |
-| f1-s1701-t3-intervene | planned | — | — | pending | — |
-| f1-s1701-t3-learn | planned | — | — | pending | — |
-| f1-s1701-t3-diverse | planned | — | — | pending | — |
-| f1-s1701-t3-fixed | planned | — | — | pending | — |
-| f1-s1701-t3-updated | planned | — | — | pending | — |
-| f1-s1701-t3-frozen | planned | — | — | pending | — |
-| f1-s1701-t3-shuffled | planned | — | — | pending | — |
-| f1-s1701-t3-universal | planned | — | — | pending | — |
-| f1-s1701-t3-state-only | planned | — | — | pending | — |
-| f1-s1701-t3-cold | planned | — | — | pending | — |
-| f1-s1701-t3-other-task | planned | — | — | pending | — |
-| f1-s1701-t3-fork | planned | — | — | pending | — |
-| f1-s1701-t3-alternate | planned | — | — | pending | — |
-| f1-s1701-t3-disjoint | planned | — | — | pending | — |
-| f1-s1701-t3-native | planned | — | — | pending | — |
-| f1-s1701-t3-remove | planned | — | — | pending | — |
-| f1-s1701-t3-permute | planned | — | — | pending | — |
-| f1-s1701-t3-swap | planned | — | — | pending | — |
-| f1-s1701-t3-timing | planned | — | — | pending | — |
-| f1-s1701-t3-rest | planned | — | — | pending | — |
-| f1-s1701-t4-fit | planned | — | — | pending | — |
-| f1-s1701-t4-feedback | planned | — | — | pending | — |
-| f1-s1701-t4-history | planned | — | — | pending | — |
-| f1-s1701-t4-conditional | planned | — | — | pending | — |
-| f1-s1701-t4-explain | planned | — | — | pending | — |
-| f1-s1701-t4-intervene | planned | — | — | pending | — |
-| f1-s1701-t4-learn | planned | — | — | pending | — |
-| f1-s1701-t4-diverse | planned | — | — | pending | — |
-| f1-s1701-t4-fixed | planned | — | — | pending | — |
-| f1-s1701-t4-updated | planned | — | — | pending | — |
-| f1-s1701-t4-frozen | planned | — | — | pending | — |
-| f1-s1701-t4-shuffled | planned | — | — | pending | — |
-| f1-s1701-t4-universal | planned | — | — | pending | — |
-| f1-s1701-t4-state-only | planned | — | — | pending | — |
-| f1-s1701-t4-cold | planned | — | — | pending | — |
-| f1-s1701-t4-other-task | planned | — | — | pending | — |
-| f1-s1701-t4-fork | planned | — | — | pending | — |
-| f1-s1701-t4-alternate | planned | — | — | pending | — |
-| f1-s1701-t4-disjoint | planned | — | — | pending | — |
-| f1-s1701-t4-native | planned | — | — | pending | — |
-| f1-s1701-t4-remove | planned | — | — | pending | — |
-| f1-s1701-t4-permute | planned | — | — | pending | — |
-| f1-s1701-t4-swap | planned | — | — | pending | — |
-| f1-s1701-t4-timing | planned | — | — | pending | — |
-| f1-s1701-t4-rest | planned | — | — | pending | — |
-| f1-s1701-t5-fit | planned | — | — | pending | — |
-| f1-s1701-t5-feedback | planned | — | — | pending | — |
-| f1-s1701-t5-history | planned | — | — | pending | — |
-| f1-s1701-t5-conditional | planned | — | — | pending | — |
-| f1-s1701-t5-explain | planned | — | — | pending | — |
-| f1-s1701-t5-intervene | planned | — | — | pending | — |
-| f1-s1701-t5-learn | planned | — | — | pending | — |
-| f1-s1701-t5-diverse | planned | — | — | pending | — |
-| f1-s1701-t5-fixed | planned | — | — | pending | — |
-| f1-s1701-t5-updated | planned | — | — | pending | — |
-| f1-s1701-t5-frozen | planned | — | — | pending | — |
-| f1-s1701-t5-shuffled | planned | — | — | pending | — |
-| f1-s1701-t5-universal | planned | — | — | pending | — |
-| f1-s1701-t5-state-only | planned | — | — | pending | — |
-| f1-s1701-t5-cold | planned | — | — | pending | — |
-| f1-s1701-t5-other-task | planned | — | — | pending | — |
-| f1-s1701-t5-fork | planned | — | — | pending | — |
-| f1-s1701-t5-alternate | planned | — | — | pending | — |
-| f1-s1701-t5-disjoint | planned | — | — | pending | — |
-| f1-s1701-t6-fit | planned | — | — | pending | — |
-| f1-s1701-t6-feedback | planned | — | — | pending | — |
-| f1-s1701-t6-history | planned | — | — | pending | — |
-| f1-s1701-t6-conditional | planned | — | — | pending | — |
-| f1-s1701-t6-explain | planned | — | — | pending | — |
-| f1-s1701-t6-intervene | planned | — | — | pending | — |
-| f1-s1701-t6-learn | planned | — | — | pending | — |
-| f1-s1701-t6-diverse | planned | — | — | pending | — |
-| f1-s1701-t6-fixed | planned | — | — | pending | — |
-| f1-s1701-t6-updated | planned | — | — | pending | — |
-| f1-s1701-t6-frozen | planned | — | — | pending | — |
-| f1-s1701-t6-shuffled | planned | — | — | pending | — |
-| f1-s1701-t6-universal | planned | — | — | pending | — |
-| f1-s1701-t6-state-only | planned | — | — | pending | — |
-| f1-s1701-t6-cold | planned | — | — | pending | — |
-| f1-s1701-t6-other-task | planned | — | — | pending | — |
-| f1-s1701-t6-fork | planned | — | — | pending | — |
-| f1-s1701-t6-alternate | planned | — | — | pending | — |
-| f1-s1701-t6-disjoint | planned | — | — | pending | — |
-| f1-s1701-t7-fit | planned | — | — | pending | — |
-| f1-s1701-t7-feedback | planned | — | — | pending | — |
-| f1-s1701-t7-history | planned | — | — | pending | — |
-| f1-s1701-t7-conditional | planned | — | — | pending | — |
-| f1-s1701-t7-explain | planned | — | — | pending | — |
-| f1-s1701-t7-intervene | planned | — | — | pending | — |
-| f1-s1701-t7-learn | planned | — | — | pending | — |
-| f1-s1701-t7-diverse | planned | — | — | pending | — |
-| f1-s1701-t7-fixed | planned | — | — | pending | — |
-| f1-s1701-t7-updated | planned | — | — | pending | — |
-| f1-s1701-t7-frozen | planned | — | — | pending | — |
-| f1-s1701-t7-shuffled | planned | — | — | pending | — |
-| f1-s1701-t7-universal | planned | — | — | pending | — |
-| f1-s1701-t7-state-only | planned | — | — | pending | — |
-| f1-s1701-t7-cold | planned | — | — | pending | — |
-| f1-s1701-t7-other-task | planned | — | — | pending | — |
-| f1-s1701-t7-fork | planned | — | — | pending | — |
-| f1-s1701-t7-alternate | planned | — | — | pending | — |
-| f1-s1701-t7-disjoint | planned | — | — | pending | — |
-| f1-s1701-t8-fit | planned | — | — | pending | — |
-| f1-s1701-t8-feedback | planned | — | — | pending | — |
-| f1-s1701-t8-history | planned | — | — | pending | — |
-| f1-s1701-t8-conditional | planned | — | — | pending | — |
-| f1-s1701-t8-explain | planned | — | — | pending | — |
-| f1-s1701-t8-intervene | planned | — | — | pending | — |
-| f1-s1701-t8-learn | planned | — | — | pending | — |
-| f1-s1701-t8-diverse | planned | — | — | pending | — |
-| f1-s1701-t8-fixed | planned | — | — | pending | — |
-| f1-s1701-t8-updated | planned | — | — | pending | — |
-| f1-s1701-t8-frozen | planned | — | — | pending | — |
-| f1-s1701-t8-shuffled | planned | — | — | pending | — |
-| f1-s1701-t8-universal | planned | — | — | pending | — |
-| f1-s1701-t8-state-only | planned | — | — | pending | — |
-| f1-s1701-t8-cold | planned | — | — | pending | — |
-| f1-s1701-t8-other-task | planned | — | — | pending | — |
-| f1-s1701-t8-fork | planned | — | — | pending | — |
-| f1-s1701-t8-alternate | planned | — | — | pending | — |
-| f1-s1701-t8-disjoint | planned | — | — | pending | — |
-| f1-s1701-t9-fit | planned | — | — | pending | — |
-| f1-s1701-t9-feedback | planned | — | — | pending | — |
-| f1-s1701-t9-history | planned | — | — | pending | — |
-| f1-s1701-t9-conditional | planned | — | — | pending | — |
-| f1-s1701-t9-explain | planned | — | — | pending | — |
-| f1-s1701-t9-intervene | planned | — | — | pending | — |
-| f1-s1701-t9-learn | planned | — | — | pending | — |
-| f1-s1701-t9-diverse | planned | — | — | pending | — |
-| f1-s1701-t9-fixed | planned | — | — | pending | — |
-| f1-s1701-t9-updated | planned | — | — | pending | — |
-| f1-s1701-t9-frozen | planned | — | — | pending | — |
-| f1-s1701-t9-shuffled | planned | — | — | pending | — |
-| f1-s1701-t9-universal | planned | — | — | pending | — |
-| f1-s1701-t9-state-only | planned | — | — | pending | — |
-| f1-s1701-t9-cold | planned | — | — | pending | — |
-| f1-s1701-t9-other-task | planned | — | — | pending | — |
-| f1-s1701-t9-fork | planned | — | — | pending | — |
-| f1-s1701-t9-alternate | planned | — | — | pending | — |
-| f1-s1701-t9-disjoint | planned | — | — | pending | — |
-| f1-s1701-free-equal-evaluate | planned | — | — | pending | — |
-| f1-s1701-free-random-evaluate | planned | — | — | pending | — |
-| f1-s1701-free-greedy-evaluate | planned | — | — | pending | — |
-| f1-s1701-free-cem-evaluate | planned | — | — | pending | — |
-| f1-s1701-free-ppo-fit | planned | — | — | pending | — |
-| f1-s1701-free-ppo-parity | planned | — | — | pending | — |
-| f1-s1701-free-ppo-sampled | planned | — | — | pending | — |
-| f1-s1701-free-ppo-deterministic | planned | — | — | pending | — |
-| f1-s1701-free-ppo-prior | planned | — | — | pending | — |
-| f1-s1701-free-ppo-credit | planned | — | — | pending | — |
-| f1-s1701-free-rppo-fit | planned | — | — | pending | — |
-| f1-s1701-free-rppo-parity | planned | — | — | pending | — |
-| f1-s1701-free-rppo-sampled | planned | — | — | pending | — |
-| f1-s1701-free-rppo-deterministic | planned | — | — | pending | — |
-| f1-s1701-free-rppo-prior | planned | — | — | pending | — |
-| f1-s1701-free-rppo-credit | planned | — | — | pending | — |
-| f1-s1701-library-equal-evaluate | planned | — | — | pending | — |
-| f1-s1701-library-random-evaluate | planned | — | — | pending | — |
-| f1-s1701-library-greedy-evaluate | planned | — | — | pending | — |
-| f1-s1701-library-cem-evaluate | planned | — | — | pending | — |
-| f1-s1701-library-ppo-fit | planned | — | — | pending | — |
-| f1-s1701-library-ppo-parity | planned | — | — | pending | — |
-| f1-s1701-library-ppo-sampled | planned | — | — | pending | — |
-| f1-s1701-library-ppo-deterministic | planned | — | — | pending | — |
-| f1-s1701-library-ppo-prior | planned | — | — | pending | — |
-| f1-s1701-library-ppo-credit | planned | — | — | pending | — |
-| f1-s1701-library-rppo-fit | planned | — | — | pending | — |
-| f1-s1701-library-rppo-parity | planned | — | — | pending | — |
-| f1-s1701-library-rppo-sampled | planned | — | — | pending | — |
-| f1-s1701-library-rppo-deterministic | planned | — | — | pending | — |
-| f1-s1701-library-rppo-prior | planned | — | — | pending | — |
-| f1-s1701-library-rppo-credit | planned | — | — | pending | — |
-| f1-s1701-matched-equal-evaluate | planned | — | — | pending | — |
-| f1-s1701-matched-random-evaluate | planned | — | — | pending | — |
-| f1-s1701-matched-greedy-evaluate | planned | — | — | pending | — |
-| f1-s1701-matched-cem-evaluate | planned | — | — | pending | — |
-| f1-s1701-matched-ppo-fit | planned | — | — | pending | — |
-| f1-s1701-matched-ppo-parity | planned | — | — | pending | — |
-| f1-s1701-matched-ppo-sampled | planned | — | — | pending | — |
-| f1-s1701-matched-ppo-deterministic | planned | — | — | pending | — |
-| f1-s1701-matched-ppo-prior | planned | — | — | pending | — |
-| f1-s1701-matched-ppo-credit | planned | — | — | pending | — |
-| f1-s1701-matched-rppo-fit | planned | — | — | pending | — |
-| f1-s1701-matched-rppo-parity | planned | — | — | pending | — |
-| f1-s1701-matched-rppo-sampled | planned | — | — | pending | — |
-| f1-s1701-matched-rppo-deterministic | planned | — | — | pending | — |
-| f1-s1701-matched-rppo-prior | planned | — | — | pending | — |
-| f1-s1701-matched-rppo-credit | planned | — | — | pending | — |
-| f1-s1702-t0-fit | planned | — | — | pending | — |
-| f1-s1702-t0-feedback | planned | — | — | pending | — |
-| f1-s1702-t0-history | planned | — | — | pending | — |
-| f1-s1702-t0-conditional | planned | — | — | pending | — |
-| f1-s1702-t0-explain | planned | — | — | pending | — |
-| f1-s1702-t0-intervene | planned | — | — | pending | — |
-| f1-s1702-t0-learn | planned | — | — | pending | — |
-| f1-s1702-t0-diverse | planned | — | — | pending | — |
-| f1-s1702-t0-fixed | planned | — | — | pending | — |
-| f1-s1702-t0-updated | planned | — | — | pending | — |
-| f1-s1702-t0-frozen | planned | — | — | pending | — |
-| f1-s1702-t0-shuffled | planned | — | — | pending | — |
-| f1-s1702-t0-universal | planned | — | — | pending | — |
-| f1-s1702-t0-state-only | planned | — | — | pending | — |
-| f1-s1702-t0-cold | planned | — | — | pending | — |
-| f1-s1702-t0-other-task | planned | — | — | pending | — |
-| f1-s1702-t0-fork | planned | — | — | pending | — |
-| f1-s1702-t0-alternate | planned | — | — | pending | — |
-| f1-s1702-t0-disjoint | planned | — | — | pending | — |
-| f1-s1702-t0-population | planned | — | — | pending | — |
-| f1-s1702-t1-fit | planned | — | — | pending | — |
-| f1-s1702-t1-feedback | planned | — | — | pending | — |
-| f1-s1702-t1-history | planned | — | — | pending | — |
-| f1-s1702-t1-conditional | planned | — | — | pending | — |
-| f1-s1702-t1-explain | planned | — | — | pending | — |
-| f1-s1702-t1-intervene | planned | — | — | pending | — |
-| f1-s1702-t1-learn | planned | — | — | pending | — |
-| f1-s1702-t1-diverse | planned | — | — | pending | — |
-| f1-s1702-t1-fixed | planned | — | — | pending | — |
-| f1-s1702-t1-updated | planned | — | — | pending | — |
-| f1-s1702-t1-frozen | planned | — | — | pending | — |
-| f1-s1702-t1-shuffled | planned | — | — | pending | — |
-| f1-s1702-t1-universal | planned | — | — | pending | — |
-| f1-s1702-t1-state-only | planned | — | — | pending | — |
-| f1-s1702-t1-cold | planned | — | — | pending | — |
-| f1-s1702-t1-other-task | planned | — | — | pending | — |
-| f1-s1702-t1-fork | planned | — | — | pending | — |
-| f1-s1702-t1-alternate | planned | — | — | pending | — |
-| f1-s1702-t1-disjoint | planned | — | — | pending | — |
-| f1-s1702-t2-fit | planned | — | — | pending | — |
-| f1-s1702-t2-feedback | planned | — | — | pending | — |
-| f1-s1702-t2-history | planned | — | — | pending | — |
-| f1-s1702-t2-conditional | planned | — | — | pending | — |
-| f1-s1702-t2-explain | planned | — | — | pending | — |
-| f1-s1702-t2-intervene | planned | — | — | pending | — |
-| f1-s1702-t2-learn | planned | — | — | pending | — |
-| f1-s1702-t2-diverse | planned | — | — | pending | — |
-| f1-s1702-t2-fixed | planned | — | — | pending | — |
-| f1-s1702-t2-updated | planned | — | — | pending | — |
-| f1-s1702-t2-frozen | planned | — | — | pending | — |
-| f1-s1702-t2-shuffled | planned | — | — | pending | — |
-| f1-s1702-t2-universal | planned | — | — | pending | — |
-| f1-s1702-t2-state-only | planned | — | — | pending | — |
-| f1-s1702-t2-cold | planned | — | — | pending | — |
-| f1-s1702-t2-other-task | planned | — | — | pending | — |
-| f1-s1702-t2-fork | planned | — | — | pending | — |
-| f1-s1702-t2-alternate | planned | — | — | pending | — |
-| f1-s1702-t2-disjoint | planned | — | — | pending | — |
-| f1-s1702-t3-fit | planned | — | — | pending | — |
-| f1-s1702-t3-feedback | planned | — | — | pending | — |
-| f1-s1702-t3-history | planned | — | — | pending | — |
-| f1-s1702-t3-conditional | planned | — | — | pending | — |
-| f1-s1702-t3-explain | planned | — | — | pending | — |
-| f1-s1702-t3-intervene | planned | — | — | pending | — |
-| f1-s1702-t3-learn | planned | — | — | pending | — |
-| f1-s1702-t3-diverse | planned | — | — | pending | — |
-| f1-s1702-t3-fixed | planned | — | — | pending | — |
-| f1-s1702-t3-updated | planned | — | — | pending | — |
-| f1-s1702-t3-frozen | planned | — | — | pending | — |
-| f1-s1702-t3-shuffled | planned | — | — | pending | — |
-| f1-s1702-t3-universal | planned | — | — | pending | — |
-| f1-s1702-t3-state-only | planned | — | — | pending | — |
-| f1-s1702-t3-cold | planned | — | — | pending | — |
-| f1-s1702-t3-other-task | planned | — | — | pending | — |
-| f1-s1702-t3-fork | planned | — | — | pending | — |
-| f1-s1702-t3-alternate | planned | — | — | pending | — |
-| f1-s1702-t3-disjoint | planned | — | — | pending | — |
-| f1-s1702-t3-native | planned | — | — | pending | — |
-| f1-s1702-t3-remove | planned | — | — | pending | — |
-| f1-s1702-t3-permute | planned | — | — | pending | — |
-| f1-s1702-t3-swap | planned | — | — | pending | — |
-| f1-s1702-t3-timing | planned | — | — | pending | — |
-| f1-s1702-t3-rest | planned | — | — | pending | — |
-| f1-s1702-t4-fit | planned | — | — | pending | — |
-| f1-s1702-t4-feedback | planned | — | — | pending | — |
-| f1-s1702-t4-history | planned | — | — | pending | — |
-| f1-s1702-t4-conditional | planned | — | — | pending | — |
-| f1-s1702-t4-explain | planned | — | — | pending | — |
-| f1-s1702-t4-intervene | planned | — | — | pending | — |
-| f1-s1702-t4-learn | planned | — | — | pending | — |
-| f1-s1702-t4-diverse | planned | — | — | pending | — |
-| f1-s1702-t4-fixed | planned | — | — | pending | — |
-| f1-s1702-t4-updated | planned | — | — | pending | — |
-| f1-s1702-t4-frozen | planned | — | — | pending | — |
-| f1-s1702-t4-shuffled | planned | — | — | pending | — |
-| f1-s1702-t4-universal | planned | — | — | pending | — |
-| f1-s1702-t4-state-only | planned | — | — | pending | — |
-| f1-s1702-t4-cold | planned | — | — | pending | — |
-| f1-s1702-t4-other-task | planned | — | — | pending | — |
-| f1-s1702-t4-fork | planned | — | — | pending | — |
-| f1-s1702-t4-alternate | planned | — | — | pending | — |
-| f1-s1702-t4-disjoint | planned | — | — | pending | — |
-| f1-s1702-t4-native | planned | — | — | pending | — |
-| f1-s1702-t4-remove | planned | — | — | pending | — |
-| f1-s1702-t4-permute | planned | — | — | pending | — |
-| f1-s1702-t4-swap | planned | — | — | pending | — |
-| f1-s1702-t4-timing | planned | — | — | pending | — |
-| f1-s1702-t4-rest | planned | — | — | pending | — |
-| f1-s1702-t5-fit | planned | — | — | pending | — |
-| f1-s1702-t5-feedback | planned | — | — | pending | — |
-| f1-s1702-t5-history | planned | — | — | pending | — |
-| f1-s1702-t5-conditional | planned | — | — | pending | — |
-| f1-s1702-t5-explain | planned | — | — | pending | — |
-| f1-s1702-t5-intervene | planned | — | — | pending | — |
-| f1-s1702-t5-learn | planned | — | — | pending | — |
-| f1-s1702-t5-diverse | planned | — | — | pending | — |
-| f1-s1702-t5-fixed | planned | — | — | pending | — |
-| f1-s1702-t5-updated | planned | — | — | pending | — |
-| f1-s1702-t5-frozen | planned | — | — | pending | — |
-| f1-s1702-t5-shuffled | planned | — | — | pending | — |
-| f1-s1702-t5-universal | planned | — | — | pending | — |
-| f1-s1702-t5-state-only | planned | — | — | pending | — |
-| f1-s1702-t5-cold | planned | — | — | pending | — |
-| f1-s1702-t5-other-task | planned | — | — | pending | — |
-| f1-s1702-t5-fork | planned | — | — | pending | — |
-| f1-s1702-t5-alternate | planned | — | — | pending | — |
-| f1-s1702-t5-disjoint | planned | — | — | pending | — |
-| f1-s1702-t6-fit | planned | — | — | pending | — |
-| f1-s1702-t6-feedback | planned | — | — | pending | — |
-| f1-s1702-t6-history | planned | — | — | pending | — |
-| f1-s1702-t6-conditional | planned | — | — | pending | — |
-| f1-s1702-t6-explain | planned | — | — | pending | — |
-| f1-s1702-t6-intervene | planned | — | — | pending | — |
-| f1-s1702-t6-learn | planned | — | — | pending | — |
-| f1-s1702-t6-diverse | planned | — | — | pending | — |
-| f1-s1702-t6-fixed | planned | — | — | pending | — |
-| f1-s1702-t6-updated | planned | — | — | pending | — |
-| f1-s1702-t6-frozen | planned | — | — | pending | — |
-| f1-s1702-t6-shuffled | planned | — | — | pending | — |
-| f1-s1702-t6-universal | planned | — | — | pending | — |
-| f1-s1702-t6-state-only | planned | — | — | pending | — |
-| f1-s1702-t6-cold | planned | — | — | pending | — |
-| f1-s1702-t6-other-task | planned | — | — | pending | — |
-| f1-s1702-t6-fork | planned | — | — | pending | — |
-| f1-s1702-t6-alternate | planned | — | — | pending | — |
-| f1-s1702-t6-disjoint | planned | — | — | pending | — |
-| f1-s1702-t7-fit | planned | — | — | pending | — |
-| f1-s1702-t7-feedback | planned | — | — | pending | — |
-| f1-s1702-t7-history | planned | — | — | pending | — |
-| f1-s1702-t7-conditional | planned | — | — | pending | — |
-| f1-s1702-t7-explain | planned | — | — | pending | — |
-| f1-s1702-t7-intervene | planned | — | — | pending | — |
-| f1-s1702-t7-learn | planned | — | — | pending | — |
-| f1-s1702-t7-diverse | planned | — | — | pending | — |
-| f1-s1702-t7-fixed | planned | — | — | pending | — |
-| f1-s1702-t7-updated | planned | — | — | pending | — |
-| f1-s1702-t7-frozen | planned | — | — | pending | — |
-| f1-s1702-t7-shuffled | planned | — | — | pending | — |
-| f1-s1702-t7-universal | planned | — | — | pending | — |
-| f1-s1702-t7-state-only | planned | — | — | pending | — |
-| f1-s1702-t7-cold | planned | — | — | pending | — |
-| f1-s1702-t7-other-task | planned | — | — | pending | — |
-| f1-s1702-t7-fork | planned | — | — | pending | — |
-| f1-s1702-t7-alternate | planned | — | — | pending | — |
-| f1-s1702-t7-disjoint | planned | — | — | pending | — |
-| f1-s1702-t8-fit | planned | — | — | pending | — |
-| f1-s1702-t8-feedback | planned | — | — | pending | — |
-| f1-s1702-t8-history | planned | — | — | pending | — |
-| f1-s1702-t8-conditional | planned | — | — | pending | — |
-| f1-s1702-t8-explain | planned | — | — | pending | — |
-| f1-s1702-t8-intervene | planned | — | — | pending | — |
-| f1-s1702-t8-learn | planned | — | — | pending | — |
-| f1-s1702-t8-diverse | planned | — | — | pending | — |
-| f1-s1702-t8-fixed | planned | — | — | pending | — |
-| f1-s1702-t8-updated | planned | — | — | pending | — |
-| f1-s1702-t8-frozen | planned | — | — | pending | — |
-| f1-s1702-t8-shuffled | planned | — | — | pending | — |
-| f1-s1702-t8-universal | planned | — | — | pending | — |
-| f1-s1702-t8-state-only | planned | — | — | pending | — |
-| f1-s1702-t8-cold | planned | — | — | pending | — |
-| f1-s1702-t8-other-task | planned | — | — | pending | — |
-| f1-s1702-t8-fork | planned | — | — | pending | — |
-| f1-s1702-t8-alternate | planned | — | — | pending | — |
-| f1-s1702-t8-disjoint | planned | — | — | pending | — |
-| f1-s1702-t9-fit | planned | — | — | pending | — |
-| f1-s1702-t9-feedback | planned | — | — | pending | — |
-| f1-s1702-t9-history | planned | — | — | pending | — |
-| f1-s1702-t9-conditional | planned | — | — | pending | — |
-| f1-s1702-t9-explain | planned | — | — | pending | — |
-| f1-s1702-t9-intervene | planned | — | — | pending | — |
-| f1-s1702-t9-learn | planned | — | — | pending | — |
-| f1-s1702-t9-diverse | planned | — | — | pending | — |
-| f1-s1702-t9-fixed | planned | — | — | pending | — |
-| f1-s1702-t9-updated | planned | — | — | pending | — |
-| f1-s1702-t9-frozen | planned | — | — | pending | — |
-| f1-s1702-t9-shuffled | planned | — | — | pending | — |
-| f1-s1702-t9-universal | planned | — | — | pending | — |
-| f1-s1702-t9-state-only | planned | — | — | pending | — |
-| f1-s1702-t9-cold | planned | — | — | pending | — |
-| f1-s1702-t9-other-task | planned | — | — | pending | — |
-| f1-s1702-t9-fork | planned | — | — | pending | — |
-| f1-s1702-t9-alternate | planned | — | — | pending | — |
-| f1-s1702-t9-disjoint | planned | — | — | pending | — |
-| f1-s1702-free-equal-evaluate | planned | — | — | pending | — |
-| f1-s1702-free-random-evaluate | planned | — | — | pending | — |
-| f1-s1702-free-greedy-evaluate | planned | — | — | pending | — |
-| f1-s1702-free-cem-evaluate | planned | — | — | pending | — |
-| f1-s1702-free-ppo-fit | planned | — | — | pending | — |
-| f1-s1702-free-ppo-parity | planned | — | — | pending | — |
-| f1-s1702-free-ppo-sampled | planned | — | — | pending | — |
-| f1-s1702-free-ppo-deterministic | planned | — | — | pending | — |
-| f1-s1702-free-ppo-prior | planned | — | — | pending | — |
-| f1-s1702-free-ppo-credit | planned | — | — | pending | — |
-| f1-s1702-free-rppo-fit | planned | — | — | pending | — |
-| f1-s1702-free-rppo-parity | planned | — | — | pending | — |
-| f1-s1702-free-rppo-sampled | planned | — | — | pending | — |
-| f1-s1702-free-rppo-deterministic | planned | — | — | pending | — |
-| f1-s1702-free-rppo-prior | planned | — | — | pending | — |
-| f1-s1702-free-rppo-credit | planned | — | — | pending | — |
-| f1-s1702-library-equal-evaluate | planned | — | — | pending | — |
-| f1-s1702-library-random-evaluate | planned | — | — | pending | — |
-| f1-s1702-library-greedy-evaluate | planned | — | — | pending | — |
-| f1-s1702-library-cem-evaluate | planned | — | — | pending | — |
-| f1-s1702-library-ppo-fit | planned | — | — | pending | — |
-| f1-s1702-library-ppo-parity | planned | — | — | pending | — |
-| f1-s1702-library-ppo-sampled | planned | — | — | pending | — |
-| f1-s1702-library-ppo-deterministic | planned | — | — | pending | — |
-| f1-s1702-library-ppo-prior | planned | — | — | pending | — |
-| f1-s1702-library-ppo-credit | planned | — | — | pending | — |
-| f1-s1702-library-rppo-fit | planned | — | — | pending | — |
-| f1-s1702-library-rppo-parity | planned | — | — | pending | — |
-| f1-s1702-library-rppo-sampled | planned | — | — | pending | — |
-| f1-s1702-library-rppo-deterministic | planned | — | — | pending | — |
-| f1-s1702-library-rppo-prior | planned | — | — | pending | — |
-| f1-s1702-library-rppo-credit | planned | — | — | pending | — |
-| f1-s1702-matched-equal-evaluate | planned | — | — | pending | — |
-| f1-s1702-matched-random-evaluate | planned | — | — | pending | — |
-| f1-s1702-matched-greedy-evaluate | planned | — | — | pending | — |
-| f1-s1702-matched-cem-evaluate | planned | — | — | pending | — |
-| f1-s1702-matched-ppo-fit | planned | — | — | pending | — |
-| f1-s1702-matched-ppo-parity | planned | — | — | pending | — |
-| f1-s1702-matched-ppo-sampled | planned | — | — | pending | — |
-| f1-s1702-matched-ppo-deterministic | planned | — | — | pending | — |
-| f1-s1702-matched-ppo-prior | planned | — | — | pending | — |
-| f1-s1702-matched-ppo-credit | planned | — | — | pending | — |
-| f1-s1702-matched-rppo-fit | planned | — | — | pending | — |
-| f1-s1702-matched-rppo-parity | planned | — | — | pending | — |
-| f1-s1702-matched-rppo-sampled | planned | — | — | pending | — |
-| f1-s1702-matched-rppo-deterministic | planned | — | — | pending | — |
-| f1-s1702-matched-rppo-prior | planned | — | — | pending | — |
-| f1-s1702-matched-rppo-credit | planned | — | — | pending | — |
-| f1-s1703-t0-fit | planned | — | — | pending | — |
-| f1-s1703-t0-feedback | planned | — | — | pending | — |
-| f1-s1703-t0-history | planned | — | — | pending | — |
-| f1-s1703-t0-conditional | planned | — | — | pending | — |
-| f1-s1703-t0-explain | planned | — | — | pending | — |
-| f1-s1703-t0-intervene | planned | — | — | pending | — |
-| f1-s1703-t0-learn | planned | — | — | pending | — |
-| f1-s1703-t0-diverse | planned | — | — | pending | — |
-| f1-s1703-t0-fixed | planned | — | — | pending | — |
-| f1-s1703-t0-updated | planned | — | — | pending | — |
-| f1-s1703-t0-frozen | planned | — | — | pending | — |
-| f1-s1703-t0-shuffled | planned | — | — | pending | — |
-| f1-s1703-t0-universal | planned | — | — | pending | — |
-| f1-s1703-t0-state-only | planned | — | — | pending | — |
-| f1-s1703-t0-cold | planned | — | — | pending | — |
-| f1-s1703-t0-other-task | planned | — | — | pending | — |
-| f1-s1703-t0-fork | planned | — | — | pending | — |
-| f1-s1703-t0-alternate | planned | — | — | pending | — |
-| f1-s1703-t0-disjoint | planned | — | — | pending | — |
-| f1-s1703-t0-population | planned | — | — | pending | — |
-| f1-s1703-t1-fit | planned | — | — | pending | — |
-| f1-s1703-t1-feedback | planned | — | — | pending | — |
-| f1-s1703-t1-history | planned | — | — | pending | — |
-| f1-s1703-t1-conditional | planned | — | — | pending | — |
-| f1-s1703-t1-explain | planned | — | — | pending | — |
-| f1-s1703-t1-intervene | planned | — | — | pending | — |
-| f1-s1703-t1-learn | planned | — | — | pending | — |
-| f1-s1703-t1-diverse | planned | — | — | pending | — |
-| f1-s1703-t1-fixed | planned | — | — | pending | — |
-| f1-s1703-t1-updated | planned | — | — | pending | — |
-| f1-s1703-t1-frozen | planned | — | — | pending | — |
-| f1-s1703-t1-shuffled | planned | — | — | pending | — |
-| f1-s1703-t1-universal | planned | — | — | pending | — |
-| f1-s1703-t1-state-only | planned | — | — | pending | — |
-| f1-s1703-t1-cold | planned | — | — | pending | — |
-| f1-s1703-t1-other-task | planned | — | — | pending | — |
-| f1-s1703-t1-fork | planned | — | — | pending | — |
-| f1-s1703-t1-alternate | planned | — | — | pending | — |
-| f1-s1703-t1-disjoint | planned | — | — | pending | — |
-| f1-s1703-t2-fit | planned | — | — | pending | — |
-| f1-s1703-t2-feedback | planned | — | — | pending | — |
-| f1-s1703-t2-history | planned | — | — | pending | — |
-| f1-s1703-t2-conditional | planned | — | — | pending | — |
-| f1-s1703-t2-explain | planned | — | — | pending | — |
-| f1-s1703-t2-intervene | planned | — | — | pending | — |
-| f1-s1703-t2-learn | planned | — | — | pending | — |
-| f1-s1703-t2-diverse | planned | — | — | pending | — |
-| f1-s1703-t2-fixed | planned | — | — | pending | — |
-| f1-s1703-t2-updated | planned | — | — | pending | — |
-| f1-s1703-t2-frozen | planned | — | — | pending | — |
-| f1-s1703-t2-shuffled | planned | — | — | pending | — |
-| f1-s1703-t2-universal | planned | — | — | pending | — |
-| f1-s1703-t2-state-only | planned | — | — | pending | — |
-| f1-s1703-t2-cold | planned | — | — | pending | — |
-| f1-s1703-t2-other-task | planned | — | — | pending | — |
-| f1-s1703-t2-fork | planned | — | — | pending | — |
-| f1-s1703-t2-alternate | planned | — | — | pending | — |
-| f1-s1703-t2-disjoint | planned | — | — | pending | — |
-| f1-s1703-t3-fit | planned | — | — | pending | — |
-| f1-s1703-t3-feedback | planned | — | — | pending | — |
-| f1-s1703-t3-history | planned | — | — | pending | — |
-| f1-s1703-t3-conditional | planned | — | — | pending | — |
-| f1-s1703-t3-explain | planned | — | — | pending | — |
-| f1-s1703-t3-intervene | planned | — | — | pending | — |
-| f1-s1703-t3-learn | planned | — | — | pending | — |
-| f1-s1703-t3-diverse | planned | — | — | pending | — |
-| f1-s1703-t3-fixed | planned | — | — | pending | — |
-| f1-s1703-t3-updated | planned | — | — | pending | — |
-| f1-s1703-t3-frozen | planned | — | — | pending | — |
-| f1-s1703-t3-shuffled | planned | — | — | pending | — |
-| f1-s1703-t3-universal | planned | — | — | pending | — |
-| f1-s1703-t3-state-only | planned | — | — | pending | — |
-| f1-s1703-t3-cold | planned | — | — | pending | — |
-| f1-s1703-t3-other-task | planned | — | — | pending | — |
-| f1-s1703-t3-fork | planned | — | — | pending | — |
-| f1-s1703-t3-alternate | planned | — | — | pending | — |
-| f1-s1703-t3-disjoint | planned | — | — | pending | — |
-| f1-s1703-t3-native | planned | — | — | pending | — |
-| f1-s1703-t3-remove | planned | — | — | pending | — |
-| f1-s1703-t3-permute | planned | — | — | pending | — |
-| f1-s1703-t3-swap | planned | — | — | pending | — |
-| f1-s1703-t3-timing | planned | — | — | pending | — |
-| f1-s1703-t3-rest | planned | — | — | pending | — |
-| f1-s1703-t4-fit | planned | — | — | pending | — |
-| f1-s1703-t4-feedback | planned | — | — | pending | — |
-| f1-s1703-t4-history | planned | — | — | pending | — |
-| f1-s1703-t4-conditional | planned | — | — | pending | — |
-| f1-s1703-t4-explain | planned | — | — | pending | — |
-| f1-s1703-t4-intervene | planned | — | — | pending | — |
-| f1-s1703-t4-learn | planned | — | — | pending | — |
-| f1-s1703-t4-diverse | planned | — | — | pending | — |
-| f1-s1703-t4-fixed | planned | — | — | pending | — |
-| f1-s1703-t4-updated | planned | — | — | pending | — |
-| f1-s1703-t4-frozen | planned | — | — | pending | — |
-| f1-s1703-t4-shuffled | planned | — | — | pending | — |
-| f1-s1703-t4-universal | planned | — | — | pending | — |
-| f1-s1703-t4-state-only | planned | — | — | pending | — |
-| f1-s1703-t4-cold | planned | — | — | pending | — |
-| f1-s1703-t4-other-task | planned | — | — | pending | — |
-| f1-s1703-t4-fork | planned | — | — | pending | — |
-| f1-s1703-t4-alternate | planned | — | — | pending | — |
-| f1-s1703-t4-disjoint | planned | — | — | pending | — |
-| f1-s1703-t4-native | planned | — | — | pending | — |
-| f1-s1703-t4-remove | planned | — | — | pending | — |
-| f1-s1703-t4-permute | planned | — | — | pending | — |
-| f1-s1703-t4-swap | planned | — | — | pending | — |
-| f1-s1703-t4-timing | planned | — | — | pending | — |
-| f1-s1703-t4-rest | planned | — | — | pending | — |
-| f1-s1703-t5-fit | planned | — | — | pending | — |
-| f1-s1703-t5-feedback | planned | — | — | pending | — |
-| f1-s1703-t5-history | planned | — | — | pending | — |
-| f1-s1703-t5-conditional | planned | — | — | pending | — |
-| f1-s1703-t5-explain | planned | — | — | pending | — |
-| f1-s1703-t5-intervene | planned | — | — | pending | — |
-| f1-s1703-t5-learn | planned | — | — | pending | — |
-| f1-s1703-t5-diverse | planned | — | — | pending | — |
-| f1-s1703-t5-fixed | planned | — | — | pending | — |
-| f1-s1703-t5-updated | planned | — | — | pending | — |
-| f1-s1703-t5-frozen | planned | — | — | pending | — |
-| f1-s1703-t5-shuffled | planned | — | — | pending | — |
-| f1-s1703-t5-universal | planned | — | — | pending | — |
-| f1-s1703-t5-state-only | planned | — | — | pending | — |
-| f1-s1703-t5-cold | planned | — | — | pending | — |
-| f1-s1703-t5-other-task | planned | — | — | pending | — |
-| f1-s1703-t5-fork | planned | — | — | pending | — |
-| f1-s1703-t5-alternate | planned | — | — | pending | — |
-| f1-s1703-t5-disjoint | planned | — | — | pending | — |
-| f1-s1703-t6-fit | planned | — | — | pending | — |
-| f1-s1703-t6-feedback | planned | — | — | pending | — |
-| f1-s1703-t6-history | planned | — | — | pending | — |
-| f1-s1703-t6-conditional | planned | — | — | pending | — |
-| f1-s1703-t6-explain | planned | — | — | pending | — |
-| f1-s1703-t6-intervene | planned | — | — | pending | — |
-| f1-s1703-t6-learn | planned | — | — | pending | — |
-| f1-s1703-t6-diverse | planned | — | — | pending | — |
-| f1-s1703-t6-fixed | planned | — | — | pending | — |
-| f1-s1703-t6-updated | planned | — | — | pending | — |
-| f1-s1703-t6-frozen | planned | — | — | pending | — |
-| f1-s1703-t6-shuffled | planned | — | — | pending | — |
-| f1-s1703-t6-universal | planned | — | — | pending | — |
-| f1-s1703-t6-state-only | planned | — | — | pending | — |
-| f1-s1703-t6-cold | planned | — | — | pending | — |
-| f1-s1703-t6-other-task | planned | — | — | pending | — |
-| f1-s1703-t6-fork | planned | — | — | pending | — |
-| f1-s1703-t6-alternate | planned | — | — | pending | — |
-| f1-s1703-t6-disjoint | planned | — | — | pending | — |
-| f1-s1703-t7-fit | planned | — | — | pending | — |
-| f1-s1703-t7-feedback | planned | — | — | pending | — |
-| f1-s1703-t7-history | planned | — | — | pending | — |
-| f1-s1703-t7-conditional | planned | — | — | pending | — |
-| f1-s1703-t7-explain | planned | — | — | pending | — |
-| f1-s1703-t7-intervene | planned | — | — | pending | — |
-| f1-s1703-t7-learn | planned | — | — | pending | — |
-| f1-s1703-t7-diverse | planned | — | — | pending | — |
-| f1-s1703-t7-fixed | planned | — | — | pending | — |
-| f1-s1703-t7-updated | planned | — | — | pending | — |
-| f1-s1703-t7-frozen | planned | — | — | pending | — |
-| f1-s1703-t7-shuffled | planned | — | — | pending | — |
-| f1-s1703-t7-universal | planned | — | — | pending | — |
-| f1-s1703-t7-state-only | planned | — | — | pending | — |
-| f1-s1703-t7-cold | planned | — | — | pending | — |
-| f1-s1703-t7-other-task | planned | — | — | pending | — |
-| f1-s1703-t7-fork | planned | — | — | pending | — |
-| f1-s1703-t7-alternate | planned | — | — | pending | — |
-| f1-s1703-t7-disjoint | planned | — | — | pending | — |
-| f1-s1703-t8-fit | planned | — | — | pending | — |
-| f1-s1703-t8-feedback | planned | — | — | pending | — |
-| f1-s1703-t8-history | planned | — | — | pending | — |
-| f1-s1703-t8-conditional | planned | — | — | pending | — |
-| f1-s1703-t8-explain | planned | — | — | pending | — |
-| f1-s1703-t8-intervene | planned | — | — | pending | — |
-| f1-s1703-t8-learn | planned | — | — | pending | — |
-| f1-s1703-t8-diverse | planned | — | — | pending | — |
-| f1-s1703-t8-fixed | planned | — | — | pending | — |
-| f1-s1703-t8-updated | planned | — | — | pending | — |
-| f1-s1703-t8-frozen | planned | — | — | pending | — |
-| f1-s1703-t8-shuffled | planned | — | — | pending | — |
-| f1-s1703-t8-universal | planned | — | — | pending | — |
-| f1-s1703-t8-state-only | planned | — | — | pending | — |
-| f1-s1703-t8-cold | planned | — | — | pending | — |
-| f1-s1703-t8-other-task | planned | — | — | pending | — |
-| f1-s1703-t8-fork | planned | — | — | pending | — |
-| f1-s1703-t8-alternate | planned | — | — | pending | — |
-| f1-s1703-t8-disjoint | planned | — | — | pending | — |
-| f1-s1703-t9-fit | planned | — | — | pending | — |
-| f1-s1703-t9-feedback | planned | — | — | pending | — |
-| f1-s1703-t9-history | planned | — | — | pending | — |
-| f1-s1703-t9-conditional | planned | — | — | pending | — |
-| f1-s1703-t9-explain | planned | — | — | pending | — |
-| f1-s1703-t9-intervene | planned | — | — | pending | — |
-| f1-s1703-t9-learn | planned | — | — | pending | — |
-| f1-s1703-t9-diverse | planned | — | — | pending | — |
-| f1-s1703-t9-fixed | planned | — | — | pending | — |
-| f1-s1703-t9-updated | planned | — | — | pending | — |
-| f1-s1703-t9-frozen | planned | — | — | pending | — |
-| f1-s1703-t9-shuffled | planned | — | — | pending | — |
-| f1-s1703-t9-universal | planned | — | — | pending | — |
-| f1-s1703-t9-state-only | planned | — | — | pending | — |
-| f1-s1703-t9-cold | planned | — | — | pending | — |
-| f1-s1703-t9-other-task | planned | — | — | pending | — |
-| f1-s1703-t9-fork | planned | — | — | pending | — |
-| f1-s1703-t9-alternate | planned | — | — | pending | — |
-| f1-s1703-t9-disjoint | planned | — | — | pending | — |
-| f1-s1703-free-equal-evaluate | planned | — | — | pending | — |
-| f1-s1703-free-random-evaluate | planned | — | — | pending | — |
-| f1-s1703-free-greedy-evaluate | planned | — | — | pending | — |
-| f1-s1703-free-cem-evaluate | planned | — | — | pending | — |
-| f1-s1703-free-ppo-fit | planned | — | — | pending | — |
-| f1-s1703-free-ppo-parity | planned | — | — | pending | — |
-| f1-s1703-free-ppo-sampled | planned | — | — | pending | — |
-| f1-s1703-free-ppo-deterministic | planned | — | — | pending | — |
-| f1-s1703-free-ppo-prior | planned | — | — | pending | — |
-| f1-s1703-free-ppo-credit | planned | — | — | pending | — |
-| f1-s1703-free-rppo-fit | planned | — | — | pending | — |
-| f1-s1703-free-rppo-parity | planned | — | — | pending | — |
-| f1-s1703-free-rppo-sampled | planned | — | — | pending | — |
-| f1-s1703-free-rppo-deterministic | planned | — | — | pending | — |
-| f1-s1703-free-rppo-prior | planned | — | — | pending | — |
-| f1-s1703-free-rppo-credit | planned | — | — | pending | — |
-| f1-s1703-library-equal-evaluate | planned | — | — | pending | — |
-| f1-s1703-library-random-evaluate | planned | — | — | pending | — |
-| f1-s1703-library-greedy-evaluate | planned | — | — | pending | — |
-| f1-s1703-library-cem-evaluate | planned | — | — | pending | — |
-| f1-s1703-library-ppo-fit | planned | — | — | pending | — |
-| f1-s1703-library-ppo-parity | planned | — | — | pending | — |
-| f1-s1703-library-ppo-sampled | planned | — | — | pending | — |
-| f1-s1703-library-ppo-deterministic | planned | — | — | pending | — |
-| f1-s1703-library-ppo-prior | planned | — | — | pending | — |
-| f1-s1703-library-ppo-credit | planned | — | — | pending | — |
-| f1-s1703-library-rppo-fit | planned | — | — | pending | — |
-| f1-s1703-library-rppo-parity | planned | — | — | pending | — |
-| f1-s1703-library-rppo-sampled | planned | — | — | pending | — |
-| f1-s1703-library-rppo-deterministic | planned | — | — | pending | — |
-| f1-s1703-library-rppo-prior | planned | — | — | pending | — |
-| f1-s1703-library-rppo-credit | planned | — | — | pending | — |
-| f1-s1703-matched-equal-evaluate | planned | — | — | pending | — |
-| f1-s1703-matched-random-evaluate | planned | — | — | pending | — |
-| f1-s1703-matched-greedy-evaluate | planned | — | — | pending | — |
-| f1-s1703-matched-cem-evaluate | planned | — | — | pending | — |
-| f1-s1703-matched-ppo-fit | planned | — | — | pending | — |
-| f1-s1703-matched-ppo-parity | planned | — | — | pending | — |
-| f1-s1703-matched-ppo-sampled | planned | — | — | pending | — |
-| f1-s1703-matched-ppo-deterministic | planned | — | — | pending | — |
-| f1-s1703-matched-ppo-prior | planned | — | — | pending | — |
-| f1-s1703-matched-ppo-credit | planned | — | — | pending | — |
-| f1-s1703-matched-rppo-fit | planned | — | — | pending | — |
-| f1-s1703-matched-rppo-parity | planned | — | — | pending | — |
-| f1-s1703-matched-rppo-sampled | planned | — | — | pending | — |
-| f1-s1703-matched-rppo-deterministic | planned | — | — | pending | — |
-| f1-s1703-matched-rppo-prior | planned | — | — | pending | — |
-| f1-s1703-matched-rppo-credit | planned | — | — | pending | — |
-| f1-analysis | planned | — | — | pending | — |
-| f0-world-primary | planned | — | — | pending | — |
-| f0-world-alternate | planned | — | — | pending | — |
-| f0-world-disjoint | planned | — | — | pending | — |
-| f0-s1701-t0-fit | planned | — | — | pending | — |
-| f0-s1701-t0-feedback | planned | — | — | pending | — |
-| f0-s1701-t0-history | planned | — | — | pending | — |
-| f0-s1701-t0-conditional | planned | — | — | pending | — |
-| f0-s1701-t0-explain | planned | — | — | pending | — |
-| f0-s1701-t0-intervene | planned | — | — | pending | — |
-| f0-s1701-t0-learn | planned | — | — | pending | — |
-| f0-s1701-t0-diverse | planned | — | — | pending | — |
-| f0-s1701-t0-fixed | planned | — | — | pending | — |
-| f0-s1701-t0-updated | planned | — | — | pending | — |
-| f0-s1701-t0-frozen | planned | — | — | pending | — |
-| f0-s1701-t0-shuffled | planned | — | — | pending | — |
-| f0-s1701-t0-universal | planned | — | — | pending | — |
-| f0-s1701-t0-state-only | planned | — | — | pending | — |
-| f0-s1701-t0-cold | planned | — | — | pending | — |
-| f0-s1701-t0-other-task | planned | — | — | pending | — |
-| f0-s1701-t0-fork | planned | — | — | pending | — |
-| f0-s1701-t0-alternate | planned | — | — | pending | — |
-| f0-s1701-t0-disjoint | planned | — | — | pending | — |
-| f0-s1701-t0-population | planned | — | — | pending | — |
-| f0-s1701-t1-fit | planned | — | — | pending | — |
-| f0-s1701-t1-feedback | planned | — | — | pending | — |
-| f0-s1701-t1-history | planned | — | — | pending | — |
-| f0-s1701-t1-conditional | planned | — | — | pending | — |
-| f0-s1701-t1-explain | planned | — | — | pending | — |
-| f0-s1701-t1-intervene | planned | — | — | pending | — |
-| f0-s1701-t1-learn | planned | — | — | pending | — |
-| f0-s1701-t1-diverse | planned | — | — | pending | — |
-| f0-s1701-t1-fixed | planned | — | — | pending | — |
-| f0-s1701-t1-updated | planned | — | — | pending | — |
-| f0-s1701-t1-frozen | planned | — | — | pending | — |
-| f0-s1701-t1-shuffled | planned | — | — | pending | — |
-| f0-s1701-t1-universal | planned | — | — | pending | — |
-| f0-s1701-t1-state-only | planned | — | — | pending | — |
-| f0-s1701-t1-cold | planned | — | — | pending | — |
-| f0-s1701-t1-other-task | planned | — | — | pending | — |
-| f0-s1701-t1-fork | planned | — | — | pending | — |
-| f0-s1701-t1-alternate | planned | — | — | pending | — |
-| f0-s1701-t1-disjoint | planned | — | — | pending | — |
-| f0-s1701-t2-fit | planned | — | — | pending | — |
-| f0-s1701-t2-feedback | planned | — | — | pending | — |
-| f0-s1701-t2-history | planned | — | — | pending | — |
-| f0-s1701-t2-conditional | planned | — | — | pending | — |
-| f0-s1701-t2-explain | planned | — | — | pending | — |
-| f0-s1701-t2-intervene | planned | — | — | pending | — |
-| f0-s1701-t2-learn | planned | — | — | pending | — |
-| f0-s1701-t2-diverse | planned | — | — | pending | — |
-| f0-s1701-t2-fixed | planned | — | — | pending | — |
-| f0-s1701-t2-updated | planned | — | — | pending | — |
-| f0-s1701-t2-frozen | planned | — | — | pending | — |
-| f0-s1701-t2-shuffled | planned | — | — | pending | — |
-| f0-s1701-t2-universal | planned | — | — | pending | — |
-| f0-s1701-t2-state-only | planned | — | — | pending | — |
-| f0-s1701-t2-cold | planned | — | — | pending | — |
-| f0-s1701-t2-other-task | planned | — | — | pending | — |
-| f0-s1701-t2-fork | planned | — | — | pending | — |
-| f0-s1701-t2-alternate | planned | — | — | pending | — |
-| f0-s1701-t2-disjoint | planned | — | — | pending | — |
-| f0-s1701-t3-fit | planned | — | — | pending | — |
-| f0-s1701-t3-feedback | planned | — | — | pending | — |
-| f0-s1701-t3-history | planned | — | — | pending | — |
-| f0-s1701-t3-conditional | planned | — | — | pending | — |
-| f0-s1701-t3-explain | planned | — | — | pending | — |
-| f0-s1701-t3-intervene | planned | — | — | pending | — |
-| f0-s1701-t3-learn | planned | — | — | pending | — |
-| f0-s1701-t3-diverse | planned | — | — | pending | — |
-| f0-s1701-t3-fixed | planned | — | — | pending | — |
-| f0-s1701-t3-updated | planned | — | — | pending | — |
-| f0-s1701-t3-frozen | planned | — | — | pending | — |
-| f0-s1701-t3-shuffled | planned | — | — | pending | — |
-| f0-s1701-t3-universal | planned | — | — | pending | — |
-| f0-s1701-t3-state-only | planned | — | — | pending | — |
-| f0-s1701-t3-cold | planned | — | — | pending | — |
-| f0-s1701-t3-other-task | planned | — | — | pending | — |
-| f0-s1701-t3-fork | planned | — | — | pending | — |
-| f0-s1701-t3-alternate | planned | — | — | pending | — |
-| f0-s1701-t3-disjoint | planned | — | — | pending | — |
-| f0-s1701-t3-native | planned | — | — | pending | — |
-| f0-s1701-t3-remove | planned | — | — | pending | — |
-| f0-s1701-t3-permute | planned | — | — | pending | — |
-| f0-s1701-t3-swap | planned | — | — | pending | — |
-| f0-s1701-t3-timing | planned | — | — | pending | — |
-| f0-s1701-t3-rest | planned | — | — | pending | — |
-| f0-s1701-t4-fit | planned | — | — | pending | — |
-| f0-s1701-t4-feedback | planned | — | — | pending | — |
-| f0-s1701-t4-history | planned | — | — | pending | — |
-| f0-s1701-t4-conditional | planned | — | — | pending | — |
-| f0-s1701-t4-explain | planned | — | — | pending | — |
-| f0-s1701-t4-intervene | planned | — | — | pending | — |
-| f0-s1701-t4-learn | planned | — | — | pending | — |
-| f0-s1701-t4-diverse | planned | — | — | pending | — |
-| f0-s1701-t4-fixed | planned | — | — | pending | — |
-| f0-s1701-t4-updated | planned | — | — | pending | — |
-| f0-s1701-t4-frozen | planned | — | — | pending | — |
-| f0-s1701-t4-shuffled | planned | — | — | pending | — |
-| f0-s1701-t4-universal | planned | — | — | pending | — |
-| f0-s1701-t4-state-only | planned | — | — | pending | — |
-| f0-s1701-t4-cold | planned | — | — | pending | — |
-| f0-s1701-t4-other-task | planned | — | — | pending | — |
-| f0-s1701-t4-fork | planned | — | — | pending | — |
-| f0-s1701-t4-alternate | planned | — | — | pending | — |
-| f0-s1701-t4-disjoint | planned | — | — | pending | — |
-| f0-s1701-t4-native | planned | — | — | pending | — |
-| f0-s1701-t4-remove | planned | — | — | pending | — |
-| f0-s1701-t4-permute | planned | — | — | pending | — |
-| f0-s1701-t4-swap | planned | — | — | pending | — |
-| f0-s1701-t4-timing | planned | — | — | pending | — |
-| f0-s1701-t4-rest | planned | — | — | pending | — |
-| f0-s1701-t5-fit | planned | — | — | pending | — |
-| f0-s1701-t5-feedback | planned | — | — | pending | — |
-| f0-s1701-t5-history | planned | — | — | pending | — |
-| f0-s1701-t5-conditional | planned | — | — | pending | — |
-| f0-s1701-t5-explain | planned | — | — | pending | — |
-| f0-s1701-t5-intervene | planned | — | — | pending | — |
-| f0-s1701-t5-learn | planned | — | — | pending | — |
-| f0-s1701-t5-diverse | planned | — | — | pending | — |
-| f0-s1701-t5-fixed | planned | — | — | pending | — |
-| f0-s1701-t5-updated | planned | — | — | pending | — |
-| f0-s1701-t5-frozen | planned | — | — | pending | — |
-| f0-s1701-t5-shuffled | planned | — | — | pending | — |
-| f0-s1701-t5-universal | planned | — | — | pending | — |
-| f0-s1701-t5-state-only | planned | — | — | pending | — |
-| f0-s1701-t5-cold | planned | — | — | pending | — |
-| f0-s1701-t5-other-task | planned | — | — | pending | — |
-| f0-s1701-t5-fork | planned | — | — | pending | — |
-| f0-s1701-t5-alternate | planned | — | — | pending | — |
-| f0-s1701-t5-disjoint | planned | — | — | pending | — |
-| f0-s1701-t6-fit | planned | — | — | pending | — |
-| f0-s1701-t6-feedback | planned | — | — | pending | — |
-| f0-s1701-t6-history | planned | — | — | pending | — |
-| f0-s1701-t6-conditional | planned | — | — | pending | — |
-| f0-s1701-t6-explain | planned | — | — | pending | — |
-| f0-s1701-t6-intervene | planned | — | — | pending | — |
-| f0-s1701-t6-learn | planned | — | — | pending | — |
-| f0-s1701-t6-diverse | planned | — | — | pending | — |
-| f0-s1701-t6-fixed | planned | — | — | pending | — |
-| f0-s1701-t6-updated | planned | — | — | pending | — |
-| f0-s1701-t6-frozen | planned | — | — | pending | — |
-| f0-s1701-t6-shuffled | planned | — | — | pending | — |
-| f0-s1701-t6-universal | planned | — | — | pending | — |
-| f0-s1701-t6-state-only | planned | — | — | pending | — |
-| f0-s1701-t6-cold | planned | — | — | pending | — |
-| f0-s1701-t6-other-task | planned | — | — | pending | — |
-| f0-s1701-t6-fork | planned | — | — | pending | — |
-| f0-s1701-t6-alternate | planned | — | — | pending | — |
-| f0-s1701-t6-disjoint | planned | — | — | pending | — |
-| f0-s1701-t7-fit | planned | — | — | pending | — |
-| f0-s1701-t7-feedback | planned | — | — | pending | — |
-| f0-s1701-t7-history | planned | — | — | pending | — |
-| f0-s1701-t7-conditional | planned | — | — | pending | — |
-| f0-s1701-t7-explain | planned | — | — | pending | — |
-| f0-s1701-t7-intervene | planned | — | — | pending | — |
-| f0-s1701-t7-learn | planned | — | — | pending | — |
-| f0-s1701-t7-diverse | planned | — | — | pending | — |
-| f0-s1701-t7-fixed | planned | — | — | pending | — |
-| f0-s1701-t7-updated | planned | — | — | pending | — |
-| f0-s1701-t7-frozen | planned | — | — | pending | — |
-| f0-s1701-t7-shuffled | planned | — | — | pending | — |
-| f0-s1701-t7-universal | planned | — | — | pending | — |
-| f0-s1701-t7-state-only | planned | — | — | pending | — |
-| f0-s1701-t7-cold | planned | — | — | pending | — |
-| f0-s1701-t7-other-task | planned | — | — | pending | — |
-| f0-s1701-t7-fork | planned | — | — | pending | — |
-| f0-s1701-t7-alternate | planned | — | — | pending | — |
-| f0-s1701-t7-disjoint | planned | — | — | pending | — |
-| f0-s1701-t8-fit | planned | — | — | pending | — |
-| f0-s1701-t8-feedback | planned | — | — | pending | — |
-| f0-s1701-t8-history | planned | — | — | pending | — |
-| f0-s1701-t8-conditional | planned | — | — | pending | — |
-| f0-s1701-t8-explain | planned | — | — | pending | — |
-| f0-s1701-t8-intervene | planned | — | — | pending | — |
-| f0-s1701-t8-learn | planned | — | — | pending | — |
-| f0-s1701-t8-diverse | planned | — | — | pending | — |
-| f0-s1701-t8-fixed | planned | — | — | pending | — |
-| f0-s1701-t8-updated | planned | — | — | pending | — |
-| f0-s1701-t8-frozen | planned | — | — | pending | — |
-| f0-s1701-t8-shuffled | planned | — | — | pending | — |
-| f0-s1701-t8-universal | planned | — | — | pending | — |
-| f0-s1701-t8-state-only | planned | — | — | pending | — |
-| f0-s1701-t8-cold | planned | — | — | pending | — |
-| f0-s1701-t8-other-task | planned | — | — | pending | — |
-| f0-s1701-t8-fork | planned | — | — | pending | — |
-| f0-s1701-t8-alternate | planned | — | — | pending | — |
-| f0-s1701-t8-disjoint | planned | — | — | pending | — |
-| f0-s1701-t9-fit | planned | — | — | pending | — |
-| f0-s1701-t9-feedback | planned | — | — | pending | — |
-| f0-s1701-t9-history | planned | — | — | pending | — |
-| f0-s1701-t9-conditional | planned | — | — | pending | — |
-| f0-s1701-t9-explain | planned | — | — | pending | — |
-| f0-s1701-t9-intervene | planned | — | — | pending | — |
-| f0-s1701-t9-learn | planned | — | — | pending | — |
-| f0-s1701-t9-diverse | planned | — | — | pending | — |
-| f0-s1701-t9-fixed | planned | — | — | pending | — |
-| f0-s1701-t9-updated | planned | — | — | pending | — |
-| f0-s1701-t9-frozen | planned | — | — | pending | — |
-| f0-s1701-t9-shuffled | planned | — | — | pending | — |
-| f0-s1701-t9-universal | planned | — | — | pending | — |
-| f0-s1701-t9-state-only | planned | — | — | pending | — |
-| f0-s1701-t9-cold | planned | — | — | pending | — |
-| f0-s1701-t9-other-task | planned | — | — | pending | — |
-| f0-s1701-t9-fork | planned | — | — | pending | — |
-| f0-s1701-t9-alternate | planned | — | — | pending | — |
-| f0-s1701-t9-disjoint | planned | — | — | pending | — |
-| f0-s1701-free-equal-evaluate | planned | — | — | pending | — |
-| f0-s1701-free-random-evaluate | planned | — | — | pending | — |
-| f0-s1701-free-greedy-evaluate | planned | — | — | pending | — |
-| f0-s1701-free-cem-evaluate | planned | — | — | pending | — |
-| f0-s1701-free-ppo-fit | planned | — | — | pending | — |
-| f0-s1701-free-ppo-parity | planned | — | — | pending | — |
-| f0-s1701-free-ppo-sampled | planned | — | — | pending | — |
-| f0-s1701-free-ppo-deterministic | planned | — | — | pending | — |
-| f0-s1701-free-ppo-prior | planned | — | — | pending | — |
-| f0-s1701-free-ppo-credit | planned | — | — | pending | — |
-| f0-s1701-free-rppo-fit | planned | — | — | pending | — |
-| f0-s1701-free-rppo-parity | planned | — | — | pending | — |
-| f0-s1701-free-rppo-sampled | planned | — | — | pending | — |
-| f0-s1701-free-rppo-deterministic | planned | — | — | pending | — |
-| f0-s1701-free-rppo-prior | planned | — | — | pending | — |
-| f0-s1701-free-rppo-credit | planned | — | — | pending | — |
-| f0-s1701-library-equal-evaluate | planned | — | — | pending | — |
-| f0-s1701-library-random-evaluate | planned | — | — | pending | — |
-| f0-s1701-library-greedy-evaluate | planned | — | — | pending | — |
-| f0-s1701-library-cem-evaluate | planned | — | — | pending | — |
-| f0-s1701-library-ppo-fit | planned | — | — | pending | — |
-| f0-s1701-library-ppo-parity | planned | — | — | pending | — |
-| f0-s1701-library-ppo-sampled | planned | — | — | pending | — |
-| f0-s1701-library-ppo-deterministic | planned | — | — | pending | — |
-| f0-s1701-library-ppo-prior | planned | — | — | pending | — |
-| f0-s1701-library-ppo-credit | planned | — | — | pending | — |
-| f0-s1701-library-rppo-fit | planned | — | — | pending | — |
-| f0-s1701-library-rppo-parity | planned | — | — | pending | — |
-| f0-s1701-library-rppo-sampled | planned | — | — | pending | — |
-| f0-s1701-library-rppo-deterministic | planned | — | — | pending | — |
-| f0-s1701-library-rppo-prior | planned | — | — | pending | — |
-| f0-s1701-library-rppo-credit | planned | — | — | pending | — |
-| f0-s1701-matched-equal-evaluate | planned | — | — | pending | — |
-| f0-s1701-matched-random-evaluate | planned | — | — | pending | — |
-| f0-s1701-matched-greedy-evaluate | planned | — | — | pending | — |
-| f0-s1701-matched-cem-evaluate | planned | — | — | pending | — |
-| f0-s1701-matched-ppo-fit | planned | — | — | pending | — |
-| f0-s1701-matched-ppo-parity | planned | — | — | pending | — |
-| f0-s1701-matched-ppo-sampled | planned | — | — | pending | — |
-| f0-s1701-matched-ppo-deterministic | planned | — | — | pending | — |
-| f0-s1701-matched-ppo-prior | planned | — | — | pending | — |
-| f0-s1701-matched-ppo-credit | planned | — | — | pending | — |
-| f0-s1701-matched-rppo-fit | planned | — | — | pending | — |
-| f0-s1701-matched-rppo-parity | planned | — | — | pending | — |
-| f0-s1701-matched-rppo-sampled | planned | — | — | pending | — |
-| f0-s1701-matched-rppo-deterministic | planned | — | — | pending | — |
-| f0-s1701-matched-rppo-prior | planned | — | — | pending | — |
-| f0-s1701-matched-rppo-credit | planned | — | — | pending | — |
-| f0-s1702-t0-fit | planned | — | — | pending | — |
-| f0-s1702-t0-feedback | planned | — | — | pending | — |
-| f0-s1702-t0-history | planned | — | — | pending | — |
-| f0-s1702-t0-conditional | planned | — | — | pending | — |
-| f0-s1702-t0-explain | planned | — | — | pending | — |
-| f0-s1702-t0-intervene | planned | — | — | pending | — |
-| f0-s1702-t0-learn | planned | — | — | pending | — |
-| f0-s1702-t0-diverse | planned | — | — | pending | — |
-| f0-s1702-t0-fixed | planned | — | — | pending | — |
-| f0-s1702-t0-updated | planned | — | — | pending | — |
-| f0-s1702-t0-frozen | planned | — | — | pending | — |
-| f0-s1702-t0-shuffled | planned | — | — | pending | — |
-| f0-s1702-t0-universal | planned | — | — | pending | — |
-| f0-s1702-t0-state-only | planned | — | — | pending | — |
-| f0-s1702-t0-cold | planned | — | — | pending | — |
-| f0-s1702-t0-other-task | planned | — | — | pending | — |
-| f0-s1702-t0-fork | planned | — | — | pending | — |
-| f0-s1702-t0-alternate | planned | — | — | pending | — |
-| f0-s1702-t0-disjoint | planned | — | — | pending | — |
-| f0-s1702-t0-population | planned | — | — | pending | — |
-| f0-s1702-t1-fit | planned | — | — | pending | — |
-| f0-s1702-t1-feedback | planned | — | — | pending | — |
-| f0-s1702-t1-history | planned | — | — | pending | — |
-| f0-s1702-t1-conditional | planned | — | — | pending | — |
-| f0-s1702-t1-explain | planned | — | — | pending | — |
-| f0-s1702-t1-intervene | planned | — | — | pending | — |
-| f0-s1702-t1-learn | planned | — | — | pending | — |
-| f0-s1702-t1-diverse | planned | — | — | pending | — |
-| f0-s1702-t1-fixed | planned | — | — | pending | — |
-| f0-s1702-t1-updated | planned | — | — | pending | — |
-| f0-s1702-t1-frozen | planned | — | — | pending | — |
-| f0-s1702-t1-shuffled | planned | — | — | pending | — |
-| f0-s1702-t1-universal | planned | — | — | pending | — |
-| f0-s1702-t1-state-only | planned | — | — | pending | — |
-| f0-s1702-t1-cold | planned | — | — | pending | — |
-| f0-s1702-t1-other-task | planned | — | — | pending | — |
-| f0-s1702-t1-fork | planned | — | — | pending | — |
-| f0-s1702-t1-alternate | planned | — | — | pending | — |
-| f0-s1702-t1-disjoint | planned | — | — | pending | — |
-| f0-s1702-t2-fit | planned | — | — | pending | — |
-| f0-s1702-t2-feedback | planned | — | — | pending | — |
-| f0-s1702-t2-history | planned | — | — | pending | — |
-| f0-s1702-t2-conditional | planned | — | — | pending | — |
-| f0-s1702-t2-explain | planned | — | — | pending | — |
-| f0-s1702-t2-intervene | planned | — | — | pending | — |
-| f0-s1702-t2-learn | planned | — | — | pending | — |
-| f0-s1702-t2-diverse | planned | — | — | pending | — |
-| f0-s1702-t2-fixed | planned | — | — | pending | — |
-| f0-s1702-t2-updated | planned | — | — | pending | — |
-| f0-s1702-t2-frozen | planned | — | — | pending | — |
-| f0-s1702-t2-shuffled | planned | — | — | pending | — |
-| f0-s1702-t2-universal | planned | — | — | pending | — |
-| f0-s1702-t2-state-only | planned | — | — | pending | — |
-| f0-s1702-t2-cold | planned | — | — | pending | — |
-| f0-s1702-t2-other-task | planned | — | — | pending | — |
-| f0-s1702-t2-fork | planned | — | — | pending | — |
-| f0-s1702-t2-alternate | planned | — | — | pending | — |
-| f0-s1702-t2-disjoint | planned | — | — | pending | — |
-| f0-s1702-t3-fit | planned | — | — | pending | — |
-| f0-s1702-t3-feedback | planned | — | — | pending | — |
-| f0-s1702-t3-history | planned | — | — | pending | — |
-| f0-s1702-t3-conditional | planned | — | — | pending | — |
-| f0-s1702-t3-explain | planned | — | — | pending | — |
-| f0-s1702-t3-intervene | planned | — | — | pending | — |
-| f0-s1702-t3-learn | planned | — | — | pending | — |
-| f0-s1702-t3-diverse | planned | — | — | pending | — |
-| f0-s1702-t3-fixed | planned | — | — | pending | — |
-| f0-s1702-t3-updated | planned | — | — | pending | — |
-| f0-s1702-t3-frozen | planned | — | — | pending | — |
-| f0-s1702-t3-shuffled | planned | — | — | pending | — |
-| f0-s1702-t3-universal | planned | — | — | pending | — |
-| f0-s1702-t3-state-only | planned | — | — | pending | — |
-| f0-s1702-t3-cold | planned | — | — | pending | — |
-| f0-s1702-t3-other-task | planned | — | — | pending | — |
-| f0-s1702-t3-fork | planned | — | — | pending | — |
-| f0-s1702-t3-alternate | planned | — | — | pending | — |
-| f0-s1702-t3-disjoint | planned | — | — | pending | — |
-| f0-s1702-t3-native | planned | — | — | pending | — |
-| f0-s1702-t3-remove | planned | — | — | pending | — |
-| f0-s1702-t3-permute | planned | — | — | pending | — |
-| f0-s1702-t3-swap | planned | — | — | pending | — |
-| f0-s1702-t3-timing | planned | — | — | pending | — |
-| f0-s1702-t3-rest | planned | — | — | pending | — |
-| f0-s1702-t4-fit | planned | — | — | pending | — |
-| f0-s1702-t4-feedback | planned | — | — | pending | — |
-| f0-s1702-t4-history | planned | — | — | pending | — |
-| f0-s1702-t4-conditional | planned | — | — | pending | — |
-| f0-s1702-t4-explain | planned | — | — | pending | — |
-| f0-s1702-t4-intervene | planned | — | — | pending | — |
-| f0-s1702-t4-learn | planned | — | — | pending | — |
-| f0-s1702-t4-diverse | planned | — | — | pending | — |
-| f0-s1702-t4-fixed | planned | — | — | pending | — |
-| f0-s1702-t4-updated | planned | — | — | pending | — |
-| f0-s1702-t4-frozen | planned | — | — | pending | — |
-| f0-s1702-t4-shuffled | planned | — | — | pending | — |
-| f0-s1702-t4-universal | planned | — | — | pending | — |
-| f0-s1702-t4-state-only | planned | — | — | pending | — |
-| f0-s1702-t4-cold | planned | — | — | pending | — |
-| f0-s1702-t4-other-task | planned | — | — | pending | — |
-| f0-s1702-t4-fork | planned | — | — | pending | — |
-| f0-s1702-t4-alternate | planned | — | — | pending | — |
-| f0-s1702-t4-disjoint | planned | — | — | pending | — |
-| f0-s1702-t4-native | planned | — | — | pending | — |
-| f0-s1702-t4-remove | planned | — | — | pending | — |
-| f0-s1702-t4-permute | planned | — | — | pending | — |
-| f0-s1702-t4-swap | planned | — | — | pending | — |
-| f0-s1702-t4-timing | planned | — | — | pending | — |
-| f0-s1702-t4-rest | planned | — | — | pending | — |
-| f0-s1702-t5-fit | planned | — | — | pending | — |
-| f0-s1702-t5-feedback | planned | — | — | pending | — |
-| f0-s1702-t5-history | planned | — | — | pending | — |
-| f0-s1702-t5-conditional | planned | — | — | pending | — |
-| f0-s1702-t5-explain | planned | — | — | pending | — |
-| f0-s1702-t5-intervene | planned | — | — | pending | — |
-| f0-s1702-t5-learn | planned | — | — | pending | — |
-| f0-s1702-t5-diverse | planned | — | — | pending | — |
-| f0-s1702-t5-fixed | planned | — | — | pending | — |
-| f0-s1702-t5-updated | planned | — | — | pending | — |
-| f0-s1702-t5-frozen | planned | — | — | pending | — |
-| f0-s1702-t5-shuffled | planned | — | — | pending | — |
-| f0-s1702-t5-universal | planned | — | — | pending | — |
-| f0-s1702-t5-state-only | planned | — | — | pending | — |
-| f0-s1702-t5-cold | planned | — | — | pending | — |
-| f0-s1702-t5-other-task | planned | — | — | pending | — |
-| f0-s1702-t5-fork | planned | — | — | pending | — |
-| f0-s1702-t5-alternate | planned | — | — | pending | — |
-| f0-s1702-t5-disjoint | planned | — | — | pending | — |
-| f0-s1702-t6-fit | planned | — | — | pending | — |
-| f0-s1702-t6-feedback | planned | — | — | pending | — |
-| f0-s1702-t6-history | planned | — | — | pending | — |
-| f0-s1702-t6-conditional | planned | — | — | pending | — |
-| f0-s1702-t6-explain | planned | — | — | pending | — |
-| f0-s1702-t6-intervene | planned | — | — | pending | — |
-| f0-s1702-t6-learn | planned | — | — | pending | — |
-| f0-s1702-t6-diverse | planned | — | — | pending | — |
-| f0-s1702-t6-fixed | planned | — | — | pending | — |
-| f0-s1702-t6-updated | planned | — | — | pending | — |
-| f0-s1702-t6-frozen | planned | — | — | pending | — |
-| f0-s1702-t6-shuffled | planned | — | — | pending | — |
-| f0-s1702-t6-universal | planned | — | — | pending | — |
-| f0-s1702-t6-state-only | planned | — | — | pending | — |
-| f0-s1702-t6-cold | planned | — | — | pending | — |
-| f0-s1702-t6-other-task | planned | — | — | pending | — |
-| f0-s1702-t6-fork | planned | — | — | pending | — |
-| f0-s1702-t6-alternate | planned | — | — | pending | — |
-| f0-s1702-t6-disjoint | planned | — | — | pending | — |
-| f0-s1702-t7-fit | planned | — | — | pending | — |
-| f0-s1702-t7-feedback | planned | — | — | pending | — |
-| f0-s1702-t7-history | planned | — | — | pending | — |
-| f0-s1702-t7-conditional | planned | — | — | pending | — |
-| f0-s1702-t7-explain | planned | — | — | pending | — |
-| f0-s1702-t7-intervene | planned | — | — | pending | — |
-| f0-s1702-t7-learn | planned | — | — | pending | — |
-| f0-s1702-t7-diverse | planned | — | — | pending | — |
-| f0-s1702-t7-fixed | planned | — | — | pending | — |
-| f0-s1702-t7-updated | planned | — | — | pending | — |
-| f0-s1702-t7-frozen | planned | — | — | pending | — |
-| f0-s1702-t7-shuffled | planned | — | — | pending | — |
-| f0-s1702-t7-universal | planned | — | — | pending | — |
-| f0-s1702-t7-state-only | planned | — | — | pending | — |
-| f0-s1702-t7-cold | planned | — | — | pending | — |
-| f0-s1702-t7-other-task | planned | — | — | pending | — |
-| f0-s1702-t7-fork | planned | — | — | pending | — |
-| f0-s1702-t7-alternate | planned | — | — | pending | — |
-| f0-s1702-t7-disjoint | planned | — | — | pending | — |
-| f0-s1702-t8-fit | planned | — | — | pending | — |
-| f0-s1702-t8-feedback | planned | — | — | pending | — |
-| f0-s1702-t8-history | planned | — | — | pending | — |
-| f0-s1702-t8-conditional | planned | — | — | pending | — |
-| f0-s1702-t8-explain | planned | — | — | pending | — |
-| f0-s1702-t8-intervene | planned | — | — | pending | — |
-| f0-s1702-t8-learn | planned | — | — | pending | — |
-| f0-s1702-t8-diverse | planned | — | — | pending | — |
-| f0-s1702-t8-fixed | planned | — | — | pending | — |
-| f0-s1702-t8-updated | planned | — | — | pending | — |
-| f0-s1702-t8-frozen | planned | — | — | pending | — |
-| f0-s1702-t8-shuffled | planned | — | — | pending | — |
-| f0-s1702-t8-universal | planned | — | — | pending | — |
-| f0-s1702-t8-state-only | planned | — | — | pending | — |
-| f0-s1702-t8-cold | planned | — | — | pending | — |
-| f0-s1702-t8-other-task | planned | — | — | pending | — |
-| f0-s1702-t8-fork | planned | — | — | pending | — |
-| f0-s1702-t8-alternate | planned | — | — | pending | — |
-| f0-s1702-t8-disjoint | planned | — | — | pending | — |
-| f0-s1702-t9-fit | planned | — | — | pending | — |
-| f0-s1702-t9-feedback | planned | — | — | pending | — |
-| f0-s1702-t9-history | planned | — | — | pending | — |
-| f0-s1702-t9-conditional | planned | — | — | pending | — |
-| f0-s1702-t9-explain | planned | — | — | pending | — |
-| f0-s1702-t9-intervene | planned | — | — | pending | — |
-| f0-s1702-t9-learn | planned | — | — | pending | — |
-| f0-s1702-t9-diverse | planned | — | — | pending | — |
-| f0-s1702-t9-fixed | planned | — | — | pending | — |
-| f0-s1702-t9-updated | planned | — | — | pending | — |
-| f0-s1702-t9-frozen | planned | — | — | pending | — |
-| f0-s1702-t9-shuffled | planned | — | — | pending | — |
-| f0-s1702-t9-universal | planned | — | — | pending | — |
-| f0-s1702-t9-state-only | planned | — | — | pending | — |
-| f0-s1702-t9-cold | planned | — | — | pending | — |
-| f0-s1702-t9-other-task | planned | — | — | pending | — |
-| f0-s1702-t9-fork | planned | — | — | pending | — |
-| f0-s1702-t9-alternate | planned | — | — | pending | — |
-| f0-s1702-t9-disjoint | planned | — | — | pending | — |
-| f0-s1702-free-equal-evaluate | planned | — | — | pending | — |
-| f0-s1702-free-random-evaluate | planned | — | — | pending | — |
-| f0-s1702-free-greedy-evaluate | planned | — | — | pending | — |
-| f0-s1702-free-cem-evaluate | planned | — | — | pending | — |
-| f0-s1702-free-ppo-fit | planned | — | — | pending | — |
-| f0-s1702-free-ppo-parity | planned | — | — | pending | — |
-| f0-s1702-free-ppo-sampled | planned | — | — | pending | — |
-| f0-s1702-free-ppo-deterministic | planned | — | — | pending | — |
-| f0-s1702-free-ppo-prior | planned | — | — | pending | — |
-| f0-s1702-free-ppo-credit | planned | — | — | pending | — |
-| f0-s1702-free-rppo-fit | planned | — | — | pending | — |
-| f0-s1702-free-rppo-parity | planned | — | — | pending | — |
-| f0-s1702-free-rppo-sampled | planned | — | — | pending | — |
-| f0-s1702-free-rppo-deterministic | planned | — | — | pending | — |
-| f0-s1702-free-rppo-prior | planned | — | — | pending | — |
-| f0-s1702-free-rppo-credit | planned | — | — | pending | — |
-| f0-s1702-library-equal-evaluate | planned | — | — | pending | — |
-| f0-s1702-library-random-evaluate | planned | — | — | pending | — |
-| f0-s1702-library-greedy-evaluate | planned | — | — | pending | — |
-| f0-s1702-library-cem-evaluate | planned | — | — | pending | — |
-| f0-s1702-library-ppo-fit | planned | — | — | pending | — |
-| f0-s1702-library-ppo-parity | planned | — | — | pending | — |
-| f0-s1702-library-ppo-sampled | planned | — | — | pending | — |
-| f0-s1702-library-ppo-deterministic | planned | — | — | pending | — |
-| f0-s1702-library-ppo-prior | planned | — | — | pending | — |
-| f0-s1702-library-ppo-credit | planned | — | — | pending | — |
-| f0-s1702-library-rppo-fit | planned | — | — | pending | — |
-| f0-s1702-library-rppo-parity | planned | — | — | pending | — |
-| f0-s1702-library-rppo-sampled | planned | — | — | pending | — |
-| f0-s1702-library-rppo-deterministic | planned | — | — | pending | — |
-| f0-s1702-library-rppo-prior | planned | — | — | pending | — |
-| f0-s1702-library-rppo-credit | planned | — | — | pending | — |
-| f0-s1702-matched-equal-evaluate | planned | — | — | pending | — |
-| f0-s1702-matched-random-evaluate | planned | — | — | pending | — |
-| f0-s1702-matched-greedy-evaluate | planned | — | — | pending | — |
-| f0-s1702-matched-cem-evaluate | planned | — | — | pending | — |
-| f0-s1702-matched-ppo-fit | planned | — | — | pending | — |
-| f0-s1702-matched-ppo-parity | planned | — | — | pending | — |
-| f0-s1702-matched-ppo-sampled | planned | — | — | pending | — |
-| f0-s1702-matched-ppo-deterministic | planned | — | — | pending | — |
-| f0-s1702-matched-ppo-prior | planned | — | — | pending | — |
-| f0-s1702-matched-ppo-credit | planned | — | — | pending | — |
-| f0-s1702-matched-rppo-fit | planned | — | — | pending | — |
-| f0-s1702-matched-rppo-parity | planned | — | — | pending | — |
-| f0-s1702-matched-rppo-sampled | planned | — | — | pending | — |
-| f0-s1702-matched-rppo-deterministic | planned | — | — | pending | — |
-| f0-s1702-matched-rppo-prior | planned | — | — | pending | — |
-| f0-s1702-matched-rppo-credit | planned | — | — | pending | — |
-| f0-s1703-t0-fit | planned | — | — | pending | — |
-| f0-s1703-t0-feedback | planned | — | — | pending | — |
-| f0-s1703-t0-history | planned | — | — | pending | — |
-| f0-s1703-t0-conditional | planned | — | — | pending | — |
-| f0-s1703-t0-explain | planned | — | — | pending | — |
-| f0-s1703-t0-intervene | planned | — | — | pending | — |
-| f0-s1703-t0-learn | planned | — | — | pending | — |
-| f0-s1703-t0-diverse | planned | — | — | pending | — |
-| f0-s1703-t0-fixed | planned | — | — | pending | — |
-| f0-s1703-t0-updated | planned | — | — | pending | — |
-| f0-s1703-t0-frozen | planned | — | — | pending | — |
-| f0-s1703-t0-shuffled | planned | — | — | pending | — |
-| f0-s1703-t0-universal | planned | — | — | pending | — |
-| f0-s1703-t0-state-only | planned | — | — | pending | — |
-| f0-s1703-t0-cold | planned | — | — | pending | — |
-| f0-s1703-t0-other-task | planned | — | — | pending | — |
-| f0-s1703-t0-fork | planned | — | — | pending | — |
-| f0-s1703-t0-alternate | planned | — | — | pending | — |
-| f0-s1703-t0-disjoint | planned | — | — | pending | — |
-| f0-s1703-t0-population | planned | — | — | pending | — |
-| f0-s1703-t1-fit | planned | — | — | pending | — |
-| f0-s1703-t1-feedback | planned | — | — | pending | — |
-| f0-s1703-t1-history | planned | — | — | pending | — |
-| f0-s1703-t1-conditional | planned | — | — | pending | — |
-| f0-s1703-t1-explain | planned | — | — | pending | — |
-| f0-s1703-t1-intervene | planned | — | — | pending | — |
-| f0-s1703-t1-learn | planned | — | — | pending | — |
-| f0-s1703-t1-diverse | planned | — | — | pending | — |
-| f0-s1703-t1-fixed | planned | — | — | pending | — |
-| f0-s1703-t1-updated | planned | — | — | pending | — |
-| f0-s1703-t1-frozen | planned | — | — | pending | — |
-| f0-s1703-t1-shuffled | planned | — | — | pending | — |
-| f0-s1703-t1-universal | planned | — | — | pending | — |
-| f0-s1703-t1-state-only | planned | — | — | pending | — |
-| f0-s1703-t1-cold | planned | — | — | pending | — |
-| f0-s1703-t1-other-task | planned | — | — | pending | — |
-| f0-s1703-t1-fork | planned | — | — | pending | — |
-| f0-s1703-t1-alternate | planned | — | — | pending | — |
-| f0-s1703-t1-disjoint | planned | — | — | pending | — |
-| f0-s1703-t2-fit | planned | — | — | pending | — |
-| f0-s1703-t2-feedback | planned | — | — | pending | — |
-| f0-s1703-t2-history | planned | — | — | pending | — |
-| f0-s1703-t2-conditional | planned | — | — | pending | — |
-| f0-s1703-t2-explain | planned | — | — | pending | — |
-| f0-s1703-t2-intervene | planned | — | — | pending | — |
-| f0-s1703-t2-learn | planned | — | — | pending | — |
-| f0-s1703-t2-diverse | planned | — | — | pending | — |
-| f0-s1703-t2-fixed | planned | — | — | pending | — |
-| f0-s1703-t2-updated | planned | — | — | pending | — |
-| f0-s1703-t2-frozen | planned | — | — | pending | — |
-| f0-s1703-t2-shuffled | planned | — | — | pending | — |
-| f0-s1703-t2-universal | planned | — | — | pending | — |
-| f0-s1703-t2-state-only | planned | — | — | pending | — |
-| f0-s1703-t2-cold | planned | — | — | pending | — |
-| f0-s1703-t2-other-task | planned | — | — | pending | — |
-| f0-s1703-t2-fork | planned | — | — | pending | — |
-| f0-s1703-t2-alternate | planned | — | — | pending | — |
-| f0-s1703-t2-disjoint | planned | — | — | pending | — |
-| f0-s1703-t3-fit | planned | — | — | pending | — |
-| f0-s1703-t3-feedback | planned | — | — | pending | — |
-| f0-s1703-t3-history | planned | — | — | pending | — |
-| f0-s1703-t3-conditional | planned | — | — | pending | — |
-| f0-s1703-t3-explain | planned | — | — | pending | — |
-| f0-s1703-t3-intervene | planned | — | — | pending | — |
-| f0-s1703-t3-learn | planned | — | — | pending | — |
-| f0-s1703-t3-diverse | planned | — | — | pending | — |
-| f0-s1703-t3-fixed | planned | — | — | pending | — |
-| f0-s1703-t3-updated | planned | — | — | pending | — |
-| f0-s1703-t3-frozen | planned | — | — | pending | — |
-| f0-s1703-t3-shuffled | planned | — | — | pending | — |
-| f0-s1703-t3-universal | planned | — | — | pending | — |
-| f0-s1703-t3-state-only | planned | — | — | pending | — |
-| f0-s1703-t3-cold | planned | — | — | pending | — |
-| f0-s1703-t3-other-task | planned | — | — | pending | — |
-| f0-s1703-t3-fork | planned | — | — | pending | — |
-| f0-s1703-t3-alternate | planned | — | — | pending | — |
-| f0-s1703-t3-disjoint | planned | — | — | pending | — |
-| f0-s1703-t3-native | planned | — | — | pending | — |
-| f0-s1703-t3-remove | planned | — | — | pending | — |
-| f0-s1703-t3-permute | planned | — | — | pending | — |
-| f0-s1703-t3-swap | planned | — | — | pending | — |
-| f0-s1703-t3-timing | planned | — | — | pending | — |
-| f0-s1703-t3-rest | planned | — | — | pending | — |
-| f0-s1703-t4-fit | planned | — | — | pending | — |
-| f0-s1703-t4-feedback | planned | — | — | pending | — |
-| f0-s1703-t4-history | planned | — | — | pending | — |
-| f0-s1703-t4-conditional | planned | — | — | pending | — |
-| f0-s1703-t4-explain | planned | — | — | pending | — |
-| f0-s1703-t4-intervene | planned | — | — | pending | — |
-| f0-s1703-t4-learn | planned | — | — | pending | — |
-| f0-s1703-t4-diverse | planned | — | — | pending | — |
-| f0-s1703-t4-fixed | planned | — | — | pending | — |
-| f0-s1703-t4-updated | planned | — | — | pending | — |
-| f0-s1703-t4-frozen | planned | — | — | pending | — |
-| f0-s1703-t4-shuffled | planned | — | — | pending | — |
-| f0-s1703-t4-universal | planned | — | — | pending | — |
-| f0-s1703-t4-state-only | planned | — | — | pending | — |
-| f0-s1703-t4-cold | planned | — | — | pending | — |
-| f0-s1703-t4-other-task | planned | — | — | pending | — |
-| f0-s1703-t4-fork | planned | — | — | pending | — |
-| f0-s1703-t4-alternate | planned | — | — | pending | — |
-| f0-s1703-t4-disjoint | planned | — | — | pending | — |
-| f0-s1703-t4-native | planned | — | — | pending | — |
-| f0-s1703-t4-remove | planned | — | — | pending | — |
-| f0-s1703-t4-permute | planned | — | — | pending | — |
-| f0-s1703-t4-swap | planned | — | — | pending | — |
-| f0-s1703-t4-timing | planned | — | — | pending | — |
-| f0-s1703-t4-rest | planned | — | — | pending | — |
-| f0-s1703-t5-fit | planned | — | — | pending | — |
-| f0-s1703-t5-feedback | planned | — | — | pending | — |
-| f0-s1703-t5-history | planned | — | — | pending | — |
-| f0-s1703-t5-conditional | planned | — | — | pending | — |
-| f0-s1703-t5-explain | planned | — | — | pending | — |
-| f0-s1703-t5-intervene | planned | — | — | pending | — |
-| f0-s1703-t5-learn | planned | — | — | pending | — |
-| f0-s1703-t5-diverse | planned | — | — | pending | — |
-| f0-s1703-t5-fixed | planned | — | — | pending | — |
-| f0-s1703-t5-updated | planned | — | — | pending | — |
-| f0-s1703-t5-frozen | planned | — | — | pending | — |
-| f0-s1703-t5-shuffled | planned | — | — | pending | — |
-| f0-s1703-t5-universal | planned | — | — | pending | — |
-| f0-s1703-t5-state-only | planned | — | — | pending | — |
-| f0-s1703-t5-cold | planned | — | — | pending | — |
-| f0-s1703-t5-other-task | planned | — | — | pending | — |
-| f0-s1703-t5-fork | planned | — | — | pending | — |
-| f0-s1703-t5-alternate | planned | — | — | pending | — |
-| f0-s1703-t5-disjoint | planned | — | — | pending | — |
-| f0-s1703-t6-fit | planned | — | — | pending | — |
-| f0-s1703-t6-feedback | planned | — | — | pending | — |
-| f0-s1703-t6-history | planned | — | — | pending | — |
-| f0-s1703-t6-conditional | planned | — | — | pending | — |
-| f0-s1703-t6-explain | planned | — | — | pending | — |
-| f0-s1703-t6-intervene | planned | — | — | pending | — |
-| f0-s1703-t6-learn | planned | — | — | pending | — |
-| f0-s1703-t6-diverse | planned | — | — | pending | — |
-| f0-s1703-t6-fixed | planned | — | — | pending | — |
-| f0-s1703-t6-updated | planned | — | — | pending | — |
-| f0-s1703-t6-frozen | planned | — | — | pending | — |
-| f0-s1703-t6-shuffled | planned | — | — | pending | — |
-| f0-s1703-t6-universal | planned | — | — | pending | — |
-| f0-s1703-t6-state-only | planned | — | — | pending | — |
-| f0-s1703-t6-cold | planned | — | — | pending | — |
-| f0-s1703-t6-other-task | planned | — | — | pending | — |
-| f0-s1703-t6-fork | planned | — | — | pending | — |
-| f0-s1703-t6-alternate | planned | — | — | pending | — |
-| f0-s1703-t6-disjoint | planned | — | — | pending | — |
-| f0-s1703-t7-fit | planned | — | — | pending | — |
-| f0-s1703-t7-feedback | planned | — | — | pending | — |
-| f0-s1703-t7-history | planned | — | — | pending | — |
-| f0-s1703-t7-conditional | planned | — | — | pending | — |
-| f0-s1703-t7-explain | planned | — | — | pending | — |
-| f0-s1703-t7-intervene | planned | — | — | pending | — |
-| f0-s1703-t7-learn | planned | — | — | pending | — |
-| f0-s1703-t7-diverse | planned | — | — | pending | — |
-| f0-s1703-t7-fixed | planned | — | — | pending | — |
-| f0-s1703-t7-updated | planned | — | — | pending | — |
-| f0-s1703-t7-frozen | planned | — | — | pending | — |
-| f0-s1703-t7-shuffled | planned | — | — | pending | — |
-| f0-s1703-t7-universal | planned | — | — | pending | — |
-| f0-s1703-t7-state-only | planned | — | — | pending | — |
-| f0-s1703-t7-cold | planned | — | — | pending | — |
-| f0-s1703-t7-other-task | planned | — | — | pending | — |
-| f0-s1703-t7-fork | planned | — | — | pending | — |
-| f0-s1703-t7-alternate | planned | — | — | pending | — |
-| f0-s1703-t7-disjoint | planned | — | — | pending | — |
-| f0-s1703-t8-fit | planned | — | — | pending | — |
-| f0-s1703-t8-feedback | planned | — | — | pending | — |
-| f0-s1703-t8-history | planned | — | — | pending | — |
-| f0-s1703-t8-conditional | planned | — | — | pending | — |
-| f0-s1703-t8-explain | planned | — | — | pending | — |
-| f0-s1703-t8-intervene | planned | — | — | pending | — |
-| f0-s1703-t8-learn | planned | — | — | pending | — |
-| f0-s1703-t8-diverse | planned | — | — | pending | — |
-| f0-s1703-t8-fixed | planned | — | — | pending | — |
-| f0-s1703-t8-updated | planned | — | — | pending | — |
-| f0-s1703-t8-frozen | planned | — | — | pending | — |
-| f0-s1703-t8-shuffled | planned | — | — | pending | — |
-| f0-s1703-t8-universal | planned | — | — | pending | — |
-| f0-s1703-t8-state-only | planned | — | — | pending | — |
-| f0-s1703-t8-cold | planned | — | — | pending | — |
-| f0-s1703-t8-other-task | planned | — | — | pending | — |
-| f0-s1703-t8-fork | planned | — | — | pending | — |
-| f0-s1703-t8-alternate | planned | — | — | pending | — |
-| f0-s1703-t8-disjoint | planned | — | — | pending | — |
-| f0-s1703-t9-fit | planned | — | — | pending | — |
-| f0-s1703-t9-feedback | planned | — | — | pending | — |
-| f0-s1703-t9-history | planned | — | — | pending | — |
-| f0-s1703-t9-conditional | planned | — | — | pending | — |
-| f0-s1703-t9-explain | planned | — | — | pending | — |
-| f0-s1703-t9-intervene | planned | — | — | pending | — |
-| f0-s1703-t9-learn | planned | — | — | pending | — |
-| f0-s1703-t9-diverse | planned | — | — | pending | — |
-| f0-s1703-t9-fixed | planned | — | — | pending | — |
-| f0-s1703-t9-updated | planned | — | — | pending | — |
-| f0-s1703-t9-frozen | planned | — | — | pending | — |
-| f0-s1703-t9-shuffled | planned | — | — | pending | — |
-| f0-s1703-t9-universal | planned | — | — | pending | — |
-| f0-s1703-t9-state-only | planned | — | — | pending | — |
-| f0-s1703-t9-cold | planned | — | — | pending | — |
-| f0-s1703-t9-other-task | planned | — | — | pending | — |
-| f0-s1703-t9-fork | planned | — | — | pending | — |
-| f0-s1703-t9-alternate | planned | — | — | pending | — |
-| f0-s1703-t9-disjoint | planned | — | — | pending | — |
-| f0-s1703-free-equal-evaluate | planned | — | — | pending | — |
-| f0-s1703-free-random-evaluate | planned | — | — | pending | — |
-| f0-s1703-free-greedy-evaluate | planned | — | — | pending | — |
-| f0-s1703-free-cem-evaluate | planned | — | — | pending | — |
-| f0-s1703-free-ppo-fit | planned | — | — | pending | — |
-| f0-s1703-free-ppo-parity | planned | — | — | pending | — |
-| f0-s1703-free-ppo-sampled | planned | — | — | pending | — |
-| f0-s1703-free-ppo-deterministic | planned | — | — | pending | — |
-| f0-s1703-free-ppo-prior | planned | — | — | pending | — |
-| f0-s1703-free-ppo-credit | planned | — | — | pending | — |
-| f0-s1703-free-rppo-fit | planned | — | — | pending | — |
-| f0-s1703-free-rppo-parity | planned | — | — | pending | — |
-| f0-s1703-free-rppo-sampled | planned | — | — | pending | — |
-| f0-s1703-free-rppo-deterministic | planned | — | — | pending | — |
-| f0-s1703-free-rppo-prior | planned | — | — | pending | — |
-| f0-s1703-free-rppo-credit | planned | — | — | pending | — |
-| f0-s1703-library-equal-evaluate | planned | — | — | pending | — |
-| f0-s1703-library-random-evaluate | planned | — | — | pending | — |
-| f0-s1703-library-greedy-evaluate | planned | — | — | pending | — |
-| f0-s1703-library-cem-evaluate | planned | — | — | pending | — |
-| f0-s1703-library-ppo-fit | planned | — | — | pending | — |
-| f0-s1703-library-ppo-parity | planned | — | — | pending | — |
-| f0-s1703-library-ppo-sampled | planned | — | — | pending | — |
-| f0-s1703-library-ppo-deterministic | planned | — | — | pending | — |
-| f0-s1703-library-ppo-prior | planned | — | — | pending | — |
-| f0-s1703-library-ppo-credit | planned | — | — | pending | — |
-| f0-s1703-library-rppo-fit | planned | — | — | pending | — |
-| f0-s1703-library-rppo-parity | planned | — | — | pending | — |
-| f0-s1703-library-rppo-sampled | planned | — | — | pending | — |
-| f0-s1703-library-rppo-deterministic | planned | — | — | pending | — |
-| f0-s1703-library-rppo-prior | planned | — | — | pending | — |
-| f0-s1703-library-rppo-credit | planned | — | — | pending | — |
-| f0-s1703-matched-equal-evaluate | planned | — | — | pending | — |
-| f0-s1703-matched-random-evaluate | planned | — | — | pending | — |
-| f0-s1703-matched-greedy-evaluate | planned | — | — | pending | — |
-| f0-s1703-matched-cem-evaluate | planned | — | — | pending | — |
-| f0-s1703-matched-ppo-fit | planned | — | — | pending | — |
-| f0-s1703-matched-ppo-parity | planned | — | — | pending | — |
-| f0-s1703-matched-ppo-sampled | planned | — | — | pending | — |
-| f0-s1703-matched-ppo-deterministic | planned | — | — | pending | — |
-| f0-s1703-matched-ppo-prior | planned | — | — | pending | — |
-| f0-s1703-matched-ppo-credit | planned | — | — | pending | — |
-| f0-s1703-matched-rppo-fit | planned | — | — | pending | — |
-| f0-s1703-matched-rppo-parity | planned | — | — | pending | — |
-| f0-s1703-matched-rppo-sampled | planned | — | — | pending | — |
-| f0-s1703-matched-rppo-deterministic | planned | — | — | pending | — |
-| f0-s1703-matched-rppo-prior | planned | — | — | pending | — |
-| f0-s1703-matched-rppo-credit | planned | — | — | pending | — |
-| f0-analysis | planned | — | — | pending | — |
+| f0-analysis | planned | pending | pending | pending | — |
+| f0-s1701-free-cem-evaluate | planned | pending | pending | pending | — |
+| f0-s1701-free-equal-evaluate | planned | pending | pending | pending | — |
+| f0-s1701-free-greedy-evaluate | planned | pending | pending | pending | — |
+| f0-s1701-free-ppo-credit | planned | pending | pending | pending | — |
+| f0-s1701-free-ppo-deterministic | planned | pending | pending | pending | — |
+| f0-s1701-free-ppo-fit | planned | pending | pending | pending | — |
+| f0-s1701-free-ppo-parity | planned | pending | pending | pending | — |
+| f0-s1701-free-ppo-prior | planned | pending | pending | pending | — |
+| f0-s1701-free-ppo-sampled | planned | pending | pending | pending | — |
+| f0-s1701-free-random-evaluate | planned | pending | pending | pending | — |
+| f0-s1701-free-rppo-credit | planned | pending | pending | pending | — |
+| f0-s1701-free-rppo-deterministic | planned | pending | pending | pending | — |
+| f0-s1701-free-rppo-fit | planned | pending | pending | pending | — |
+| f0-s1701-free-rppo-parity | planned | pending | pending | pending | — |
+| f0-s1701-free-rppo-prior | planned | pending | pending | pending | — |
+| f0-s1701-free-rppo-sampled | planned | pending | pending | pending | — |
+| f0-s1701-library-cem-evaluate | planned | pending | pending | pending | — |
+| f0-s1701-library-equal-evaluate | planned | pending | pending | pending | — |
+| f0-s1701-library-greedy-evaluate | planned | pending | pending | pending | — |
+| f0-s1701-library-ppo-credit | planned | pending | pending | pending | — |
+| f0-s1701-library-ppo-deterministic | planned | pending | pending | pending | — |
+| f0-s1701-library-ppo-fit | planned | pending | pending | pending | — |
+| f0-s1701-library-ppo-parity | planned | pending | pending | pending | — |
+| f0-s1701-library-ppo-prior | planned | pending | pending | pending | — |
+| f0-s1701-library-ppo-sampled | planned | pending | pending | pending | — |
+| f0-s1701-library-random-evaluate | planned | pending | pending | pending | — |
+| f0-s1701-library-rppo-credit | planned | pending | pending | pending | — |
+| f0-s1701-library-rppo-deterministic | planned | pending | pending | pending | — |
+| f0-s1701-library-rppo-fit | planned | pending | pending | pending | — |
+| f0-s1701-library-rppo-parity | planned | pending | pending | pending | — |
+| f0-s1701-library-rppo-prior | planned | pending | pending | pending | — |
+| f0-s1701-library-rppo-sampled | planned | pending | pending | pending | — |
+| f0-s1701-matched-cem-evaluate | planned | pending | pending | pending | — |
+| f0-s1701-matched-equal-evaluate | planned | pending | pending | pending | — |
+| f0-s1701-matched-greedy-evaluate | planned | pending | pending | pending | — |
+| f0-s1701-matched-ppo-credit | planned | pending | pending | pending | — |
+| f0-s1701-matched-ppo-deterministic | planned | pending | pending | pending | — |
+| f0-s1701-matched-ppo-fit | planned | pending | pending | pending | — |
+| f0-s1701-matched-ppo-parity | planned | pending | pending | pending | — |
+| f0-s1701-matched-ppo-prior | planned | pending | pending | pending | — |
+| f0-s1701-matched-ppo-sampled | planned | pending | pending | pending | — |
+| f0-s1701-matched-random-evaluate | planned | pending | pending | pending | — |
+| f0-s1701-matched-rppo-credit | planned | pending | pending | pending | — |
+| f0-s1701-matched-rppo-deterministic | planned | pending | pending | pending | — |
+| f0-s1701-matched-rppo-fit | planned | pending | pending | pending | — |
+| f0-s1701-matched-rppo-parity | planned | pending | pending | pending | — |
+| f0-s1701-matched-rppo-prior | planned | pending | pending | pending | — |
+| f0-s1701-matched-rppo-sampled | planned | pending | pending | pending | — |
+| f0-s1701-t0-alternate | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1701-t0-cold | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t0-conditional | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t0-disjoint | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t0-diverse | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t0-explain | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t0-feedback | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t0-fit | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t0-fixed | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t0-fork | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1701-t0-frozen | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t0-history | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t0-intervene | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t0-learn | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t0-other-task | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t0-population | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t0-shuffled | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1701-t0-state-only | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t0-universal | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t0-updated | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1701-t1-alternate | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1701-t1-cold | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t1-conditional | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t1-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f0-s1701-t1-diverse | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t1-explain | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t1-feedback | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t1-fit | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t1-fixed | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t1-fork | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1701-t1-frozen | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t1-history | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t1-intervene | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t1-learn | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t1-other-task | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t1-shuffled | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1701-t1-state-only | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t1-universal | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t1-updated | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1701-t2-alternate | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1701-t2-cold | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t2-conditional | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t2-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f0-s1701-t2-diverse | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t2-explain | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t2-feedback | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t2-fit | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t2-fixed | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t2-fork | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1701-t2-frozen | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t2-history | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t2-intervene | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t2-learn | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t2-other-task | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t2-shuffled | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1701-t2-state-only | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t2-universal | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t2-updated | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1701-t3-alternate | planned | pending | pending | pending | — |
+| f0-s1701-t3-cold | planned | pending | pending | pending | — |
+| f0-s1701-t3-conditional | planned | pending | pending | pending | — |
+| f0-s1701-t3-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f0-s1701-t3-diverse | planned | pending | pending | pending | — |
+| f0-s1701-t3-explain | planned | pending | pending | pending | — |
+| f0-s1701-t3-feedback | planned | pending | pending | pending | — |
+| f0-s1701-t3-fit | planned | pending | pending | pending | — |
+| f0-s1701-t3-fixed | planned | pending | pending | pending | — |
+| f0-s1701-t3-fork | planned | pending | pending | pending | — |
+| f0-s1701-t3-frozen | planned | pending | pending | pending | — |
+| f0-s1701-t3-history | planned | pending | pending | pending | — |
+| f0-s1701-t3-intervene | planned | pending | pending | pending | — |
+| f0-s1701-t3-learn | planned | pending | pending | pending | — |
+| f0-s1701-t3-native | planned | pending | pending | pending | — |
+| f0-s1701-t3-other-task | planned | pending | pending | pending | — |
+| f0-s1701-t3-permute | planned | pending | pending | pending | — |
+| f0-s1701-t3-remove | planned | pending | pending | pending | — |
+| f0-s1701-t3-rest | planned | pending | pending | pending | — |
+| f0-s1701-t3-shuffled | planned | pending | pending | pending | — |
+| f0-s1701-t3-state-only | planned | pending | pending | pending | — |
+| f0-s1701-t3-swap | planned | pending | pending | pending | — |
+| f0-s1701-t3-timing | planned | pending | pending | pending | — |
+| f0-s1701-t3-universal | planned | pending | pending | pending | — |
+| f0-s1701-t3-updated | planned | pending | pending | pending | — |
+| f0-s1701-t4-alternate | planned | pending | pending | pending | — |
+| f0-s1701-t4-cold | planned | pending | pending | pending | — |
+| f0-s1701-t4-conditional | planned | pending | pending | pending | — |
+| f0-s1701-t4-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f0-s1701-t4-diverse | planned | pending | pending | pending | — |
+| f0-s1701-t4-explain | planned | pending | pending | pending | — |
+| f0-s1701-t4-feedback | planned | pending | pending | pending | — |
+| f0-s1701-t4-fit | planned | pending | pending | pending | — |
+| f0-s1701-t4-fixed | planned | pending | pending | pending | — |
+| f0-s1701-t4-fork | planned | pending | pending | pending | — |
+| f0-s1701-t4-frozen | planned | pending | pending | pending | — |
+| f0-s1701-t4-history | planned | pending | pending | pending | — |
+| f0-s1701-t4-intervene | planned | pending | pending | pending | — |
+| f0-s1701-t4-learn | planned | pending | pending | pending | — |
+| f0-s1701-t4-native | planned | pending | pending | pending | — |
+| f0-s1701-t4-other-task | planned | pending | pending | pending | — |
+| f0-s1701-t4-permute | planned | pending | pending | pending | — |
+| f0-s1701-t4-remove | planned | pending | pending | pending | — |
+| f0-s1701-t4-rest | planned | pending | pending | pending | — |
+| f0-s1701-t4-shuffled | planned | pending | pending | pending | — |
+| f0-s1701-t4-state-only | planned | pending | pending | pending | — |
+| f0-s1701-t4-swap | planned | pending | pending | pending | — |
+| f0-s1701-t4-timing | planned | pending | pending | pending | — |
+| f0-s1701-t4-universal | planned | pending | pending | pending | — |
+| f0-s1701-t4-updated | planned | pending | pending | pending | — |
+| f0-s1701-t5-alternate | planned | pending | pending | pending | — |
+| f0-s1701-t5-cold | planned | pending | pending | pending | — |
+| f0-s1701-t5-conditional | planned | pending | pending | pending | — |
+| f0-s1701-t5-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f0-s1701-t5-diverse | planned | pending | pending | pending | — |
+| f0-s1701-t5-explain | planned | pending | pending | pending | — |
+| f0-s1701-t5-feedback | planned | pending | pending | pending | — |
+| f0-s1701-t5-fit | planned | pending | pending | pending | — |
+| f0-s1701-t5-fixed | planned | pending | pending | pending | — |
+| f0-s1701-t5-fork | planned | pending | pending | pending | — |
+| f0-s1701-t5-frozen | planned | pending | pending | pending | — |
+| f0-s1701-t5-history | planned | pending | pending | pending | — |
+| f0-s1701-t5-intervene | planned | pending | pending | pending | — |
+| f0-s1701-t5-learn | planned | pending | pending | pending | — |
+| f0-s1701-t5-other-task | planned | pending | pending | pending | — |
+| f0-s1701-t5-shuffled | planned | pending | pending | pending | — |
+| f0-s1701-t5-state-only | planned | pending | pending | pending | — |
+| f0-s1701-t5-universal | planned | pending | pending | pending | — |
+| f0-s1701-t5-updated | planned | pending | pending | pending | — |
+| f0-s1701-t6-alternate | planned | pending | pending | pending | — |
+| f0-s1701-t6-cold | planned | pending | pending | pending | — |
+| f0-s1701-t6-conditional | planned | pending | pending | pending | — |
+| f0-s1701-t6-disjoint | planned | pending | pending | pending | — |
+| f0-s1701-t6-diverse | planned | pending | pending | pending | — |
+| f0-s1701-t6-explain | planned | pending | pending | pending | — |
+| f0-s1701-t6-feedback | planned | pending | pending | pending | — |
+| f0-s1701-t6-fit | planned | pending | pending | pending | — |
+| f0-s1701-t6-fixed | planned | pending | pending | pending | — |
+| f0-s1701-t6-fork | planned | pending | pending | pending | — |
+| f0-s1701-t6-frozen | planned | pending | pending | pending | — |
+| f0-s1701-t6-history | planned | pending | pending | pending | — |
+| f0-s1701-t6-intervene | planned | pending | pending | pending | — |
+| f0-s1701-t6-learn | planned | pending | pending | pending | — |
+| f0-s1701-t6-other-task | planned | pending | pending | pending | — |
+| f0-s1701-t6-shuffled | planned | pending | pending | pending | — |
+| f0-s1701-t6-state-only | planned | pending | pending | pending | — |
+| f0-s1701-t6-universal | planned | pending | pending | pending | — |
+| f0-s1701-t6-updated | planned | pending | pending | pending | — |
+| f0-s1701-t7-alternate | planned | pending | pending | pending | — |
+| f0-s1701-t7-cold | planned | pending | pending | pending | — |
+| f0-s1701-t7-conditional | planned | pending | pending | pending | — |
+| f0-s1701-t7-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f0-s1701-t7-diverse | planned | pending | pending | pending | — |
+| f0-s1701-t7-explain | planned | pending | pending | pending | — |
+| f0-s1701-t7-feedback | planned | pending | pending | pending | — |
+| f0-s1701-t7-fit | planned | pending | pending | pending | — |
+| f0-s1701-t7-fixed | planned | pending | pending | pending | — |
+| f0-s1701-t7-fork | planned | pending | pending | pending | — |
+| f0-s1701-t7-frozen | planned | pending | pending | pending | — |
+| f0-s1701-t7-history | planned | pending | pending | pending | — |
+| f0-s1701-t7-intervene | planned | pending | pending | pending | — |
+| f0-s1701-t7-learn | planned | pending | pending | pending | — |
+| f0-s1701-t7-other-task | planned | pending | pending | pending | — |
+| f0-s1701-t7-shuffled | planned | pending | pending | pending | — |
+| f0-s1701-t7-state-only | planned | pending | pending | pending | — |
+| f0-s1701-t7-universal | planned | pending | pending | pending | — |
+| f0-s1701-t7-updated | planned | pending | pending | pending | — |
+| f0-s1701-t8-alternate | planned | pending | pending | pending | — |
+| f0-s1701-t8-cold | planned | pending | pending | pending | — |
+| f0-s1701-t8-conditional | planned | pending | pending | pending | — |
+| f0-s1701-t8-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f0-s1701-t8-diverse | planned | pending | pending | pending | — |
+| f0-s1701-t8-explain | planned | pending | pending | pending | — |
+| f0-s1701-t8-feedback | planned | pending | pending | pending | — |
+| f0-s1701-t8-fit | planned | pending | pending | pending | — |
+| f0-s1701-t8-fixed | planned | pending | pending | pending | — |
+| f0-s1701-t8-fork | planned | pending | pending | pending | — |
+| f0-s1701-t8-frozen | planned | pending | pending | pending | — |
+| f0-s1701-t8-history | planned | pending | pending | pending | — |
+| f0-s1701-t8-intervene | planned | pending | pending | pending | — |
+| f0-s1701-t8-learn | planned | pending | pending | pending | — |
+| f0-s1701-t8-other-task | planned | pending | pending | pending | — |
+| f0-s1701-t8-shuffled | planned | pending | pending | pending | — |
+| f0-s1701-t8-state-only | planned | pending | pending | pending | — |
+| f0-s1701-t8-universal | planned | pending | pending | pending | — |
+| f0-s1701-t8-updated | planned | pending | pending | pending | — |
+| f0-s1701-t9-alternate | planned | pending | pending | pending | — |
+| f0-s1701-t9-cold | planned | pending | pending | pending | — |
+| f0-s1701-t9-conditional | planned | pending | pending | pending | — |
+| f0-s1701-t9-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f0-s1701-t9-diverse | planned | pending | pending | pending | — |
+| f0-s1701-t9-explain | planned | pending | pending | pending | — |
+| f0-s1701-t9-feedback | planned | pending | pending | pending | — |
+| f0-s1701-t9-fit | planned | pending | pending | pending | — |
+| f0-s1701-t9-fixed | planned | pending | pending | pending | — |
+| f0-s1701-t9-fork | planned | pending | pending | pending | — |
+| f0-s1701-t9-frozen | planned | pending | pending | pending | — |
+| f0-s1701-t9-history | planned | pending | pending | pending | — |
+| f0-s1701-t9-intervene | planned | pending | pending | pending | — |
+| f0-s1701-t9-learn | planned | pending | pending | pending | — |
+| f0-s1701-t9-other-task | planned | pending | pending | pending | — |
+| f0-s1701-t9-shuffled | planned | pending | pending | pending | — |
+| f0-s1701-t9-state-only | planned | pending | pending | pending | — |
+| f0-s1701-t9-universal | planned | pending | pending | pending | — |
+| f0-s1701-t9-updated | planned | pending | pending | pending | — |
+| f0-s1702-free-cem-evaluate | planned | pending | pending | pending | — |
+| f0-s1702-free-equal-evaluate | planned | pending | pending | pending | — |
+| f0-s1702-free-greedy-evaluate | planned | pending | pending | pending | — |
+| f0-s1702-free-ppo-credit | planned | pending | pending | pending | — |
+| f0-s1702-free-ppo-deterministic | planned | pending | pending | pending | — |
+| f0-s1702-free-ppo-fit | planned | pending | pending | pending | — |
+| f0-s1702-free-ppo-parity | planned | pending | pending | pending | — |
+| f0-s1702-free-ppo-prior | planned | pending | pending | pending | — |
+| f0-s1702-free-ppo-sampled | planned | pending | pending | pending | — |
+| f0-s1702-free-random-evaluate | planned | pending | pending | pending | — |
+| f0-s1702-free-rppo-credit | planned | pending | pending | pending | — |
+| f0-s1702-free-rppo-deterministic | planned | pending | pending | pending | — |
+| f0-s1702-free-rppo-fit | planned | pending | pending | pending | — |
+| f0-s1702-free-rppo-parity | planned | pending | pending | pending | — |
+| f0-s1702-free-rppo-prior | planned | pending | pending | pending | — |
+| f0-s1702-free-rppo-sampled | planned | pending | pending | pending | — |
+| f0-s1702-library-cem-evaluate | planned | pending | pending | pending | — |
+| f0-s1702-library-equal-evaluate | planned | pending | pending | pending | — |
+| f0-s1702-library-greedy-evaluate | planned | pending | pending | pending | — |
+| f0-s1702-library-ppo-credit | planned | pending | pending | pending | — |
+| f0-s1702-library-ppo-deterministic | planned | pending | pending | pending | — |
+| f0-s1702-library-ppo-fit | planned | pending | pending | pending | — |
+| f0-s1702-library-ppo-parity | planned | pending | pending | pending | — |
+| f0-s1702-library-ppo-prior | planned | pending | pending | pending | — |
+| f0-s1702-library-ppo-sampled | planned | pending | pending | pending | — |
+| f0-s1702-library-random-evaluate | planned | pending | pending | pending | — |
+| f0-s1702-library-rppo-credit | planned | pending | pending | pending | — |
+| f0-s1702-library-rppo-deterministic | planned | pending | pending | pending | — |
+| f0-s1702-library-rppo-fit | planned | pending | pending | pending | — |
+| f0-s1702-library-rppo-parity | planned | pending | pending | pending | — |
+| f0-s1702-library-rppo-prior | planned | pending | pending | pending | — |
+| f0-s1702-library-rppo-sampled | planned | pending | pending | pending | — |
+| f0-s1702-matched-cem-evaluate | planned | pending | pending | pending | — |
+| f0-s1702-matched-equal-evaluate | planned | pending | pending | pending | — |
+| f0-s1702-matched-greedy-evaluate | planned | pending | pending | pending | — |
+| f0-s1702-matched-ppo-credit | planned | pending | pending | pending | — |
+| f0-s1702-matched-ppo-deterministic | planned | pending | pending | pending | — |
+| f0-s1702-matched-ppo-fit | planned | pending | pending | pending | — |
+| f0-s1702-matched-ppo-parity | planned | pending | pending | pending | — |
+| f0-s1702-matched-ppo-prior | planned | pending | pending | pending | — |
+| f0-s1702-matched-ppo-sampled | planned | pending | pending | pending | — |
+| f0-s1702-matched-random-evaluate | planned | pending | pending | pending | — |
+| f0-s1702-matched-rppo-credit | planned | pending | pending | pending | — |
+| f0-s1702-matched-rppo-deterministic | planned | pending | pending | pending | — |
+| f0-s1702-matched-rppo-fit | planned | pending | pending | pending | — |
+| f0-s1702-matched-rppo-parity | planned | pending | pending | pending | — |
+| f0-s1702-matched-rppo-prior | planned | pending | pending | pending | — |
+| f0-s1702-matched-rppo-sampled | planned | pending | pending | pending | — |
+| f0-s1702-t0-alternate | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1702-t0-cold | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t0-conditional | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t0-disjoint | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t0-diverse | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t0-explain | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t0-feedback | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t0-fit | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t0-fixed | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t0-fork | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1702-t0-frozen | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t0-history | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t0-intervene | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t0-learn | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t0-other-task | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t0-population | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t0-shuffled | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1702-t0-state-only | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t0-universal | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t0-updated | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1702-t1-alternate | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1702-t1-cold | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t1-conditional | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t1-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f0-s1702-t1-diverse | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t1-explain | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t1-feedback | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t1-fit | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t1-fixed | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t1-fork | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1702-t1-frozen | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t1-history | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t1-intervene | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t1-learn | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t1-other-task | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t1-shuffled | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1702-t1-state-only | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t1-universal | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t1-updated | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1702-t2-alternate | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1702-t2-cold | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t2-conditional | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t2-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f0-s1702-t2-diverse | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t2-explain | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t2-feedback | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t2-fit | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t2-fixed | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t2-fork | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1702-t2-frozen | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t2-history | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t2-intervene | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t2-learn | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t2-other-task | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t2-shuffled | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1702-t2-state-only | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t2-universal | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1702-t2-updated | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1702-t3-alternate | planned | pending | pending | pending | — |
+| f0-s1702-t3-cold | planned | pending | pending | pending | — |
+| f0-s1702-t3-conditional | planned | pending | pending | pending | — |
+| f0-s1702-t3-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f0-s1702-t3-diverse | planned | pending | pending | pending | — |
+| f0-s1702-t3-explain | planned | pending | pending | pending | — |
+| f0-s1702-t3-feedback | planned | pending | pending | pending | — |
+| f0-s1702-t3-fit | planned | pending | pending | pending | — |
+| f0-s1702-t3-fixed | planned | pending | pending | pending | — |
+| f0-s1702-t3-fork | planned | pending | pending | pending | — |
+| f0-s1702-t3-frozen | planned | pending | pending | pending | — |
+| f0-s1702-t3-history | planned | pending | pending | pending | — |
+| f0-s1702-t3-intervene | planned | pending | pending | pending | — |
+| f0-s1702-t3-learn | planned | pending | pending | pending | — |
+| f0-s1702-t3-native | planned | pending | pending | pending | — |
+| f0-s1702-t3-other-task | planned | pending | pending | pending | — |
+| f0-s1702-t3-permute | planned | pending | pending | pending | — |
+| f0-s1702-t3-remove | planned | pending | pending | pending | — |
+| f0-s1702-t3-rest | planned | pending | pending | pending | — |
+| f0-s1702-t3-shuffled | planned | pending | pending | pending | — |
+| f0-s1702-t3-state-only | planned | pending | pending | pending | — |
+| f0-s1702-t3-swap | planned | pending | pending | pending | — |
+| f0-s1702-t3-timing | planned | pending | pending | pending | — |
+| f0-s1702-t3-universal | planned | pending | pending | pending | — |
+| f0-s1702-t3-updated | planned | pending | pending | pending | — |
+| f0-s1702-t4-alternate | planned | pending | pending | pending | — |
+| f0-s1702-t4-cold | planned | pending | pending | pending | — |
+| f0-s1702-t4-conditional | planned | pending | pending | pending | — |
+| f0-s1702-t4-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f0-s1702-t4-diverse | planned | pending | pending | pending | — |
+| f0-s1702-t4-explain | planned | pending | pending | pending | — |
+| f0-s1702-t4-feedback | planned | pending | pending | pending | — |
+| f0-s1702-t4-fit | planned | pending | pending | pending | — |
+| f0-s1702-t4-fixed | planned | pending | pending | pending | — |
+| f0-s1702-t4-fork | planned | pending | pending | pending | — |
+| f0-s1702-t4-frozen | planned | pending | pending | pending | — |
+| f0-s1702-t4-history | planned | pending | pending | pending | — |
+| f0-s1702-t4-intervene | planned | pending | pending | pending | — |
+| f0-s1702-t4-learn | planned | pending | pending | pending | — |
+| f0-s1702-t4-native | planned | pending | pending | pending | — |
+| f0-s1702-t4-other-task | planned | pending | pending | pending | — |
+| f0-s1702-t4-permute | planned | pending | pending | pending | — |
+| f0-s1702-t4-remove | planned | pending | pending | pending | — |
+| f0-s1702-t4-rest | planned | pending | pending | pending | — |
+| f0-s1702-t4-shuffled | planned | pending | pending | pending | — |
+| f0-s1702-t4-state-only | planned | pending | pending | pending | — |
+| f0-s1702-t4-swap | planned | pending | pending | pending | — |
+| f0-s1702-t4-timing | planned | pending | pending | pending | — |
+| f0-s1702-t4-universal | planned | pending | pending | pending | — |
+| f0-s1702-t4-updated | planned | pending | pending | pending | — |
+| f0-s1702-t5-alternate | planned | pending | pending | pending | — |
+| f0-s1702-t5-cold | planned | pending | pending | pending | — |
+| f0-s1702-t5-conditional | planned | pending | pending | pending | — |
+| f0-s1702-t5-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f0-s1702-t5-diverse | planned | pending | pending | pending | — |
+| f0-s1702-t5-explain | planned | pending | pending | pending | — |
+| f0-s1702-t5-feedback | planned | pending | pending | pending | — |
+| f0-s1702-t5-fit | planned | pending | pending | pending | — |
+| f0-s1702-t5-fixed | planned | pending | pending | pending | — |
+| f0-s1702-t5-fork | planned | pending | pending | pending | — |
+| f0-s1702-t5-frozen | planned | pending | pending | pending | — |
+| f0-s1702-t5-history | planned | pending | pending | pending | — |
+| f0-s1702-t5-intervene | planned | pending | pending | pending | — |
+| f0-s1702-t5-learn | planned | pending | pending | pending | — |
+| f0-s1702-t5-other-task | planned | pending | pending | pending | — |
+| f0-s1702-t5-shuffled | planned | pending | pending | pending | — |
+| f0-s1702-t5-state-only | planned | pending | pending | pending | — |
+| f0-s1702-t5-universal | planned | pending | pending | pending | — |
+| f0-s1702-t5-updated | planned | pending | pending | pending | — |
+| f0-s1702-t6-alternate | planned | pending | pending | pending | — |
+| f0-s1702-t6-cold | planned | pending | pending | pending | — |
+| f0-s1702-t6-conditional | planned | pending | pending | pending | — |
+| f0-s1702-t6-disjoint | planned | pending | pending | pending | — |
+| f0-s1702-t6-diverse | planned | pending | pending | pending | — |
+| f0-s1702-t6-explain | planned | pending | pending | pending | — |
+| f0-s1702-t6-feedback | planned | pending | pending | pending | — |
+| f0-s1702-t6-fit | planned | pending | pending | pending | — |
+| f0-s1702-t6-fixed | planned | pending | pending | pending | — |
+| f0-s1702-t6-fork | planned | pending | pending | pending | — |
+| f0-s1702-t6-frozen | planned | pending | pending | pending | — |
+| f0-s1702-t6-history | planned | pending | pending | pending | — |
+| f0-s1702-t6-intervene | planned | pending | pending | pending | — |
+| f0-s1702-t6-learn | planned | pending | pending | pending | — |
+| f0-s1702-t6-other-task | planned | pending | pending | pending | — |
+| f0-s1702-t6-shuffled | planned | pending | pending | pending | — |
+| f0-s1702-t6-state-only | planned | pending | pending | pending | — |
+| f0-s1702-t6-universal | planned | pending | pending | pending | — |
+| f0-s1702-t6-updated | planned | pending | pending | pending | — |
+| f0-s1702-t7-alternate | planned | pending | pending | pending | — |
+| f0-s1702-t7-cold | planned | pending | pending | pending | — |
+| f0-s1702-t7-conditional | planned | pending | pending | pending | — |
+| f0-s1702-t7-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f0-s1702-t7-diverse | planned | pending | pending | pending | — |
+| f0-s1702-t7-explain | planned | pending | pending | pending | — |
+| f0-s1702-t7-feedback | planned | pending | pending | pending | — |
+| f0-s1702-t7-fit | planned | pending | pending | pending | — |
+| f0-s1702-t7-fixed | planned | pending | pending | pending | — |
+| f0-s1702-t7-fork | planned | pending | pending | pending | — |
+| f0-s1702-t7-frozen | planned | pending | pending | pending | — |
+| f0-s1702-t7-history | planned | pending | pending | pending | — |
+| f0-s1702-t7-intervene | planned | pending | pending | pending | — |
+| f0-s1702-t7-learn | planned | pending | pending | pending | — |
+| f0-s1702-t7-other-task | planned | pending | pending | pending | — |
+| f0-s1702-t7-shuffled | planned | pending | pending | pending | — |
+| f0-s1702-t7-state-only | planned | pending | pending | pending | — |
+| f0-s1702-t7-universal | planned | pending | pending | pending | — |
+| f0-s1702-t7-updated | planned | pending | pending | pending | — |
+| f0-s1702-t8-alternate | planned | pending | pending | pending | — |
+| f0-s1702-t8-cold | planned | pending | pending | pending | — |
+| f0-s1702-t8-conditional | planned | pending | pending | pending | — |
+| f0-s1702-t8-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f0-s1702-t8-diverse | planned | pending | pending | pending | — |
+| f0-s1702-t8-explain | planned | pending | pending | pending | — |
+| f0-s1702-t8-feedback | planned | pending | pending | pending | — |
+| f0-s1702-t8-fit | planned | pending | pending | pending | — |
+| f0-s1702-t8-fixed | planned | pending | pending | pending | — |
+| f0-s1702-t8-fork | planned | pending | pending | pending | — |
+| f0-s1702-t8-frozen | planned | pending | pending | pending | — |
+| f0-s1702-t8-history | planned | pending | pending | pending | — |
+| f0-s1702-t8-intervene | planned | pending | pending | pending | — |
+| f0-s1702-t8-learn | planned | pending | pending | pending | — |
+| f0-s1702-t8-other-task | planned | pending | pending | pending | — |
+| f0-s1702-t8-shuffled | planned | pending | pending | pending | — |
+| f0-s1702-t8-state-only | planned | pending | pending | pending | — |
+| f0-s1702-t8-universal | planned | pending | pending | pending | — |
+| f0-s1702-t8-updated | planned | pending | pending | pending | — |
+| f0-s1702-t9-alternate | planned | pending | pending | pending | — |
+| f0-s1702-t9-cold | planned | pending | pending | pending | — |
+| f0-s1702-t9-conditional | planned | pending | pending | pending | — |
+| f0-s1702-t9-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f0-s1702-t9-diverse | planned | pending | pending | pending | — |
+| f0-s1702-t9-explain | planned | pending | pending | pending | — |
+| f0-s1702-t9-feedback | planned | pending | pending | pending | — |
+| f0-s1702-t9-fit | planned | pending | pending | pending | — |
+| f0-s1702-t9-fixed | planned | pending | pending | pending | — |
+| f0-s1702-t9-fork | planned | pending | pending | pending | — |
+| f0-s1702-t9-frozen | planned | pending | pending | pending | — |
+| f0-s1702-t9-history | planned | pending | pending | pending | — |
+| f0-s1702-t9-intervene | planned | pending | pending | pending | — |
+| f0-s1702-t9-learn | planned | pending | pending | pending | — |
+| f0-s1702-t9-other-task | planned | pending | pending | pending | — |
+| f0-s1702-t9-shuffled | planned | pending | pending | pending | — |
+| f0-s1702-t9-state-only | planned | pending | pending | pending | — |
+| f0-s1702-t9-universal | planned | pending | pending | pending | — |
+| f0-s1702-t9-updated | planned | pending | pending | pending | — |
+| f0-s1703-free-cem-evaluate | planned | pending | pending | pending | — |
+| f0-s1703-free-equal-evaluate | planned | pending | pending | pending | — |
+| f0-s1703-free-greedy-evaluate | planned | pending | pending | pending | — |
+| f0-s1703-free-ppo-credit | planned | pending | pending | pending | — |
+| f0-s1703-free-ppo-deterministic | planned | pending | pending | pending | — |
+| f0-s1703-free-ppo-fit | planned | pending | pending | pending | — |
+| f0-s1703-free-ppo-parity | planned | pending | pending | pending | — |
+| f0-s1703-free-ppo-prior | planned | pending | pending | pending | — |
+| f0-s1703-free-ppo-sampled | planned | pending | pending | pending | — |
+| f0-s1703-free-random-evaluate | planned | pending | pending | pending | — |
+| f0-s1703-free-rppo-credit | planned | pending | pending | pending | — |
+| f0-s1703-free-rppo-deterministic | planned | pending | pending | pending | — |
+| f0-s1703-free-rppo-fit | planned | pending | pending | pending | — |
+| f0-s1703-free-rppo-parity | planned | pending | pending | pending | — |
+| f0-s1703-free-rppo-prior | planned | pending | pending | pending | — |
+| f0-s1703-free-rppo-sampled | planned | pending | pending | pending | — |
+| f0-s1703-library-cem-evaluate | planned | pending | pending | pending | — |
+| f0-s1703-library-equal-evaluate | planned | pending | pending | pending | — |
+| f0-s1703-library-greedy-evaluate | planned | pending | pending | pending | — |
+| f0-s1703-library-ppo-credit | planned | pending | pending | pending | — |
+| f0-s1703-library-ppo-deterministic | planned | pending | pending | pending | — |
+| f0-s1703-library-ppo-fit | planned | pending | pending | pending | — |
+| f0-s1703-library-ppo-parity | planned | pending | pending | pending | — |
+| f0-s1703-library-ppo-prior | planned | pending | pending | pending | — |
+| f0-s1703-library-ppo-sampled | planned | pending | pending | pending | — |
+| f0-s1703-library-random-evaluate | planned | pending | pending | pending | — |
+| f0-s1703-library-rppo-credit | planned | pending | pending | pending | — |
+| f0-s1703-library-rppo-deterministic | planned | pending | pending | pending | — |
+| f0-s1703-library-rppo-fit | planned | pending | pending | pending | — |
+| f0-s1703-library-rppo-parity | planned | pending | pending | pending | — |
+| f0-s1703-library-rppo-prior | planned | pending | pending | pending | — |
+| f0-s1703-library-rppo-sampled | planned | pending | pending | pending | — |
+| f0-s1703-matched-cem-evaluate | planned | pending | pending | pending | — |
+| f0-s1703-matched-equal-evaluate | planned | pending | pending | pending | — |
+| f0-s1703-matched-greedy-evaluate | planned | pending | pending | pending | — |
+| f0-s1703-matched-ppo-credit | planned | pending | pending | pending | — |
+| f0-s1703-matched-ppo-deterministic | planned | pending | pending | pending | — |
+| f0-s1703-matched-ppo-fit | planned | pending | pending | pending | — |
+| f0-s1703-matched-ppo-parity | planned | pending | pending | pending | — |
+| f0-s1703-matched-ppo-prior | planned | pending | pending | pending | — |
+| f0-s1703-matched-ppo-sampled | planned | pending | pending | pending | — |
+| f0-s1703-matched-random-evaluate | planned | pending | pending | pending | — |
+| f0-s1703-matched-rppo-credit | planned | pending | pending | pending | — |
+| f0-s1703-matched-rppo-deterministic | planned | pending | pending | pending | — |
+| f0-s1703-matched-rppo-fit | planned | pending | pending | pending | — |
+| f0-s1703-matched-rppo-parity | planned | pending | pending | pending | — |
+| f0-s1703-matched-rppo-prior | planned | pending | pending | pending | — |
+| f0-s1703-matched-rppo-sampled | planned | pending | pending | pending | — |
+| f0-s1703-t0-alternate | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1703-t0-cold | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t0-conditional | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t0-disjoint | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t0-diverse | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t0-explain | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t0-feedback | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t0-fit | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t0-fixed | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t0-fork | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1703-t0-frozen | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t0-history | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t0-intervene | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t0-learn | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t0-other-task | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t0-population | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t0-shuffled | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1703-t0-state-only | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t0-universal | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t0-updated | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1703-t1-alternate | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1703-t1-cold | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t1-conditional | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t1-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f0-s1703-t1-diverse | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t1-explain | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t1-feedback | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t1-fit | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t1-fixed | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t1-fork | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1703-t1-frozen | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t1-history | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t1-intervene | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t1-learn | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t1-other-task | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t1-shuffled | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1703-t1-state-only | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t1-universal | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t1-updated | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1703-t2-alternate | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1703-t2-cold | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t2-conditional | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t2-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f0-s1703-t2-diverse | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t2-explain | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t2-feedback | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t2-fit | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t2-fixed | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t2-fork | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1703-t2-frozen | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t2-history | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t2-intervene | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t2-learn | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t2-other-task | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t2-shuffled | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1703-t2-state-only | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t2-universal | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1703-t2-updated | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f0-s1703-t3-alternate | planned | pending | pending | pending | — |
+| f0-s1703-t3-cold | planned | pending | pending | pending | — |
+| f0-s1703-t3-conditional | planned | pending | pending | pending | — |
+| f0-s1703-t3-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f0-s1703-t3-diverse | planned | pending | pending | pending | — |
+| f0-s1703-t3-explain | planned | pending | pending | pending | — |
+| f0-s1703-t3-feedback | planned | pending | pending | pending | — |
+| f0-s1703-t3-fit | planned | pending | pending | pending | — |
+| f0-s1703-t3-fixed | planned | pending | pending | pending | — |
+| f0-s1703-t3-fork | planned | pending | pending | pending | — |
+| f0-s1703-t3-frozen | planned | pending | pending | pending | — |
+| f0-s1703-t3-history | planned | pending | pending | pending | — |
+| f0-s1703-t3-intervene | planned | pending | pending | pending | — |
+| f0-s1703-t3-learn | planned | pending | pending | pending | — |
+| f0-s1703-t3-native | planned | pending | pending | pending | — |
+| f0-s1703-t3-other-task | planned | pending | pending | pending | — |
+| f0-s1703-t3-permute | planned | pending | pending | pending | — |
+| f0-s1703-t3-remove | planned | pending | pending | pending | — |
+| f0-s1703-t3-rest | planned | pending | pending | pending | — |
+| f0-s1703-t3-shuffled | planned | pending | pending | pending | — |
+| f0-s1703-t3-state-only | planned | pending | pending | pending | — |
+| f0-s1703-t3-swap | planned | pending | pending | pending | — |
+| f0-s1703-t3-timing | planned | pending | pending | pending | — |
+| f0-s1703-t3-universal | planned | pending | pending | pending | — |
+| f0-s1703-t3-updated | planned | pending | pending | pending | — |
+| f0-s1703-t4-alternate | planned | pending | pending | pending | — |
+| f0-s1703-t4-cold | planned | pending | pending | pending | — |
+| f0-s1703-t4-conditional | planned | pending | pending | pending | — |
+| f0-s1703-t4-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f0-s1703-t4-diverse | planned | pending | pending | pending | — |
+| f0-s1703-t4-explain | planned | pending | pending | pending | — |
+| f0-s1703-t4-feedback | planned | pending | pending | pending | — |
+| f0-s1703-t4-fit | planned | pending | pending | pending | — |
+| f0-s1703-t4-fixed | planned | pending | pending | pending | — |
+| f0-s1703-t4-fork | planned | pending | pending | pending | — |
+| f0-s1703-t4-frozen | planned | pending | pending | pending | — |
+| f0-s1703-t4-history | planned | pending | pending | pending | — |
+| f0-s1703-t4-intervene | planned | pending | pending | pending | — |
+| f0-s1703-t4-learn | planned | pending | pending | pending | — |
+| f0-s1703-t4-native | planned | pending | pending | pending | — |
+| f0-s1703-t4-other-task | planned | pending | pending | pending | — |
+| f0-s1703-t4-permute | planned | pending | pending | pending | — |
+| f0-s1703-t4-remove | planned | pending | pending | pending | — |
+| f0-s1703-t4-rest | planned | pending | pending | pending | — |
+| f0-s1703-t4-shuffled | planned | pending | pending | pending | — |
+| f0-s1703-t4-state-only | planned | pending | pending | pending | — |
+| f0-s1703-t4-swap | planned | pending | pending | pending | — |
+| f0-s1703-t4-timing | planned | pending | pending | pending | — |
+| f0-s1703-t4-universal | planned | pending | pending | pending | — |
+| f0-s1703-t4-updated | planned | pending | pending | pending | — |
+| f0-s1703-t5-alternate | planned | pending | pending | pending | — |
+| f0-s1703-t5-cold | planned | pending | pending | pending | — |
+| f0-s1703-t5-conditional | planned | pending | pending | pending | — |
+| f0-s1703-t5-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f0-s1703-t5-diverse | planned | pending | pending | pending | — |
+| f0-s1703-t5-explain | planned | pending | pending | pending | — |
+| f0-s1703-t5-feedback | planned | pending | pending | pending | — |
+| f0-s1703-t5-fit | planned | pending | pending | pending | — |
+| f0-s1703-t5-fixed | planned | pending | pending | pending | — |
+| f0-s1703-t5-fork | planned | pending | pending | pending | — |
+| f0-s1703-t5-frozen | planned | pending | pending | pending | — |
+| f0-s1703-t5-history | planned | pending | pending | pending | — |
+| f0-s1703-t5-intervene | planned | pending | pending | pending | — |
+| f0-s1703-t5-learn | planned | pending | pending | pending | — |
+| f0-s1703-t5-other-task | planned | pending | pending | pending | — |
+| f0-s1703-t5-shuffled | planned | pending | pending | pending | — |
+| f0-s1703-t5-state-only | planned | pending | pending | pending | — |
+| f0-s1703-t5-universal | planned | pending | pending | pending | — |
+| f0-s1703-t5-updated | planned | pending | pending | pending | — |
+| f0-s1703-t6-alternate | planned | pending | pending | pending | — |
+| f0-s1703-t6-cold | planned | pending | pending | pending | — |
+| f0-s1703-t6-conditional | planned | pending | pending | pending | — |
+| f0-s1703-t6-disjoint | planned | pending | pending | pending | — |
+| f0-s1703-t6-diverse | planned | pending | pending | pending | — |
+| f0-s1703-t6-explain | planned | pending | pending | pending | — |
+| f0-s1703-t6-feedback | planned | pending | pending | pending | — |
+| f0-s1703-t6-fit | planned | pending | pending | pending | — |
+| f0-s1703-t6-fixed | planned | pending | pending | pending | — |
+| f0-s1703-t6-fork | planned | pending | pending | pending | — |
+| f0-s1703-t6-frozen | planned | pending | pending | pending | — |
+| f0-s1703-t6-history | planned | pending | pending | pending | — |
+| f0-s1703-t6-intervene | planned | pending | pending | pending | — |
+| f0-s1703-t6-learn | planned | pending | pending | pending | — |
+| f0-s1703-t6-other-task | planned | pending | pending | pending | — |
+| f0-s1703-t6-shuffled | planned | pending | pending | pending | — |
+| f0-s1703-t6-state-only | planned | pending | pending | pending | — |
+| f0-s1703-t6-universal | planned | pending | pending | pending | — |
+| f0-s1703-t6-updated | planned | pending | pending | pending | — |
+| f0-s1703-t7-alternate | planned | pending | pending | pending | — |
+| f0-s1703-t7-cold | planned | pending | pending | pending | — |
+| f0-s1703-t7-conditional | planned | pending | pending | pending | — |
+| f0-s1703-t7-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f0-s1703-t7-diverse | planned | pending | pending | pending | — |
+| f0-s1703-t7-explain | planned | pending | pending | pending | — |
+| f0-s1703-t7-feedback | planned | pending | pending | pending | — |
+| f0-s1703-t7-fit | planned | pending | pending | pending | — |
+| f0-s1703-t7-fixed | planned | pending | pending | pending | — |
+| f0-s1703-t7-fork | planned | pending | pending | pending | — |
+| f0-s1703-t7-frozen | planned | pending | pending | pending | — |
+| f0-s1703-t7-history | planned | pending | pending | pending | — |
+| f0-s1703-t7-intervene | planned | pending | pending | pending | — |
+| f0-s1703-t7-learn | planned | pending | pending | pending | — |
+| f0-s1703-t7-other-task | planned | pending | pending | pending | — |
+| f0-s1703-t7-shuffled | planned | pending | pending | pending | — |
+| f0-s1703-t7-state-only | planned | pending | pending | pending | — |
+| f0-s1703-t7-universal | planned | pending | pending | pending | — |
+| f0-s1703-t7-updated | planned | pending | pending | pending | — |
+| f0-s1703-t8-alternate | planned | pending | pending | pending | — |
+| f0-s1703-t8-cold | planned | pending | pending | pending | — |
+| f0-s1703-t8-conditional | planned | pending | pending | pending | — |
+| f0-s1703-t8-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f0-s1703-t8-diverse | planned | pending | pending | pending | — |
+| f0-s1703-t8-explain | planned | pending | pending | pending | — |
+| f0-s1703-t8-feedback | planned | pending | pending | pending | — |
+| f0-s1703-t8-fit | planned | pending | pending | pending | — |
+| f0-s1703-t8-fixed | planned | pending | pending | pending | — |
+| f0-s1703-t8-fork | planned | pending | pending | pending | — |
+| f0-s1703-t8-frozen | planned | pending | pending | pending | — |
+| f0-s1703-t8-history | planned | pending | pending | pending | — |
+| f0-s1703-t8-intervene | planned | pending | pending | pending | — |
+| f0-s1703-t8-learn | planned | pending | pending | pending | — |
+| f0-s1703-t8-other-task | planned | pending | pending | pending | — |
+| f0-s1703-t8-shuffled | planned | pending | pending | pending | — |
+| f0-s1703-t8-state-only | planned | pending | pending | pending | — |
+| f0-s1703-t8-universal | planned | pending | pending | pending | — |
+| f0-s1703-t8-updated | planned | pending | pending | pending | — |
+| f0-s1703-t9-alternate | planned | pending | pending | pending | — |
+| f0-s1703-t9-cold | planned | pending | pending | pending | — |
+| f0-s1703-t9-conditional | planned | pending | pending | pending | — |
+| f0-s1703-t9-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f0-s1703-t9-diverse | planned | pending | pending | pending | — |
+| f0-s1703-t9-explain | planned | pending | pending | pending | — |
+| f0-s1703-t9-feedback | planned | pending | pending | pending | — |
+| f0-s1703-t9-fit | planned | pending | pending | pending | — |
+| f0-s1703-t9-fixed | planned | pending | pending | pending | — |
+| f0-s1703-t9-fork | planned | pending | pending | pending | — |
+| f0-s1703-t9-frozen | planned | pending | pending | pending | — |
+| f0-s1703-t9-history | planned | pending | pending | pending | — |
+| f0-s1703-t9-intervene | planned | pending | pending | pending | — |
+| f0-s1703-t9-learn | planned | pending | pending | pending | — |
+| f0-s1703-t9-other-task | planned | pending | pending | pending | — |
+| f0-s1703-t9-shuffled | planned | pending | pending | pending | — |
+| f0-s1703-t9-state-only | planned | pending | pending | pending | — |
+| f0-s1703-t9-universal | planned | pending | pending | pending | — |
+| f0-s1703-t9-updated | planned | pending | pending | pending | — |
+| f0-world-alternate | planned | pending | pending | pending | — |
+| f0-world-disjoint | planned | pending | pending | pending | — |
+| f0-world-primary | planned | pending | pending | pending | — |
+| f1-analysis | planned | pending | pending | pending | — |
+| f1-s1701-free-cem-evaluate | planned | pending | pending | pending | — |
+| f1-s1701-free-equal-evaluate | planned | pending | pending | pending | — |
+| f1-s1701-free-greedy-evaluate | planned | pending | pending | pending | — |
+| f1-s1701-free-ppo-credit | planned | pending | pending | pending | — |
+| f1-s1701-free-ppo-deterministic | planned | pending | pending | pending | — |
+| f1-s1701-free-ppo-fit | planned | pending | pending | pending | — |
+| f1-s1701-free-ppo-parity | planned | pending | pending | pending | — |
+| f1-s1701-free-ppo-prior | planned | pending | pending | pending | — |
+| f1-s1701-free-ppo-sampled | planned | pending | pending | pending | — |
+| f1-s1701-free-random-evaluate | planned | pending | pending | pending | — |
+| f1-s1701-free-rppo-credit | planned | pending | pending | pending | — |
+| f1-s1701-free-rppo-deterministic | planned | pending | pending | pending | — |
+| f1-s1701-free-rppo-fit | planned | pending | pending | pending | — |
+| f1-s1701-free-rppo-parity | planned | pending | pending | pending | — |
+| f1-s1701-free-rppo-prior | planned | pending | pending | pending | — |
+| f1-s1701-free-rppo-sampled | planned | pending | pending | pending | — |
+| f1-s1701-library-cem-evaluate | planned | pending | pending | pending | — |
+| f1-s1701-library-equal-evaluate | planned | pending | pending | pending | — |
+| f1-s1701-library-greedy-evaluate | planned | pending | pending | pending | — |
+| f1-s1701-library-ppo-credit | planned | pending | pending | pending | — |
+| f1-s1701-library-ppo-deterministic | planned | pending | pending | pending | — |
+| f1-s1701-library-ppo-fit | planned | pending | pending | pending | — |
+| f1-s1701-library-ppo-parity | planned | pending | pending | pending | — |
+| f1-s1701-library-ppo-prior | planned | pending | pending | pending | — |
+| f1-s1701-library-ppo-sampled | planned | pending | pending | pending | — |
+| f1-s1701-library-random-evaluate | planned | pending | pending | pending | — |
+| f1-s1701-library-rppo-credit | planned | pending | pending | pending | — |
+| f1-s1701-library-rppo-deterministic | planned | pending | pending | pending | — |
+| f1-s1701-library-rppo-fit | planned | pending | pending | pending | — |
+| f1-s1701-library-rppo-parity | planned | pending | pending | pending | — |
+| f1-s1701-library-rppo-prior | planned | pending | pending | pending | — |
+| f1-s1701-library-rppo-sampled | planned | pending | pending | pending | — |
+| f1-s1701-matched-cem-evaluate | planned | pending | pending | pending | — |
+| f1-s1701-matched-equal-evaluate | planned | pending | pending | pending | — |
+| f1-s1701-matched-greedy-evaluate | planned | pending | pending | pending | — |
+| f1-s1701-matched-ppo-credit | planned | pending | pending | pending | — |
+| f1-s1701-matched-ppo-deterministic | planned | pending | pending | pending | — |
+| f1-s1701-matched-ppo-fit | planned | pending | pending | pending | — |
+| f1-s1701-matched-ppo-parity | planned | pending | pending | pending | — |
+| f1-s1701-matched-ppo-prior | planned | pending | pending | pending | — |
+| f1-s1701-matched-ppo-sampled | planned | pending | pending | pending | — |
+| f1-s1701-matched-random-evaluate | planned | pending | pending | pending | — |
+| f1-s1701-matched-rppo-credit | planned | pending | pending | pending | — |
+| f1-s1701-matched-rppo-deterministic | planned | pending | pending | pending | — |
+| f1-s1701-matched-rppo-fit | planned | pending | pending | pending | — |
+| f1-s1701-matched-rppo-parity | planned | pending | pending | pending | — |
+| f1-s1701-matched-rppo-prior | planned | pending | pending | pending | — |
+| f1-s1701-matched-rppo-sampled | planned | pending | pending | pending | — |
+| f1-s1701-t0-alternate | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1701-t0-cold | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t0-conditional | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t0-disjoint | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t0-diverse | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t0-explain | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t0-feedback | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t0-fit | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t0-fixed | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t0-fork | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1701-t0-frozen | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t0-history | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t0-intervene | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t0-learn | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t0-other-task | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t0-population | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t0-shuffled | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1701-t0-state-only | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t0-universal | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t0-updated | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1701-t1-alternate | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1701-t1-cold | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t1-conditional | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t1-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f1-s1701-t1-diverse | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t1-explain | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t1-feedback | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t1-fit | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t1-fixed | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t1-fork | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1701-t1-frozen | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t1-history | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t1-intervene | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t1-learn | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t1-other-task | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t1-shuffled | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1701-t1-state-only | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t1-universal | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t1-updated | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1701-t2-alternate | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1701-t2-cold | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t2-conditional | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t2-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f1-s1701-t2-diverse | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t2-explain | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t2-feedback | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t2-fit | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t2-fixed | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t2-fork | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1701-t2-frozen | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t2-history | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t2-intervene | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t2-learn | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t2-other-task | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t2-shuffled | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1701-t2-state-only | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t2-universal | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t2-updated | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1701-t3-alternate | planned | pending | pending | pending | — |
+| f1-s1701-t3-cold | planned | pending | pending | pending | — |
+| f1-s1701-t3-conditional | planned | pending | pending | pending | — |
+| f1-s1701-t3-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f1-s1701-t3-diverse | planned | pending | pending | pending | — |
+| f1-s1701-t3-explain | planned | pending | pending | pending | — |
+| f1-s1701-t3-feedback | planned | pending | pending | pending | — |
+| f1-s1701-t3-fit | planned | pending | pending | pending | — |
+| f1-s1701-t3-fixed | planned | pending | pending | pending | — |
+| f1-s1701-t3-fork | planned | pending | pending | pending | — |
+| f1-s1701-t3-frozen | planned | pending | pending | pending | — |
+| f1-s1701-t3-history | planned | pending | pending | pending | — |
+| f1-s1701-t3-intervene | planned | pending | pending | pending | — |
+| f1-s1701-t3-learn | planned | pending | pending | pending | — |
+| f1-s1701-t3-native | planned | pending | pending | pending | — |
+| f1-s1701-t3-other-task | planned | pending | pending | pending | — |
+| f1-s1701-t3-permute | planned | pending | pending | pending | — |
+| f1-s1701-t3-remove | planned | pending | pending | pending | — |
+| f1-s1701-t3-rest | planned | pending | pending | pending | — |
+| f1-s1701-t3-shuffled | planned | pending | pending | pending | — |
+| f1-s1701-t3-state-only | planned | pending | pending | pending | — |
+| f1-s1701-t3-swap | planned | pending | pending | pending | — |
+| f1-s1701-t3-timing | planned | pending | pending | pending | — |
+| f1-s1701-t3-universal | planned | pending | pending | pending | — |
+| f1-s1701-t3-updated | planned | pending | pending | pending | — |
+| f1-s1701-t4-alternate | planned | pending | pending | pending | — |
+| f1-s1701-t4-cold | planned | pending | pending | pending | — |
+| f1-s1701-t4-conditional | planned | pending | pending | pending | — |
+| f1-s1701-t4-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f1-s1701-t4-diverse | planned | pending | pending | pending | — |
+| f1-s1701-t4-explain | planned | pending | pending | pending | — |
+| f1-s1701-t4-feedback | planned | pending | pending | pending | — |
+| f1-s1701-t4-fit | planned | pending | pending | pending | — |
+| f1-s1701-t4-fixed | planned | pending | pending | pending | — |
+| f1-s1701-t4-fork | planned | pending | pending | pending | — |
+| f1-s1701-t4-frozen | planned | pending | pending | pending | — |
+| f1-s1701-t4-history | planned | pending | pending | pending | — |
+| f1-s1701-t4-intervene | planned | pending | pending | pending | — |
+| f1-s1701-t4-learn | planned | pending | pending | pending | — |
+| f1-s1701-t4-native | planned | pending | pending | pending | — |
+| f1-s1701-t4-other-task | planned | pending | pending | pending | — |
+| f1-s1701-t4-permute | planned | pending | pending | pending | — |
+| f1-s1701-t4-remove | planned | pending | pending | pending | — |
+| f1-s1701-t4-rest | planned | pending | pending | pending | — |
+| f1-s1701-t4-shuffled | planned | pending | pending | pending | — |
+| f1-s1701-t4-state-only | planned | pending | pending | pending | — |
+| f1-s1701-t4-swap | planned | pending | pending | pending | — |
+| f1-s1701-t4-timing | planned | pending | pending | pending | — |
+| f1-s1701-t4-universal | planned | pending | pending | pending | — |
+| f1-s1701-t4-updated | planned | pending | pending | pending | — |
+| f1-s1701-t5-alternate | planned | pending | pending | pending | — |
+| f1-s1701-t5-cold | planned | pending | pending | pending | — |
+| f1-s1701-t5-conditional | planned | pending | pending | pending | — |
+| f1-s1701-t5-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f1-s1701-t5-diverse | planned | pending | pending | pending | — |
+| f1-s1701-t5-explain | planned | pending | pending | pending | — |
+| f1-s1701-t5-feedback | planned | pending | pending | pending | — |
+| f1-s1701-t5-fit | planned | pending | pending | pending | — |
+| f1-s1701-t5-fixed | planned | pending | pending | pending | — |
+| f1-s1701-t5-fork | planned | pending | pending | pending | — |
+| f1-s1701-t5-frozen | planned | pending | pending | pending | — |
+| f1-s1701-t5-history | planned | pending | pending | pending | — |
+| f1-s1701-t5-intervene | planned | pending | pending | pending | — |
+| f1-s1701-t5-learn | planned | pending | pending | pending | — |
+| f1-s1701-t5-other-task | planned | pending | pending | pending | — |
+| f1-s1701-t5-shuffled | planned | pending | pending | pending | — |
+| f1-s1701-t5-state-only | planned | pending | pending | pending | — |
+| f1-s1701-t5-universal | planned | pending | pending | pending | — |
+| f1-s1701-t5-updated | planned | pending | pending | pending | — |
+| f1-s1701-t6-alternate | planned | pending | pending | pending | — |
+| f1-s1701-t6-cold | planned | pending | pending | pending | — |
+| f1-s1701-t6-conditional | planned | pending | pending | pending | — |
+| f1-s1701-t6-disjoint | planned | pending | pending | pending | — |
+| f1-s1701-t6-diverse | planned | pending | pending | pending | — |
+| f1-s1701-t6-explain | planned | pending | pending | pending | — |
+| f1-s1701-t6-feedback | planned | pending | pending | pending | — |
+| f1-s1701-t6-fit | planned | pending | pending | pending | — |
+| f1-s1701-t6-fixed | planned | pending | pending | pending | — |
+| f1-s1701-t6-fork | planned | pending | pending | pending | — |
+| f1-s1701-t6-frozen | planned | pending | pending | pending | — |
+| f1-s1701-t6-history | planned | pending | pending | pending | — |
+| f1-s1701-t6-intervene | planned | pending | pending | pending | — |
+| f1-s1701-t6-learn | planned | pending | pending | pending | — |
+| f1-s1701-t6-other-task | planned | pending | pending | pending | — |
+| f1-s1701-t6-shuffled | planned | pending | pending | pending | — |
+| f1-s1701-t6-state-only | planned | pending | pending | pending | — |
+| f1-s1701-t6-universal | planned | pending | pending | pending | — |
+| f1-s1701-t6-updated | planned | pending | pending | pending | — |
+| f1-s1701-t7-alternate | planned | pending | pending | pending | — |
+| f1-s1701-t7-cold | planned | pending | pending | pending | — |
+| f1-s1701-t7-conditional | planned | pending | pending | pending | — |
+| f1-s1701-t7-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f1-s1701-t7-diverse | planned | pending | pending | pending | — |
+| f1-s1701-t7-explain | planned | pending | pending | pending | — |
+| f1-s1701-t7-feedback | planned | pending | pending | pending | — |
+| f1-s1701-t7-fit | planned | pending | pending | pending | — |
+| f1-s1701-t7-fixed | planned | pending | pending | pending | — |
+| f1-s1701-t7-fork | planned | pending | pending | pending | — |
+| f1-s1701-t7-frozen | planned | pending | pending | pending | — |
+| f1-s1701-t7-history | planned | pending | pending | pending | — |
+| f1-s1701-t7-intervene | planned | pending | pending | pending | — |
+| f1-s1701-t7-learn | planned | pending | pending | pending | — |
+| f1-s1701-t7-other-task | planned | pending | pending | pending | — |
+| f1-s1701-t7-shuffled | planned | pending | pending | pending | — |
+| f1-s1701-t7-state-only | planned | pending | pending | pending | — |
+| f1-s1701-t7-universal | planned | pending | pending | pending | — |
+| f1-s1701-t7-updated | planned | pending | pending | pending | — |
+| f1-s1701-t8-alternate | planned | pending | pending | pending | — |
+| f1-s1701-t8-cold | planned | pending | pending | pending | — |
+| f1-s1701-t8-conditional | planned | pending | pending | pending | — |
+| f1-s1701-t8-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f1-s1701-t8-diverse | planned | pending | pending | pending | — |
+| f1-s1701-t8-explain | planned | pending | pending | pending | — |
+| f1-s1701-t8-feedback | planned | pending | pending | pending | — |
+| f1-s1701-t8-fit | planned | pending | pending | pending | — |
+| f1-s1701-t8-fixed | planned | pending | pending | pending | — |
+| f1-s1701-t8-fork | planned | pending | pending | pending | — |
+| f1-s1701-t8-frozen | planned | pending | pending | pending | — |
+| f1-s1701-t8-history | planned | pending | pending | pending | — |
+| f1-s1701-t8-intervene | planned | pending | pending | pending | — |
+| f1-s1701-t8-learn | planned | pending | pending | pending | — |
+| f1-s1701-t8-other-task | planned | pending | pending | pending | — |
+| f1-s1701-t8-shuffled | planned | pending | pending | pending | — |
+| f1-s1701-t8-state-only | planned | pending | pending | pending | — |
+| f1-s1701-t8-universal | planned | pending | pending | pending | — |
+| f1-s1701-t8-updated | planned | pending | pending | pending | — |
+| f1-s1701-t9-alternate | planned | pending | pending | pending | — |
+| f1-s1701-t9-cold | planned | pending | pending | pending | — |
+| f1-s1701-t9-conditional | planned | pending | pending | pending | — |
+| f1-s1701-t9-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f1-s1701-t9-diverse | planned | pending | pending | pending | — |
+| f1-s1701-t9-explain | planned | pending | pending | pending | — |
+| f1-s1701-t9-feedback | planned | pending | pending | pending | — |
+| f1-s1701-t9-fit | planned | pending | pending | pending | — |
+| f1-s1701-t9-fixed | planned | pending | pending | pending | — |
+| f1-s1701-t9-fork | planned | pending | pending | pending | — |
+| f1-s1701-t9-frozen | planned | pending | pending | pending | — |
+| f1-s1701-t9-history | planned | pending | pending | pending | — |
+| f1-s1701-t9-intervene | planned | pending | pending | pending | — |
+| f1-s1701-t9-learn | planned | pending | pending | pending | — |
+| f1-s1701-t9-other-task | planned | pending | pending | pending | — |
+| f1-s1701-t9-shuffled | planned | pending | pending | pending | — |
+| f1-s1701-t9-state-only | planned | pending | pending | pending | — |
+| f1-s1701-t9-universal | planned | pending | pending | pending | — |
+| f1-s1701-t9-updated | planned | pending | pending | pending | — |
+| f1-s1702-free-cem-evaluate | planned | pending | pending | pending | — |
+| f1-s1702-free-equal-evaluate | planned | pending | pending | pending | — |
+| f1-s1702-free-greedy-evaluate | planned | pending | pending | pending | — |
+| f1-s1702-free-ppo-credit | planned | pending | pending | pending | — |
+| f1-s1702-free-ppo-deterministic | planned | pending | pending | pending | — |
+| f1-s1702-free-ppo-fit | planned | pending | pending | pending | — |
+| f1-s1702-free-ppo-parity | planned | pending | pending | pending | — |
+| f1-s1702-free-ppo-prior | planned | pending | pending | pending | — |
+| f1-s1702-free-ppo-sampled | planned | pending | pending | pending | — |
+| f1-s1702-free-random-evaluate | planned | pending | pending | pending | — |
+| f1-s1702-free-rppo-credit | planned | pending | pending | pending | — |
+| f1-s1702-free-rppo-deterministic | planned | pending | pending | pending | — |
+| f1-s1702-free-rppo-fit | planned | pending | pending | pending | — |
+| f1-s1702-free-rppo-parity | planned | pending | pending | pending | — |
+| f1-s1702-free-rppo-prior | planned | pending | pending | pending | — |
+| f1-s1702-free-rppo-sampled | planned | pending | pending | pending | — |
+| f1-s1702-library-cem-evaluate | planned | pending | pending | pending | — |
+| f1-s1702-library-equal-evaluate | planned | pending | pending | pending | — |
+| f1-s1702-library-greedy-evaluate | planned | pending | pending | pending | — |
+| f1-s1702-library-ppo-credit | planned | pending | pending | pending | — |
+| f1-s1702-library-ppo-deterministic | planned | pending | pending | pending | — |
+| f1-s1702-library-ppo-fit | planned | pending | pending | pending | — |
+| f1-s1702-library-ppo-parity | planned | pending | pending | pending | — |
+| f1-s1702-library-ppo-prior | planned | pending | pending | pending | — |
+| f1-s1702-library-ppo-sampled | planned | pending | pending | pending | — |
+| f1-s1702-library-random-evaluate | planned | pending | pending | pending | — |
+| f1-s1702-library-rppo-credit | planned | pending | pending | pending | — |
+| f1-s1702-library-rppo-deterministic | planned | pending | pending | pending | — |
+| f1-s1702-library-rppo-fit | planned | pending | pending | pending | — |
+| f1-s1702-library-rppo-parity | planned | pending | pending | pending | — |
+| f1-s1702-library-rppo-prior | planned | pending | pending | pending | — |
+| f1-s1702-library-rppo-sampled | planned | pending | pending | pending | — |
+| f1-s1702-matched-cem-evaluate | planned | pending | pending | pending | — |
+| f1-s1702-matched-equal-evaluate | planned | pending | pending | pending | — |
+| f1-s1702-matched-greedy-evaluate | planned | pending | pending | pending | — |
+| f1-s1702-matched-ppo-credit | planned | pending | pending | pending | — |
+| f1-s1702-matched-ppo-deterministic | planned | pending | pending | pending | — |
+| f1-s1702-matched-ppo-fit | planned | pending | pending | pending | — |
+| f1-s1702-matched-ppo-parity | planned | pending | pending | pending | — |
+| f1-s1702-matched-ppo-prior | planned | pending | pending | pending | — |
+| f1-s1702-matched-ppo-sampled | planned | pending | pending | pending | — |
+| f1-s1702-matched-random-evaluate | planned | pending | pending | pending | — |
+| f1-s1702-matched-rppo-credit | planned | pending | pending | pending | — |
+| f1-s1702-matched-rppo-deterministic | planned | pending | pending | pending | — |
+| f1-s1702-matched-rppo-fit | planned | pending | pending | pending | — |
+| f1-s1702-matched-rppo-parity | planned | pending | pending | pending | — |
+| f1-s1702-matched-rppo-prior | planned | pending | pending | pending | — |
+| f1-s1702-matched-rppo-sampled | planned | pending | pending | pending | — |
+| f1-s1702-t0-alternate | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1702-t0-cold | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t0-conditional | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t0-disjoint | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t0-diverse | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t0-explain | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t0-feedback | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t0-fit | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t0-fixed | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t0-fork | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1702-t0-frozen | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t0-history | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t0-intervene | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t0-learn | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t0-other-task | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t0-population | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t0-shuffled | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1702-t0-state-only | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t0-universal | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t0-updated | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1702-t1-alternate | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1702-t1-cold | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t1-conditional | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t1-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f1-s1702-t1-diverse | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t1-explain | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t1-feedback | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t1-fit | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t1-fixed | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t1-fork | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1702-t1-frozen | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t1-history | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t1-intervene | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t1-learn | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t1-other-task | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t1-shuffled | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1702-t1-state-only | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t1-universal | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t1-updated | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1702-t2-alternate | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1702-t2-cold | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t2-conditional | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t2-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f1-s1702-t2-diverse | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t2-explain | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t2-feedback | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t2-fit | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t2-fixed | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t2-fork | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1702-t2-frozen | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t2-history | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t2-intervene | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t2-learn | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t2-other-task | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t2-shuffled | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1702-t2-state-only | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t2-universal | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1702-t2-updated | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1702-t3-alternate | planned | pending | pending | pending | — |
+| f1-s1702-t3-cold | planned | pending | pending | pending | — |
+| f1-s1702-t3-conditional | planned | pending | pending | pending | — |
+| f1-s1702-t3-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f1-s1702-t3-diverse | planned | pending | pending | pending | — |
+| f1-s1702-t3-explain | planned | pending | pending | pending | — |
+| f1-s1702-t3-feedback | planned | pending | pending | pending | — |
+| f1-s1702-t3-fit | planned | pending | pending | pending | — |
+| f1-s1702-t3-fixed | planned | pending | pending | pending | — |
+| f1-s1702-t3-fork | planned | pending | pending | pending | — |
+| f1-s1702-t3-frozen | planned | pending | pending | pending | — |
+| f1-s1702-t3-history | planned | pending | pending | pending | — |
+| f1-s1702-t3-intervene | planned | pending | pending | pending | — |
+| f1-s1702-t3-learn | planned | pending | pending | pending | — |
+| f1-s1702-t3-native | planned | pending | pending | pending | — |
+| f1-s1702-t3-other-task | planned | pending | pending | pending | — |
+| f1-s1702-t3-permute | planned | pending | pending | pending | — |
+| f1-s1702-t3-remove | planned | pending | pending | pending | — |
+| f1-s1702-t3-rest | planned | pending | pending | pending | — |
+| f1-s1702-t3-shuffled | planned | pending | pending | pending | — |
+| f1-s1702-t3-state-only | planned | pending | pending | pending | — |
+| f1-s1702-t3-swap | planned | pending | pending | pending | — |
+| f1-s1702-t3-timing | planned | pending | pending | pending | — |
+| f1-s1702-t3-universal | planned | pending | pending | pending | — |
+| f1-s1702-t3-updated | planned | pending | pending | pending | — |
+| f1-s1702-t4-alternate | planned | pending | pending | pending | — |
+| f1-s1702-t4-cold | planned | pending | pending | pending | — |
+| f1-s1702-t4-conditional | planned | pending | pending | pending | — |
+| f1-s1702-t4-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f1-s1702-t4-diverse | planned | pending | pending | pending | — |
+| f1-s1702-t4-explain | planned | pending | pending | pending | — |
+| f1-s1702-t4-feedback | planned | pending | pending | pending | — |
+| f1-s1702-t4-fit | planned | pending | pending | pending | — |
+| f1-s1702-t4-fixed | planned | pending | pending | pending | — |
+| f1-s1702-t4-fork | planned | pending | pending | pending | — |
+| f1-s1702-t4-frozen | planned | pending | pending | pending | — |
+| f1-s1702-t4-history | planned | pending | pending | pending | — |
+| f1-s1702-t4-intervene | planned | pending | pending | pending | — |
+| f1-s1702-t4-learn | planned | pending | pending | pending | — |
+| f1-s1702-t4-native | planned | pending | pending | pending | — |
+| f1-s1702-t4-other-task | planned | pending | pending | pending | — |
+| f1-s1702-t4-permute | planned | pending | pending | pending | — |
+| f1-s1702-t4-remove | planned | pending | pending | pending | — |
+| f1-s1702-t4-rest | planned | pending | pending | pending | — |
+| f1-s1702-t4-shuffled | planned | pending | pending | pending | — |
+| f1-s1702-t4-state-only | planned | pending | pending | pending | — |
+| f1-s1702-t4-swap | planned | pending | pending | pending | — |
+| f1-s1702-t4-timing | planned | pending | pending | pending | — |
+| f1-s1702-t4-universal | planned | pending | pending | pending | — |
+| f1-s1702-t4-updated | planned | pending | pending | pending | — |
+| f1-s1702-t5-alternate | planned | pending | pending | pending | — |
+| f1-s1702-t5-cold | planned | pending | pending | pending | — |
+| f1-s1702-t5-conditional | planned | pending | pending | pending | — |
+| f1-s1702-t5-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f1-s1702-t5-diverse | planned | pending | pending | pending | — |
+| f1-s1702-t5-explain | planned | pending | pending | pending | — |
+| f1-s1702-t5-feedback | planned | pending | pending | pending | — |
+| f1-s1702-t5-fit | planned | pending | pending | pending | — |
+| f1-s1702-t5-fixed | planned | pending | pending | pending | — |
+| f1-s1702-t5-fork | planned | pending | pending | pending | — |
+| f1-s1702-t5-frozen | planned | pending | pending | pending | — |
+| f1-s1702-t5-history | planned | pending | pending | pending | — |
+| f1-s1702-t5-intervene | planned | pending | pending | pending | — |
+| f1-s1702-t5-learn | planned | pending | pending | pending | — |
+| f1-s1702-t5-other-task | planned | pending | pending | pending | — |
+| f1-s1702-t5-shuffled | planned | pending | pending | pending | — |
+| f1-s1702-t5-state-only | planned | pending | pending | pending | — |
+| f1-s1702-t5-universal | planned | pending | pending | pending | — |
+| f1-s1702-t5-updated | planned | pending | pending | pending | — |
+| f1-s1702-t6-alternate | planned | pending | pending | pending | — |
+| f1-s1702-t6-cold | planned | pending | pending | pending | — |
+| f1-s1702-t6-conditional | planned | pending | pending | pending | — |
+| f1-s1702-t6-disjoint | planned | pending | pending | pending | — |
+| f1-s1702-t6-diverse | planned | pending | pending | pending | — |
+| f1-s1702-t6-explain | planned | pending | pending | pending | — |
+| f1-s1702-t6-feedback | planned | pending | pending | pending | — |
+| f1-s1702-t6-fit | planned | pending | pending | pending | — |
+| f1-s1702-t6-fixed | planned | pending | pending | pending | — |
+| f1-s1702-t6-fork | planned | pending | pending | pending | — |
+| f1-s1702-t6-frozen | planned | pending | pending | pending | — |
+| f1-s1702-t6-history | planned | pending | pending | pending | — |
+| f1-s1702-t6-intervene | planned | pending | pending | pending | — |
+| f1-s1702-t6-learn | planned | pending | pending | pending | — |
+| f1-s1702-t6-other-task | planned | pending | pending | pending | — |
+| f1-s1702-t6-shuffled | planned | pending | pending | pending | — |
+| f1-s1702-t6-state-only | planned | pending | pending | pending | — |
+| f1-s1702-t6-universal | planned | pending | pending | pending | — |
+| f1-s1702-t6-updated | planned | pending | pending | pending | — |
+| f1-s1702-t7-alternate | planned | pending | pending | pending | — |
+| f1-s1702-t7-cold | planned | pending | pending | pending | — |
+| f1-s1702-t7-conditional | planned | pending | pending | pending | — |
+| f1-s1702-t7-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f1-s1702-t7-diverse | planned | pending | pending | pending | — |
+| f1-s1702-t7-explain | planned | pending | pending | pending | — |
+| f1-s1702-t7-feedback | planned | pending | pending | pending | — |
+| f1-s1702-t7-fit | planned | pending | pending | pending | — |
+| f1-s1702-t7-fixed | planned | pending | pending | pending | — |
+| f1-s1702-t7-fork | planned | pending | pending | pending | — |
+| f1-s1702-t7-frozen | planned | pending | pending | pending | — |
+| f1-s1702-t7-history | planned | pending | pending | pending | — |
+| f1-s1702-t7-intervene | planned | pending | pending | pending | — |
+| f1-s1702-t7-learn | planned | pending | pending | pending | — |
+| f1-s1702-t7-other-task | planned | pending | pending | pending | — |
+| f1-s1702-t7-shuffled | planned | pending | pending | pending | — |
+| f1-s1702-t7-state-only | planned | pending | pending | pending | — |
+| f1-s1702-t7-universal | planned | pending | pending | pending | — |
+| f1-s1702-t7-updated | planned | pending | pending | pending | — |
+| f1-s1702-t8-alternate | planned | pending | pending | pending | — |
+| f1-s1702-t8-cold | planned | pending | pending | pending | — |
+| f1-s1702-t8-conditional | planned | pending | pending | pending | — |
+| f1-s1702-t8-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f1-s1702-t8-diverse | planned | pending | pending | pending | — |
+| f1-s1702-t8-explain | planned | pending | pending | pending | — |
+| f1-s1702-t8-feedback | planned | pending | pending | pending | — |
+| f1-s1702-t8-fit | planned | pending | pending | pending | — |
+| f1-s1702-t8-fixed | planned | pending | pending | pending | — |
+| f1-s1702-t8-fork | planned | pending | pending | pending | — |
+| f1-s1702-t8-frozen | planned | pending | pending | pending | — |
+| f1-s1702-t8-history | planned | pending | pending | pending | — |
+| f1-s1702-t8-intervene | planned | pending | pending | pending | — |
+| f1-s1702-t8-learn | planned | pending | pending | pending | — |
+| f1-s1702-t8-other-task | planned | pending | pending | pending | — |
+| f1-s1702-t8-shuffled | planned | pending | pending | pending | — |
+| f1-s1702-t8-state-only | planned | pending | pending | pending | — |
+| f1-s1702-t8-universal | planned | pending | pending | pending | — |
+| f1-s1702-t8-updated | planned | pending | pending | pending | — |
+| f1-s1702-t9-alternate | planned | pending | pending | pending | — |
+| f1-s1702-t9-cold | planned | pending | pending | pending | — |
+| f1-s1702-t9-conditional | planned | pending | pending | pending | — |
+| f1-s1702-t9-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f1-s1702-t9-diverse | planned | pending | pending | pending | — |
+| f1-s1702-t9-explain | planned | pending | pending | pending | — |
+| f1-s1702-t9-feedback | planned | pending | pending | pending | — |
+| f1-s1702-t9-fit | planned | pending | pending | pending | — |
+| f1-s1702-t9-fixed | planned | pending | pending | pending | — |
+| f1-s1702-t9-fork | planned | pending | pending | pending | — |
+| f1-s1702-t9-frozen | planned | pending | pending | pending | — |
+| f1-s1702-t9-history | planned | pending | pending | pending | — |
+| f1-s1702-t9-intervene | planned | pending | pending | pending | — |
+| f1-s1702-t9-learn | planned | pending | pending | pending | — |
+| f1-s1702-t9-other-task | planned | pending | pending | pending | — |
+| f1-s1702-t9-shuffled | planned | pending | pending | pending | — |
+| f1-s1702-t9-state-only | planned | pending | pending | pending | — |
+| f1-s1702-t9-universal | planned | pending | pending | pending | — |
+| f1-s1702-t9-updated | planned | pending | pending | pending | — |
+| f1-s1703-free-cem-evaluate | planned | pending | pending | pending | — |
+| f1-s1703-free-equal-evaluate | planned | pending | pending | pending | — |
+| f1-s1703-free-greedy-evaluate | planned | pending | pending | pending | — |
+| f1-s1703-free-ppo-credit | planned | pending | pending | pending | — |
+| f1-s1703-free-ppo-deterministic | planned | pending | pending | pending | — |
+| f1-s1703-free-ppo-fit | planned | pending | pending | pending | — |
+| f1-s1703-free-ppo-parity | planned | pending | pending | pending | — |
+| f1-s1703-free-ppo-prior | planned | pending | pending | pending | — |
+| f1-s1703-free-ppo-sampled | planned | pending | pending | pending | — |
+| f1-s1703-free-random-evaluate | planned | pending | pending | pending | — |
+| f1-s1703-free-rppo-credit | planned | pending | pending | pending | — |
+| f1-s1703-free-rppo-deterministic | planned | pending | pending | pending | — |
+| f1-s1703-free-rppo-fit | planned | pending | pending | pending | — |
+| f1-s1703-free-rppo-parity | planned | pending | pending | pending | — |
+| f1-s1703-free-rppo-prior | planned | pending | pending | pending | — |
+| f1-s1703-free-rppo-sampled | planned | pending | pending | pending | — |
+| f1-s1703-library-cem-evaluate | planned | pending | pending | pending | — |
+| f1-s1703-library-equal-evaluate | planned | pending | pending | pending | — |
+| f1-s1703-library-greedy-evaluate | planned | pending | pending | pending | — |
+| f1-s1703-library-ppo-credit | planned | pending | pending | pending | — |
+| f1-s1703-library-ppo-deterministic | planned | pending | pending | pending | — |
+| f1-s1703-library-ppo-fit | planned | pending | pending | pending | — |
+| f1-s1703-library-ppo-parity | planned | pending | pending | pending | — |
+| f1-s1703-library-ppo-prior | planned | pending | pending | pending | — |
+| f1-s1703-library-ppo-sampled | planned | pending | pending | pending | — |
+| f1-s1703-library-random-evaluate | planned | pending | pending | pending | — |
+| f1-s1703-library-rppo-credit | planned | pending | pending | pending | — |
+| f1-s1703-library-rppo-deterministic | planned | pending | pending | pending | — |
+| f1-s1703-library-rppo-fit | planned | pending | pending | pending | — |
+| f1-s1703-library-rppo-parity | planned | pending | pending | pending | — |
+| f1-s1703-library-rppo-prior | planned | pending | pending | pending | — |
+| f1-s1703-library-rppo-sampled | planned | pending | pending | pending | — |
+| f1-s1703-matched-cem-evaluate | planned | pending | pending | pending | — |
+| f1-s1703-matched-equal-evaluate | planned | pending | pending | pending | — |
+| f1-s1703-matched-greedy-evaluate | planned | pending | pending | pending | — |
+| f1-s1703-matched-ppo-credit | planned | pending | pending | pending | — |
+| f1-s1703-matched-ppo-deterministic | planned | pending | pending | pending | — |
+| f1-s1703-matched-ppo-fit | planned | pending | pending | pending | — |
+| f1-s1703-matched-ppo-parity | planned | pending | pending | pending | — |
+| f1-s1703-matched-ppo-prior | planned | pending | pending | pending | — |
+| f1-s1703-matched-ppo-sampled | planned | pending | pending | pending | — |
+| f1-s1703-matched-random-evaluate | planned | pending | pending | pending | — |
+| f1-s1703-matched-rppo-credit | planned | pending | pending | pending | — |
+| f1-s1703-matched-rppo-deterministic | planned | pending | pending | pending | — |
+| f1-s1703-matched-rppo-fit | planned | pending | pending | pending | — |
+| f1-s1703-matched-rppo-parity | planned | pending | pending | pending | — |
+| f1-s1703-matched-rppo-prior | planned | pending | pending | pending | — |
+| f1-s1703-matched-rppo-sampled | planned | pending | pending | pending | — |
+| f1-s1703-t0-alternate | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1703-t0-cold | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t0-conditional | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t0-disjoint | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t0-diverse | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t0-explain | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t0-feedback | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t0-fit | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t0-fixed | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t0-fork | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1703-t0-frozen | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t0-history | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t0-intervene | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t0-learn | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t0-other-task | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t0-population | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t0-shuffled | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1703-t0-state-only | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t0-universal | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t0-updated | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1703-t1-alternate | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1703-t1-cold | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t1-conditional | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t1-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f1-s1703-t1-diverse | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t1-explain | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t1-feedback | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t1-fit | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t1-fixed | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t1-fork | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1703-t1-frozen | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t1-history | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t1-intervene | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t1-learn | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t1-other-task | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t1-shuffled | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1703-t1-state-only | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t1-universal | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t1-updated | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1703-t2-alternate | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1703-t2-cold | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t2-conditional | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t2-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f1-s1703-t2-diverse | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t2-explain | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t2-feedback | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t2-fit | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t2-fixed | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t2-fork | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1703-t2-frozen | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t2-history | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t2-intervene | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t2-learn | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t2-other-task | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t2-shuffled | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1703-t2-state-only | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t2-universal | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1703-t2-updated | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
+| f1-s1703-t3-alternate | planned | pending | pending | pending | — |
+| f1-s1703-t3-cold | planned | pending | pending | pending | — |
+| f1-s1703-t3-conditional | planned | pending | pending | pending | — |
+| f1-s1703-t3-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f1-s1703-t3-diverse | planned | pending | pending | pending | — |
+| f1-s1703-t3-explain | planned | pending | pending | pending | — |
+| f1-s1703-t3-feedback | planned | pending | pending | pending | — |
+| f1-s1703-t3-fit | planned | pending | pending | pending | — |
+| f1-s1703-t3-fixed | planned | pending | pending | pending | — |
+| f1-s1703-t3-fork | planned | pending | pending | pending | — |
+| f1-s1703-t3-frozen | planned | pending | pending | pending | — |
+| f1-s1703-t3-history | planned | pending | pending | pending | — |
+| f1-s1703-t3-intervene | planned | pending | pending | pending | — |
+| f1-s1703-t3-learn | planned | pending | pending | pending | — |
+| f1-s1703-t3-native | planned | pending | pending | pending | — |
+| f1-s1703-t3-other-task | planned | pending | pending | pending | — |
+| f1-s1703-t3-permute | planned | pending | pending | pending | — |
+| f1-s1703-t3-remove | planned | pending | pending | pending | — |
+| f1-s1703-t3-rest | planned | pending | pending | pending | — |
+| f1-s1703-t3-shuffled | planned | pending | pending | pending | — |
+| f1-s1703-t3-state-only | planned | pending | pending | pending | — |
+| f1-s1703-t3-swap | planned | pending | pending | pending | — |
+| f1-s1703-t3-timing | planned | pending | pending | pending | — |
+| f1-s1703-t3-universal | planned | pending | pending | pending | — |
+| f1-s1703-t3-updated | planned | pending | pending | pending | — |
+| f1-s1703-t4-alternate | planned | pending | pending | pending | — |
+| f1-s1703-t4-cold | planned | pending | pending | pending | — |
+| f1-s1703-t4-conditional | planned | pending | pending | pending | — |
+| f1-s1703-t4-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f1-s1703-t4-diverse | planned | pending | pending | pending | — |
+| f1-s1703-t4-explain | planned | pending | pending | pending | — |
+| f1-s1703-t4-feedback | planned | pending | pending | pending | — |
+| f1-s1703-t4-fit | planned | pending | pending | pending | — |
+| f1-s1703-t4-fixed | planned | pending | pending | pending | — |
+| f1-s1703-t4-fork | planned | pending | pending | pending | — |
+| f1-s1703-t4-frozen | planned | pending | pending | pending | — |
+| f1-s1703-t4-history | planned | pending | pending | pending | — |
+| f1-s1703-t4-intervene | planned | pending | pending | pending | — |
+| f1-s1703-t4-learn | planned | pending | pending | pending | — |
+| f1-s1703-t4-native | planned | pending | pending | pending | — |
+| f1-s1703-t4-other-task | planned | pending | pending | pending | — |
+| f1-s1703-t4-permute | planned | pending | pending | pending | — |
+| f1-s1703-t4-remove | planned | pending | pending | pending | — |
+| f1-s1703-t4-rest | planned | pending | pending | pending | — |
+| f1-s1703-t4-shuffled | planned | pending | pending | pending | — |
+| f1-s1703-t4-state-only | planned | pending | pending | pending | — |
+| f1-s1703-t4-swap | planned | pending | pending | pending | — |
+| f1-s1703-t4-timing | planned | pending | pending | pending | — |
+| f1-s1703-t4-universal | planned | pending | pending | pending | — |
+| f1-s1703-t4-updated | planned | pending | pending | pending | — |
+| f1-s1703-t5-alternate | planned | pending | pending | pending | — |
+| f1-s1703-t5-cold | planned | pending | pending | pending | — |
+| f1-s1703-t5-conditional | planned | pending | pending | pending | — |
+| f1-s1703-t5-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f1-s1703-t5-diverse | planned | pending | pending | pending | — |
+| f1-s1703-t5-explain | planned | pending | pending | pending | — |
+| f1-s1703-t5-feedback | planned | pending | pending | pending | — |
+| f1-s1703-t5-fit | planned | pending | pending | pending | — |
+| f1-s1703-t5-fixed | planned | pending | pending | pending | — |
+| f1-s1703-t5-fork | planned | pending | pending | pending | — |
+| f1-s1703-t5-frozen | planned | pending | pending | pending | — |
+| f1-s1703-t5-history | planned | pending | pending | pending | — |
+| f1-s1703-t5-intervene | planned | pending | pending | pending | — |
+| f1-s1703-t5-learn | planned | pending | pending | pending | — |
+| f1-s1703-t5-other-task | planned | pending | pending | pending | — |
+| f1-s1703-t5-shuffled | planned | pending | pending | pending | — |
+| f1-s1703-t5-state-only | planned | pending | pending | pending | — |
+| f1-s1703-t5-universal | planned | pending | pending | pending | — |
+| f1-s1703-t5-updated | planned | pending | pending | pending | — |
+| f1-s1703-t6-alternate | planned | pending | pending | pending | — |
+| f1-s1703-t6-cold | planned | pending | pending | pending | — |
+| f1-s1703-t6-conditional | planned | pending | pending | pending | — |
+| f1-s1703-t6-disjoint | planned | pending | pending | pending | — |
+| f1-s1703-t6-diverse | planned | pending | pending | pending | — |
+| f1-s1703-t6-explain | planned | pending | pending | pending | — |
+| f1-s1703-t6-feedback | planned | pending | pending | pending | — |
+| f1-s1703-t6-fit | planned | pending | pending | pending | — |
+| f1-s1703-t6-fixed | planned | pending | pending | pending | — |
+| f1-s1703-t6-fork | planned | pending | pending | pending | — |
+| f1-s1703-t6-frozen | planned | pending | pending | pending | — |
+| f1-s1703-t6-history | planned | pending | pending | pending | — |
+| f1-s1703-t6-intervene | planned | pending | pending | pending | — |
+| f1-s1703-t6-learn | planned | pending | pending | pending | — |
+| f1-s1703-t6-other-task | planned | pending | pending | pending | — |
+| f1-s1703-t6-shuffled | planned | pending | pending | pending | — |
+| f1-s1703-t6-state-only | planned | pending | pending | pending | — |
+| f1-s1703-t6-universal | planned | pending | pending | pending | — |
+| f1-s1703-t6-updated | planned | pending | pending | pending | — |
+| f1-s1703-t7-alternate | planned | pending | pending | pending | — |
+| f1-s1703-t7-cold | planned | pending | pending | pending | — |
+| f1-s1703-t7-conditional | planned | pending | pending | pending | — |
+| f1-s1703-t7-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f1-s1703-t7-diverse | planned | pending | pending | pending | — |
+| f1-s1703-t7-explain | planned | pending | pending | pending | — |
+| f1-s1703-t7-feedback | planned | pending | pending | pending | — |
+| f1-s1703-t7-fit | planned | pending | pending | pending | — |
+| f1-s1703-t7-fixed | planned | pending | pending | pending | — |
+| f1-s1703-t7-fork | planned | pending | pending | pending | — |
+| f1-s1703-t7-frozen | planned | pending | pending | pending | — |
+| f1-s1703-t7-history | planned | pending | pending | pending | — |
+| f1-s1703-t7-intervene | planned | pending | pending | pending | — |
+| f1-s1703-t7-learn | planned | pending | pending | pending | — |
+| f1-s1703-t7-other-task | planned | pending | pending | pending | — |
+| f1-s1703-t7-shuffled | planned | pending | pending | pending | — |
+| f1-s1703-t7-state-only | planned | pending | pending | pending | — |
+| f1-s1703-t7-universal | planned | pending | pending | pending | — |
+| f1-s1703-t7-updated | planned | pending | pending | pending | — |
+| f1-s1703-t8-alternate | planned | pending | pending | pending | — |
+| f1-s1703-t8-cold | planned | pending | pending | pending | — |
+| f1-s1703-t8-conditional | planned | pending | pending | pending | — |
+| f1-s1703-t8-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f1-s1703-t8-diverse | planned | pending | pending | pending | — |
+| f1-s1703-t8-explain | planned | pending | pending | pending | — |
+| f1-s1703-t8-feedback | planned | pending | pending | pending | — |
+| f1-s1703-t8-fit | planned | pending | pending | pending | — |
+| f1-s1703-t8-fixed | planned | pending | pending | pending | — |
+| f1-s1703-t8-fork | planned | pending | pending | pending | — |
+| f1-s1703-t8-frozen | planned | pending | pending | pending | — |
+| f1-s1703-t8-history | planned | pending | pending | pending | — |
+| f1-s1703-t8-intervene | planned | pending | pending | pending | — |
+| f1-s1703-t8-learn | planned | pending | pending | pending | — |
+| f1-s1703-t8-other-task | planned | pending | pending | pending | — |
+| f1-s1703-t8-shuffled | planned | pending | pending | pending | — |
+| f1-s1703-t8-state-only | planned | pending | pending | pending | — |
+| f1-s1703-t8-universal | planned | pending | pending | pending | — |
+| f1-s1703-t8-updated | planned | pending | pending | pending | — |
+| f1-s1703-t9-alternate | planned | pending | pending | pending | — |
+| f1-s1703-t9-cold | planned | pending | pending | pending | — |
+| f1-s1703-t9-conditional | planned | pending | pending | pending | — |
+| f1-s1703-t9-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
+| f1-s1703-t9-diverse | planned | pending | pending | pending | — |
+| f1-s1703-t9-explain | planned | pending | pending | pending | — |
+| f1-s1703-t9-feedback | planned | pending | pending | pending | — |
+| f1-s1703-t9-fit | planned | pending | pending | pending | — |
+| f1-s1703-t9-fixed | planned | pending | pending | pending | — |
+| f1-s1703-t9-fork | planned | pending | pending | pending | — |
+| f1-s1703-t9-frozen | planned | pending | pending | pending | — |
+| f1-s1703-t9-history | planned | pending | pending | pending | — |
+| f1-s1703-t9-intervene | planned | pending | pending | pending | — |
+| f1-s1703-t9-learn | planned | pending | pending | pending | — |
+| f1-s1703-t9-other-task | planned | pending | pending | pending | — |
+| f1-s1703-t9-shuffled | planned | pending | pending | pending | — |
+| f1-s1703-t9-state-only | planned | pending | pending | pending | — |
+| f1-s1703-t9-universal | planned | pending | pending | pending | — |
+| f1-s1703-t9-updated | planned | pending | pending | pending | — |
+| f1-world-alternate | running | pending | pending | pending | — |
+| f1-world-disjoint | planned | pending | pending | pending | — |
+| f1-world-primary | planned | pending | pending | pending | — |
