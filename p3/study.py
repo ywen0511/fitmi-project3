@@ -83,7 +83,7 @@ def history(a,par,cut,mean,sd,update=True):
   y=r[0]+r[10]+r[1]*u**.3
   var=r[4]**2+(r[6]*y)**2+r[11]
   out[i,0]=y;out[i,1]=np.sqrt(var);out[i,2]=r[11];out[i,3]=u
-  if i<cut and update:
+  if i<cut and update and a[i,8]>=0:
    gain=r[11]/var;r[10]+=gain*(a[i,5]-y);r[11]*=1-gain
   k=r[2]*np.exp(r[7]*(np.log1p(lag)-mean[0])/sd[0]+r[8]*(np.log1p(t)-mean[1])/sd[1])
   r[10]+=min(np.exp(1.5),max(np.exp(-12.),k))*np.sqrt(u)

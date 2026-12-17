@@ -31,8 +31,8 @@ def main():
                 if len(active)>=22:break
                 job=JOBS[key]
                 device=None
-                if job['gpu'] and job['kind'] in ('fit','tune','ppo','native'):
-                    if devices is None:devices=free()
+                if job['gpu'] and (job['kind'] in ('fit','tune','ppo','native','environment') or key=='control-disjoint'):
+                    if devices is None:devices=[u for u in free() if u not in [item[1] for item in active.values()]]
                     if not devices:continue
                     device=devices.pop(0)
                 print(key,'dispatch',flush=True)

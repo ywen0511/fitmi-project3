@@ -12,7 +12,7 @@ from rotation import download
 from seal import cipher
 
 BASE=Path(os.environ['UCB_PROJ_ENV']).parent
-REC=BASE/'records'
+REC=BASE/'records-r1'
 JOBS=json.loads((DIR/'cells.json').read_text())
 HEAD=run('git','rev-parse','HEAD')
 END=datetime.datetime.fromisoformat(CFG['cutoff']).timestamp()

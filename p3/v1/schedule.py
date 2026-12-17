@@ -63,7 +63,7 @@ def values(b,total,t,mean,sd,start,x,greedy):
                 lag=u
                 for j in range(10):
                     minutes=.25 if kind==0 else (x[i,day-start,j] if day-start<x.shape[1] else EQUAL[day,j])
-                    dt=0. if day==start or (kind==1 and day%14==0) else 1.
+                    dt=0. if day==0 or (kind==1 and day%14==0) else 1.
                     u+=event(r[j],60*minutes,dt,lag,t+day,mean,sd)[3]
         for j in range(10):
             level=event(r[j],0.,1.,u,t+end,mean,sd)[0]

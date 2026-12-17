@@ -32,7 +32,7 @@ def condition(model,d,rows):
         r[:,11]=r[:,3]*r[:,5]/2
         return r
     def loss(z):
-        pred=history(valid,decode(z),len(valid),d.mean,d.sd)[0]
+        pred=history(rows,decode(z),len(rows),d.mean,d.sd)[0][rows[:,8]>=0]
         return float(.5*np.square(z/sd).sum()+np.sum(np.log(pred[:,1])+.5*np.square((valid[:,5]-pred[:,0])/pred[:,1])))
     z=np.zeros_like(sd)
     if not len(valid):return base,z,sd

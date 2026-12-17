@@ -108,7 +108,7 @@ class Cell:
 
 def load(key,restored=False):
     base=Path(os.environ['UCB_PROJ_ENV']).parent
-    r=json.loads((base/'records'/(key+'.json')).read_text())
+    r=json.loads((base/'records-r1'/(key+'.json')).read_text())
     assert r['status']=='complete'
     stage=RUN+'-'+key
     src=base/'restored'/stage if restored else base/'revisions'/r['commit']/'runs'/stage/'export'

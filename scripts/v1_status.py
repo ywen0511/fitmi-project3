@@ -10,7 +10,7 @@ counts={}
 urls=[]
 gpu=0.
 for key,j in jobs.items():
-    row=base/'records'/(key+'.json')
+    row=base/'records-r1'/(key+'.json')
     details=json.loads(row.read_text()) if row.exists() else {}
     state=details.get('status','planned')
     c=counts.setdefault(j['kind'],Counter())
@@ -19,7 +19,7 @@ for key,j in jobs.items():
     if state=='complete':
         src=base/'revisions'/details['commit']/'runs'/j['stage']
         gpu+=json.loads((src/'export/jobs/0/provenance.json').read_text())['gpu_hours']
-        receipt=base/'records'/(key+'.verified')
+        receipt=base/'records-r1'/(key+'.verified')
         if receipt.exists() and json.loads(receipt.read_text())['commit']==details['commit']:
             c['verified']+=1
             url='https://github.com/ywen0511/fitmi-project3/releases/tag/'

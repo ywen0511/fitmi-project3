@@ -1,11 +1,11 @@
 {
- "run":"v1-20261217a","start":"2026-12-17T05:20:58+00:00","checkpoint":"2026-12-19T05:20:58+00:00","cutoff":"2026-12-20T05:20:58+00:00",
+ "run":"v1-20261217a-r1","start":"2026-12-17T05:20:58+00:00","checkpoint":"2026-12-19T05:20:58+00:00","cutoff":"2026-12-20T05:20:58+00:00",
  "fold":0,"previously_examined":true,"training":[1701,1702,1703],"streams":{"panel":2101,"environment":3101,"planner":4101,"simulation":5101,"bootstrap":6101,"diagnostics":7101},
  "twins":["p4c","p40","p4d","gru","transformer","mamba3","patchtst","chronos","qwen"],
  "panel":["p4c","gru","transformer","residual"],"policies":["equal","greedy","cem","ppo","rppo"],
  "reference":"Historical P0 and P2. Dose residual below 1e-7, chronology, learning order, tests, washout and feasibility.",
  "panel_gate":{"absolute_rate_max":100,"min_terminal_contrast":1e-8,"draws":16,"max_bad_fraction":0,"criterion":"mean ascending midrank of mean visit RMSE, mean calendar RMSE, absolute SD discrepancy, absolute 90 percent coverage error and mean absolute signed bias by dose 0.5 and gap 7 days. Break ties by 30 day RMSE then cost."},
- "prefix":"five complete visits, all tasks for context. Score targets only at first eligible complete visit per window. Conditional supplied task timing and duration proxies, no future measured rates or doses. Unknown future actions unsupported except native controls. Exclude episode -1 from loss.",
+ "prefix":"five complete visits, all tasks for context. Score targets only at first eligible complete visit per window. Conditional supplied task timing and duration proxies, no future measured rates or doses. Unknown future actions unsupported except native controls. Exclude episode -1 from loss and all measurement updates. Preserve exposure context.",
  "horizons":[[1,1],[5,5],[14,21],[30,37]],"eligibility":"report full 200 and held-out 30 A. Match gains to exact A masks by horizon and intersection. Next complete visit after count prefix for learning.",
  "personalization":"hierarchical VI with neutral initialization, all scales free. Two starts on training diagnostic. Compare one conditional learning effect with dense quadrature. Finite covariance and standardized location discrepancy below 0.25. Log failures. Prefix-conditioned Gaussian approximation to personal effects with OU innovations.",
  "vi":{"steps":300,"warmup":60,"validation_every":25,"samples":128,"starts":[0,1],"convergence_relative":0.01},

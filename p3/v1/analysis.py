@@ -87,7 +87,7 @@ def analyze(read,people,seeds,tick=lambda:None):
     idx=rng.integers(len(people),size=(2000,len(people)))
     gains={};quality={};summary={};mask=None
     for m in names:
-        rows=[measures(read,m,seed,people) for seed in (seeds[:1] if m.startswith('p4') else seeds)]
+        rows=[measures(read,m,seed,people) for seed in seeds]
         if mask is None:mask=rows[0][2]
         assert all(r[2]==mask for r in rows)
         gain=np.stack([r[0] for r in rows])

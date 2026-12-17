@@ -52,7 +52,6 @@ def build():
     for seed in CFG['training']:
         for m in CFG['twins']:
             mech=m.startswith('p4')
-            if mech and seed!=1701:continue
             suffix=m+'-'+str(seed)
             deps=[env]+([] if seed==1701 else ['first-seed'])
             if m in ('chronos','qwen'):deps+=['native-'+m]
@@ -68,12 +67,12 @@ def build():
                 rl=policy in ('ppo','rppo')
                 if not rl and seed!=1701:continue
                 key=('library-' if restricted else 'policy-')+policy+'-'+str(seed)
-                deps=[env,'fit-p4c-1701']+([] if seed==1701 else ['first-seed'])
-                if rl:deps=[env,'fit-p4c-1701',add('train-'+key,'ppo',policy,seed,deps,True,restricted=restricted)]
+                deps=[env,'fit-p4c-'+str(seed)]+([] if seed==1701 else ['first-seed'])
+                if rl:deps=[env,'fit-p4c-'+str(seed),add('train-'+key,'ppo',policy,seed,deps,True,restricted=restricted)]
                 first.append(add(key,'policy',policy,seed,deps,rl,restricted=restricted))
         if seed==1701:
             for m in ['population','frozen','s1','s2','exclude-family','disjoint']:
-                first.append(add('control-'+m,'control',m,seed,[env,'fit-p4c-1701','cem-p4c-1701']+(['fit-'+n+'-1701' for n in CFG['twins'][3:]] if m=='disjoint' else []),m=='disjoint'))
+                first.append(add('control-'+m,'control',m,seed,[env,'fit-p4c-1701','cem-p4c-1701']+(['fit-'+n+'-1701' for n in CFG['twins'][3:]] if m=='disjoint' else (['cem-'+n+'-1701' for n in CFG['twins'][1:]] if m in ['s1','s2','exclude-family'] else [])),m=='disjoint'))
             add('first-seed','analysis','first',seed,first.copy()+['native-chronos','native-qwen'])
     add('analysis','analysis','all',6101,list(jobs))
     assert all(set(j['dependencies'])<=jobs.keys() for j in jobs.values())

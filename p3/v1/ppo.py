@@ -219,5 +219,5 @@ def train(c,d,train_pool,val_pool,small=False):
 def run(c):
     d,e=Cohort(),Cohort('environment')
     patient=load('environment')['model']
-    twin=load('fit-p4c-1701')['model']
+    twin=load('fit-p4c-'+str(c.seed))['model']
     train(c,d,cohort(d,e,patient,twin),cohort(d,e,patient,twin,True))
