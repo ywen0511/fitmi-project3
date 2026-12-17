@@ -22,6 +22,10 @@ If everything verifies earlier, deliver immediately. If the deadline is at risk,
 
 ## 1. Start or resume safely
 
+**The owner authorizes the assigned research agent to push source, plans and sanitized reports directly to `codex/project3-pilot` and to create and upload encrypted result and checkpoint Releases in this repository.** Do this automatically throughout the pilot. No separate approval is needed for each push or upload. Keep the existing identity, encryption, verification and data protections. This instruction grants task authorization. GitHub enforces the credentials on the remote host.
+
+Use the coordinator's existing authorized GitHub CLI session or repository-scoped secret automatically. If no credential is configured, the owner can sign in once on their trusted coordinator using the GitHub CLI browser flow below. Use this option only in the owner's own approved login session with secure credential storage. The owner must personally approve the sign-in. Never request credentials in messages, copy local credentials to another machine or put device codes in logs. If an existing credential lacks write access, report the missing GitHub Contents write permission and preserve the pending uploads.
+
 Use only [ywen0511/fitmi-project3](https://github.com/ywen0511/fitmi-project3) on GitHub, repository ID `1499827552`. Both public and private visibility are supported. Never change visibility or access, fork the repository or bypass its identity and permission checks. If those checks fail, stop transfers and notify the owner. Keep the GitHub credential on the authorized coordinator. No patient data, prompts, logs, results or weights may go to third-party APIs, model hubs, trackers, file shares or other repositories. No GitHub-hosted compute. Inbound package and permitted pretrained-weight downloads are allowed. Use local-only inference and disable telemetry.
 
 For a fresh start on the authorized submit host with Git, GitHub CLI, uv and Python 3.11, run the following in Bash. Skip cloning if already in the correct checkout. Use the same shell for the setup blocks.
@@ -30,17 +34,33 @@ For a fresh start on the authorized submit host with Git, GitHub CLI, uv and Pyt
 set -euo pipefail
 umask 077
 repo=ywen0511/fitmi-project3
+if [[ -z ${GH_TOKEN:-} && -z ${GITHUB_TOKEN:-} ]] && ! gh auth status --hostname github.com --active >/dev/null 2>&1; then
+  gh auth login --hostname github.com --git-protocol https --web
+fi
 test "$(gh api --hostname github.com "repos/$repo" --jq '[.id,.fork,.permissions.push] | @tsv')" = $'1499827552\tfalse\ttrue'
-gh repo clone "$repo"
-cd fitmi-project3
+if [[ ! -f scripts/private.sh ]]; then
+  git -c credential.helper= -c 'credential.helper=!gh auth git-credential' clone "https://github.com/$repo.git"
+  cd fitmi-project3
+fi
 source scripts/private.sh
+case "$(git remote get-url --push origin)" in
+  "https://github.com/$repo.git"|"https://github.com/$repo")
+    git config --local --replace-all credential.https://github.com.helper ""
+    git config --local --add credential.https://github.com.helper '!gh auth git-credential' ;;
+  "git@github.com:$repo.git"|"git@github.com:$repo") ;;
+  *) echo "Unexpected push destination" >&2; exit 1 ;;
+esac
 git fetch origin
 branch=codex/project3-pilot
 if git show-ref --verify --quiet "refs/remotes/origin/$branch"; then
   git switch "$branch"
   git merge --ff-only "origin/$branch"
 else
-  git switch -c "$branch" origin/main
+  if git show-ref --verify --quiet "refs/heads/$branch"; then
+    git switch "$branch"
+  else
+    git switch -c "$branch" origin/main
+  fi
 fi
 ```
 
