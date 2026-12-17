@@ -56,8 +56,10 @@ def queue(mode):
         if len(done)==len(keys):return
         pending=[k for k in keys if k not in running and k not in done and k not in failed]
         active=sum(1 for p,a,g in running.values() if not g)
+        external=[k for k in pending if state(k).get('status')=='running']
+        active+=sum(not jobs[k]['gpu'] for k in external)
         started=False
-        cuda_jobs=sum(int(g) for p,a,g in running.values())
+        cuda_jobs=sum(int(g) for p,a,g in running.values())+sum(jobs[k]['gpu'] for k in external)
         busy=False
         for k in sorted(pending,key=lambda x:(state(x).get('status')!='complete',priority(x))):
             r=state(k)
@@ -70,7 +72,7 @@ def queue(mode):
                 action='verify'
             elif phase in ('paused','planned'):
                 if not all(replayed(dep) for dep in prerequisites(k)):continue
-                if phase=='paused':check(r['commit']==ROOT.name,'different pinned revision')
+
                 action='resume' if phase=='paused' else 'run'
             else:continue
             gpu=jobs[k]['gpu']
@@ -80,8 +82,12 @@ def queue(mode):
                     busy=True
                     continue
             if not gpu and active>=4:continue
+            work=ROOT
+            if action=='resume':
+                work=base/'revisions'/r['commit']
+                check(work.is_dir() and subprocess.check_output(['git','rev-parse','HEAD'],cwd=work,text=True).strip()==r['commit'],'missing pinned revision')
             with (folder/(k+'.log')).open('a') as log:
-                p=subprocess.Popen([sys.executable,'scripts/v2.py',action,k],stdout=log,stderr=log,cwd=ROOT)
+                p=subprocess.Popen([sys.executable,'scripts/v2.py',action,k],stdout=log,stderr=log,cwd=work,env=dict(os.environ,PYTHONPATH=str(work)))
             running[k]=p,action,gpu
             print(k,action,'launched',p.pid,flush=True)
             started=True

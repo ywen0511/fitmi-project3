@@ -19,15 +19,37 @@ def clone(t):
     other.state=copy.deepcopy(t.state)
     return other
 
-def source(e,people):
-    # The environment's training bootstrap renumbers repeated histories.
-    return [i if i in e.rows else 2000+int(np.flatnonzero(e.origin==i)[0]) for i in people]
+def source(e,d,people):
+    # Evaluate each authorized source history under the fixed environment scales.
+    # Bootstrap membership constrains training only. Do not alter training IDs or weights.
+    out=[]
+    for i in people:
+        if i in e.rows:
+            out.append(i)
+            continue
+        check(e.role=='environment' and d.role=='study' and d.fold==e.fold and i in d.train,
+              'outside training support')
+        matches=np.flatnonzero(e.origin==i)
+        if len(matches):
+            out.append(2000+int(matches[0]))
+            continue
+        rows=d.rows[i].copy()
+        raw=d.f.loc[d.f.person==i]
+        check(len(raw)==len(rows) and np.array_equal(raw.task.to_numpy(),rows[:,1]),'visit order')
+        rows[:,4]=raw.reps.to_numpy()/e.scale[rows[:,1].astype(int)]
+        _,first,groups=np.unique(rows[:,2],return_index=True,return_inverse=True)
+        dose=np.add.reduceat(rows[:,4],first)
+        rows[:,7]=(np.cumsum(dose)-dose)[groups]
+        rows[:,10:12]=(np.log1p(rows[:,[7,3]])-e.mean)/e.sd
+        e.rows[i]=rows
+        out.append(i)
+    return out
 
 @torch.no_grad()
 def prepare(twin,world,group,seed,rates,poll):
     w,k,people,keys,x,ids=group
     base=history(twin,people,k,w,rates)
-    hidden=world.initial(source(world.d,people),k=k)
+    hidden=world.initial(source(world.d,twin.d,people),k=k)
     eps=np.stack([np.random.default_rng([5101,seed,i,0]).standard_normal((183,2,10)) for i in people])
     test=np.full((len(people),10),.25)
     records=[]
