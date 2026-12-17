@@ -24,6 +24,15 @@ ucb_activate_project() {
     source "$UCB_PROJ_ENV/bin/activate" || return 1
     export UCB_PYTHON="$UCB_PROJ_ENV/bin/python"
     export UV_PROJECT_ENVIRONMENT="$UCB_PROJ_ENV" UV_PYTHON="$UCB_PYTHON"
+    # Reuse one private model cache across checkouts and compute nodes.
+    export P3_MODEL_CACHE=${P3_MODEL_CACHE:-"${UCB_PROJ_ENV%/*}/cache/ucb_proj-models"}
+    if [[ "$P3_MODEL_CACHE" != /* ]]; then
+        echo "P3_MODEL_CACHE must be an absolute shared path" >&2
+        return 1
+    fi
+    export HF_HUB_CACHE="$P3_MODEL_CACHE/hub" TORCH_HOME="$P3_MODEL_CACHE/torch"
+    export HF_XET_CACHE="$P3_MODEL_CACHE/xet" HF_DATASETS_CACHE="$P3_MODEL_CACHE/datasets"
+    unset TRANSFORMERS_CACHE HUGGINGFACE_HUB_CACHE
     export PYTHONPATH="$PWD"
     "$UCB_PYTHON" -I - <<'PY'
 import os, sys, pathlib, shutil

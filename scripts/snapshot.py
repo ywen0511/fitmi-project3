@@ -11,6 +11,7 @@ import tempfile
 import time
 
 from publish import ROOT, pack, publish, run
+from rotation import select, check_remote, rotate
 sys.path.insert(0, str(ROOT))
 from p3.recovery import Recovery, STORE, digest, sync_dir, verify
 
@@ -26,12 +27,12 @@ def backup(folder, jobs, head, *, store=STORE, upload=False, flush=False, now=No
     for job in jobs:
         point = Recovery(job, store=store, commit=head)
         try:
-            latest = point.latest()
+            keep, best, retire = select(point)
         except (ValueError, OSError):
             damaged.append(point.key)
             continue
-        if latest is not None:
-            selected[point.key] = latest
+        if keep:
+            selected[point.key] = (point, keep, best, retire)
     if damaged:
         print("No valid generation for", len(damaged), "job(s). Restore from prior releases.", file=sys.stderr)
         if not selected:
@@ -39,9 +40,13 @@ def backup(folder, jobs, head, *, store=STORE, upload=False, flush=False, now=No
     if not selected:
         return
     # Each release is self-contained so restoration never requires a chain of deltas.
-    index = {key: [p.name, digest(p / "snapshot.json")] for key, p in selected.items()}
+    retained = {key: [[p.name, digest(p / "snapshot.json")] for p in keep]
+                for key, (_, keep, _, _) in selected.items()}
+    index = {key: values[0] for key, values in retained.items()}
+    best = {key: p.name for key, (_, _, p, _) in selected.items() if p is not None}
     payload = dict(state="partial", purpose="recovery", stage=folder.name,
-                   commit=head, generations=index, expected_jobs=len(jobs), damaged=damaged)
+                   commit=head, generations=index, expected_jobs=len(jobs), damaged=damaged,
+                   retained=retained, best=best)
     data = json.dumps(payload, sort_keys=True)
     tag = "recovery-" + folder.name + "-" + hashlib.sha256(data.encode()).hexdigest()[:16]
     if prior.get("tag") == tag:
@@ -50,18 +55,28 @@ def backup(folder, jobs, head, *, store=STORE, upload=False, flush=False, now=No
         out = Path(tmp) / "export"
         out.mkdir()
         (out / "status.json").write_text(data)
-        for key, path in selected.items():
-            dest = out / "points" / key / path.name
-            shutil.copytree(path, dest, symlinks=True)
-            verify(dest, key, head)
-            if digest(dest / "snapshot.json") != index[key][1]:
-                raise ValueError("Snapshot changed during copy")
-        assets = pack(out, Path(tmp) / "parts", tag, head)
+        for key, (_, keep, _, _) in selected.items():
+            for path, (_, expected) in zip(keep, retained[key]):
+                dest = out / "points" / key / path.name
+                shutil.copytree(path, dest, symlinks=True)
+                verify(dest, key, head)
+                if digest(dest / "snapshot.json") != expected:
+                    raise ValueError("Snapshot changed during copy")
+        parts = Path(tmp) / "parts"
+        assets = pack(out, parts, tag, head)
         if upload:
+            manifest_sha = digest(parts / "manifest.json")
+            shutil.rmtree(out)  # Only the temporary staging copy.
             publish(tag, assets, head)
+            shutil.rmtree(parts)
+            check_remote(tag, Path(tmp), manifest_sha, payload, selected)
+            removed = rotate(selected)
             tmp_receipt = Path(tmp) / "receipt.json"
-            tmp_receipt.write_text(json.dumps(dict(tag=tag, verified_unix=now, generations=index)))
+            tmp_receipt.write_text(json.dumps(dict(tag=tag, verified_unix=now, generations=index,
+                retained=retained, best=best, round_trip_verified=True, retired=removed)))
             os.replace(tmp_receipt, receipt)
+            sync_dir(folder)
+            print("Recovery round trip verified. Retired", removed, "superseded generations.")
         else:
             print("Dry run only", tag, len(selected), "recovery points")
     return tag
@@ -73,7 +88,9 @@ def import_points(src, jobs, head, *, store=STORE):
         raise ValueError("Expected a recovery release for this revision")
     wanted = {Recovery(job, store=store, commit=head).key for job in jobs}
     matched = 0
-    for key, (name, sha) in meta["generations"].items():
+    groups = meta.get("retained") or {key: [item] for key, item in meta["generations"].items()}
+    entries = [(key, pair) for key, values in groups.items() for pair in values]
+    for key, (name, sha) in entries:
         if key not in wanted:
             continue
         if not re.fullmatch(r"g[0-9]{16}", name):

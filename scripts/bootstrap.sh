@@ -7,6 +7,7 @@ source scripts/private.sh
 source scripts/ucb_env.sh --create
 uv pip install --python "$UCB_PYTHON" --only-binary :all: -r requirements-reference.txt
 uv pip check --python "$UCB_PYTHON"
+"$UCB_PYTHON" scripts/seal.py
 bash scripts/fetch.sh
 (
     source cluster/offline.sh

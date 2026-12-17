@@ -1,10 +1,10 @@
 # Data contract and clocks
 
-These are sensitive, project-coded research data. Use only the approved private GitHub repository and authorized compute. Do not attempt identity recovery. No key linking source IDs to project indices is distributed. Preserve all rows and masks. Load with `allow_pickle=False`. Never pass a Python pickle to the portable reader.
+These are sensitive, project-coded research data. Use only the approved GitHub repository and authorized compute. Do not attempt identity recovery. No key linking source IDs to project indices is distributed. Preserve all rows and masks. Load with `allow_pickle=False`. Never pass a Python pickle to the portable reader.
 
 ## Dynamics cohort
 
-The private release [inputs-v1](https://github.com/ywen0511/fitmi-project3/releases/tag/inputs-v1) contains three arrays checked against [the manifest](../config/data.json). The historical source was Project 2's realC_word_allfit world, SHA-256 `d69fbed21328ae4df3d4f5f30b5bd86b5d7749ecf7d112611a45372bde9aa0b3`. The loader also uses the original visit-task table for context, training duration and visit boundaries. All 840,274 target rates, doses and task times were matched to source visits. Full C has 1,207 people, 9,703 distinct person–task pairs and 20 tasks. The 10 schedulable tasks account for 4,834 target episodes, 409,549 target observations and 1,130 people. Keep the other 77 people in the cohort accounting and all-task historical analysis. Never invent scores for unavailable historical targets.
+The input release [inputs-v1](https://github.com/ywen0511/fitmi-project3/releases/tag/inputs-v1) contains three arrays checked against [the manifest](../config/data.json). The historical source was Project 2's realC_word_allfit world, SHA-256 `d69fbed21328ae4df3d4f5f30b5bd86b5d7749ecf7d112611a45372bde9aa0b3`. The loader also uses the original visit-task table for context, training duration and visit boundaries. All 840,274 target rates, doses and task times were matched to source visits. Full C has 1,207 people, 9,703 distinct person–task pairs and 20 tasks. The 10 schedulable tasks account for 4,834 target episodes, 409,549 target observations and 1,130 people. Keep the other 77 people in the cohort accounting and all-task historical analysis. Never invent scores for unavailable historical targets.
 
 ### episodes.npz
 

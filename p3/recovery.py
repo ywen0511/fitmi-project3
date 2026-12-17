@@ -89,8 +89,10 @@ class Recovery:
             raise ValueError("No valid local checkpoint. Restore the last verified release.")
         return None
 
-    def save(self, metrics, writer):
+    def save(self, metrics, writer, *, is_best=False):
         """writer(tmp_dir) writes a compact, self-contained restart state and cumulative results."""
+        if not isinstance(is_best, bool):
+            raise TypeError("is_best must be a validation-based Boolean")
         self.path.mkdir(parents=True, exist_ok=True, mode=0o700)
         previous = self.generations()
         n = int(previous[0].name[1:]) + 1 if previous else 1
@@ -105,7 +107,7 @@ class Recovery:
                     raise ValueError("Unexpected recovery file")
                 hashes[file.name] = digest(file)
             meta = dict(key=self.key, commit=self.commit, generation=dest.name, files=hashes,
-                        saved_unix=time.time())
+                        saved_unix=time.time(), is_best=is_best, rotation_version=1)
             (tmp / "snapshot.json").write_text(json.dumps(meta, sort_keys=True, allow_nan=False))
             for file in tmp.iterdir():
                 with file.open("rb") as stream:

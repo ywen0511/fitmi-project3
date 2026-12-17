@@ -5,6 +5,7 @@ if [[ -n ${3:-} ]]; then export UCB_PROJ_ENV="$3"; fi
 source scripts/ucb_env.sh --require
 source cluster/offline.sh
 unset GH_TOKEN GITHUB_TOKEN
+"$UCB_PYTHON" scripts/storage.py
 export P3_JOB_INDEX="${SLURM_ARRAY_TASK_ID:?}"
 export P3_STAGE="$1"
 export P3_EXPORT="$PWD/runs/$1/export/jobs/$P3_JOB_INDEX"

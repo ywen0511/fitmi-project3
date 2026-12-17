@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+import shutil
 import unittest
 from unittest.mock import patch
 
@@ -10,6 +11,7 @@ from p3.recovery import ROOT, Recovery
 sys.path.insert(0, str(ROOT / "scripts"))
 from restore import restore
 from snapshot import backup, import_points
+from seal import seal
 
 
 class ResumeTests(unittest.TestCase):
@@ -17,6 +19,9 @@ class ResumeTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.base = Path(tmp.name)
+        key_env = patch.dict(os.environ, P3_RELEASE_KEY_FILE=str(self.base / "keys" / "test.key"))
+        key_env.start()
+        self.addCleanup(key_env.stop)
         self.stage = self.base / "pilot-test"
         self.stage.mkdir()
         self.store = self.base / "store"
@@ -24,11 +29,11 @@ class ResumeTests(unittest.TestCase):
         self.job = dict(model="test", seed=1701, fold=0, kind="twins")
         self.ck = Recovery(self.job, store=self.store, commit=self.head)
 
-    def save(self, n):
+    def save(self, n, *, best=False):
         def write(d):
             (d / "state.json").write_text(json.dumps({"step": n}))
             (d / "results.jsonl").write_text(json.dumps({"score": n * 2}) + "\n")
-        return self.ck.save({"step": n}, write)
+        return self.ck.save({"step": n}, write, is_best=best)
 
     def test_timing_and_interruption(self):
         with patch.dict(os.environ, P3_WORK=str(self.stage)), patch("p3.recovery.time.monotonic") as clock:
@@ -64,13 +69,18 @@ class ResumeTests(unittest.TestCase):
     def test_publish_interval_and_recovery_on_new_node(self):
         restored = []
         def mock_publish(tag, assets, commit):
+            remote = self.base / ("remote-" + tag)
+            remote.mkdir()
+            seal(assets, remote)
             dest = self.base / tag
-            restore(assets[0].parent, dest)
+            restore(remote, dest)
             restored.append(dest)
         def send(t, flush=False):
             return backup(self.stage, [self.job], self.head, store=self.store,
                           upload=True, flush=flush, now=t)
-        with patch("snapshot.publish", side_effect=mock_publish):
+        def download(tag, dest):
+            shutil.copytree(self.base / ("remote-" + tag), dest, dirs_exist_ok=True)
+        with patch("snapshot.publish", side_effect=mock_publish), patch("rotation.download", side_effect=download):
             self.save(1)
             self.assertTrue(send(0))
             self.save(2)

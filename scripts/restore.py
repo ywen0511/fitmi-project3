@@ -2,17 +2,30 @@
 import hashlib,json,tarfile,sys,shutil
 from pathlib import Path
 from publish import sha
-def restore(folder,dest):
-    data=json.loads((folder/'manifest.json').read_text())
+from seal import cipher, read_asset
+def restore(folder,dest,*,expected_manifest=None):
+    encrypted = (folder / "manifest.json.siv").exists()
+    if encrypted and (folder / "manifest.json").exists():
+        raise ValueError("Mixed encrypted and plaintext manifest")
+    if expected_manifest is not None and not encrypted:
+        raise ValueError("Expected encrypted recovery assets")
+    box = cipher() if encrypted else None
+    manifest = read_asset(folder, "manifest.json", box)
+    if expected_manifest is not None and hashlib.sha256(manifest).hexdigest() != expected_manifest:
+        raise ValueError("Downloaded manifest differs from the original")
+    data = json.loads(manifest)
     if dest.exists(): raise FileExistsError(dest)
     dest.mkdir(mode=0o700,parents=True)
     tar=dest/'_archive.tar'
     with tar.open('xb') as out:
         for name,spec in sorted(data['parts'].items()):
-            f=folder/name
-            if not name.startswith('bundle.tar.part') or Path(name).name!=name or sha(f)!=spec['sha256']:
+            if not name.startswith('bundle.tar.part') or Path(name).name!=name:
+                raise ValueError("Invalid part name")
+            chunk = read_asset(folder, name, box)
+            if hashlib.sha256(chunk).hexdigest() != spec['sha256']:
                 raise ValueError("Part verification failed")
-            with f.open('rb') as x:shutil.copyfileobj(x,out)
+            out.write(chunk)
+            del chunk
     if sha(tar)!=data['tar_sha256']:raise ValueError("Archive checksum mismatch")
     with tarfile.open(tar,'r:') as t:
         if sorted(t.getnames())!=sorted(data['files']):raise ValueError("Unexpected members")
@@ -24,5 +37,8 @@ def restore(folder,dest):
             if sha(p)!=data['files'][e.name]['sha256']:raise ValueError(e.name)
     tar.unlink()
     print("Verified",len(data['files']),"files. Stage status:",data['state'])
-if __name__=='__main__':restore(Path(sys.argv[1]),Path(sys.argv[2]))
+if __name__ == "__main__":
+    import os
+    os.umask(0o077)
+    restore(Path(sys.argv[1]), Path(sys.argv[2]))
 

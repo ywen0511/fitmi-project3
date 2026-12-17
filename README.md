@@ -1,6 +1,6 @@
 # FitMi Project 3
 
-**Remote research agent: start with [AGENTS.md](AGENTS.md).** It defines the research questions, the order of experiments, the split and observation rules, and the release contract. Work only inside the existing private GitHub project.
+**Remote research agent: start with [AGENTS.md](AGENTS.md).** It defines the research questions, the order of experiments, the split and observation rules, and the release contract. Work only inside the existing GitHub project.
 
 This project compares a one-state practice–time P4C twin without a performance ceiling to learned, time-series and language-model alternatives. It tests four digital-twin capabilities and separately evaluates six-month scheduling outcomes in one shared patient simulator.
 
@@ -13,7 +13,7 @@ bash scripts/bootstrap.sh
 source scripts/ucb_env.sh --require
 ```
 
-The separate **assessment-v1** release provides the calibration observations. Read the [data contract](docs/DATA.md) and [operations runbook](docs/OPERATIONS.md). The private **inputs-v1** release contains all 9,703 target episodes, their visit context and the decoded historical P4C reference posterior. Patient timelines remain sensitive after replacing identifiers. Keep the repository private. Do not mirror, fork, send records to an API, or upload to external trackers, file stores or model hubs.
+The separate **assessment-v1** release provides the calibration observations. Read the [data contract](docs/DATA.md) and [operations runbook](docs/OPERATIONS.md). The **inputs-v1** release contains all 9,703 target episodes, their visit context and the decoded historical P4C reference posterior. Patient timelines remain sensitive after replacing identifiers. The original inputs are unencrypted and visible if the repository is public. New result and recovery uploads use encrypted assets in either visibility mode. See [key custody and storage limits](AGENTS.md#storage-release-keys-and-disk-limits). Do not mirror, fork, send records to an API, or upload to external trackers, file stores or model hubs.
 
 ## Status
 

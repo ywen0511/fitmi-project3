@@ -1,10 +1,12 @@
-"""Publish an approved export tree to this private repo only. Retry by rerunning."""
+"""Publish encrypted assets only to the designated project repository. Retry by rerunning."""
+import tempfile
+from seal import seal
 import argparse,hashlib,json,os,re,shutil,subprocess,tarfile,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 REPO="ywen0511/fitmi-project3"
 REPO_ID=1499827552
-LIMIT=1024**3
+LIMIT=256 * 1024**2
 SAFE={".json",".jsonl",".csv",".tsv",".md",".txt",".npz",".npy",".parquet",".pt",".pth",".ckpt",".safetensors",".yaml",".yml",".pdf",".png",".svg",".toml",".gz"}
 def sha(p):
     with p.open("rb") as f:
@@ -20,7 +22,8 @@ def api(suffix=""):
 
 def guard():
     repo=api()
-    if (repo["full_name"],repo["id"],repo["private"],repo["visibility"],repo["fork"])!=(REPO,REPO_ID,True,"private",False):
+    if ((repo["full_name"], repo["id"], repo["fork"]) != (REPO, REPO_ID, False)
+            or (repo["private"], repo["visibility"]) not in ((True, "private"), (False, "public"))):
         raise RuntimeError("Unexpected repository or visibility")
     if not repo["permissions"]["push"]:raise PermissionError("No push permission")
 
@@ -69,13 +72,22 @@ def publish(tag,paths,head):
     guard()
     if run("git","status","--porcelain","--untracked-files=no"):raise RuntimeError("Commit tracked changes before publishing")
     if api("/commits/"+head)["sha"]!=head:raise RuntimeError("Push the source commit first")
-    if len(paths)>90:raise RuntimeError("Use multiple stage releases (max 89 GiB each)")
+    if len(paths)>90:raise RuntimeError("Shard into releases of at most 89 parts each")
+    with tempfile.TemporaryDirectory(dir=paths[0].parent, prefix=".sealed-") as tmp:
+        encrypted = seal(paths, Path(tmp))
+        _send_encrypted(tag, encrypted, head)
+
+
+def _send_encrypted(tag, paths, head):
+    if not paths or any(p.suffix != ".siv" for p in paths):
+        raise ValueError("Only encrypted assets can be published")
+
     existing=json.loads(run("gh","api","--hostname","github.com","--paginate","--slurp","repos/"+REPO+"/releases?per_page=100"))
     matches=[r for page in existing for r in page if r["tag_name"]==tag]
     if len(matches)>1:raise RuntimeError("Ambiguous release")
     if not matches:
         guard()
-        release("create",tag,"--target",head,"--draft","-t",tag,"-n","Private research artifacts. Check status.json and manifest.json. Do not redistribute.")
+        release("create",tag,"--target",head,"--draft","-t",tag,"-n","Encrypted research artifacts. Authorized project access only.")
         rid=json.loads(run("gh","release","view",tag,"--repo","github.com/"+REPO,"--json","databaseId"))["databaseId"]
     else:rid=matches[0]["id"]
     def assets():
