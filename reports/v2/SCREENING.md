@@ -10,10 +10,10 @@ Only authenticated restored results appear here. The primary comparison uses con
 | 04 | lstm | restored | complete | pending |
 | 05 | gru | restored | complete | pending |
 | 06 | transformer | restored | complete | pending |
-| 07 | s4 | restored | running | pending |
-| 08 | s5 | complete | paused | pending |
-| 09 | mamba2 | complete | running | pending |
-| 10 | ode-rnn | complete | planned | pending |
+| 07 | s4 | restored | complete | pending |
+| 08 | s5 | restored | running | pending |
+| 09 | mamba2 | restored | running | pending |
+| 10 | ode-rnn | restored | running | pending |
 | 11 | ou | restored | complete | pending |
 | 12 | p40 | restored | running | pending |
 | 13 | p4d | restored | running | pending |
@@ -23,8 +23,8 @@ Only authenticated restored results appear here. The primary comparison uses con
 | 17 | chronos2 | restored | running | pending |
 | 18 | qwen3-8b | restored | running | pending |
 | 19 | gru-d | restored | complete | pending |
-| 20 | neural-cde | restored | running | pending |
-| 21 | p4c-gru | restored | running | pending |
+| 20 | neural-cde | restored | complete | pending |
+| 21 | p4c-gru | restored | complete | pending |
 
 ## Restored conditional scores
 
@@ -58,6 +58,18 @@ Only authenticated restored results appear here. The primary comparison uses con
 | s4 | 5 | 41 | 197 | 0.34131 | 0.22865 | 0.16244 | 0.89956 | 0.90842 | 0.93769 | 1.0824 |
 | s4 | 14 | 37 | 174 | 0.37747 | 0.26743 | 0.19295 | 0.76642 | 0.86578 | 0.88057 | 1.0316 |
 | s4 | 30 | 32 | 184 | 0.44573 | 0.29314 | 0.22308 | 0.75881 | 0.85798 | 0.80882 | 1.0223 |
+| s5 | 1 | 40 | 149 | 0.36553 | 0.20857 | 0.15427 | 0.81139 | 0.76392 | 0.86667 | 0.91027 |
+| s5 | 5 | 41 | 197 | 0.33718 | 0.20826 | 0.15635 | 0.8971 | 0.85868 | 0.93595 | 1.0232 |
+| s5 | 14 | 37 | 174 | 0.38559 | 0.2674 | 0.19644 | 0.78197 | 0.80444 | 0.86688 | 0.95855 |
+| s5 | 30 | 32 | 184 | 0.48686 | 0.29568 | 0.23213 | 0.67791 | 0.76342 | 0.7399 | 0.90967 |
+| mamba2 | 1 | 40 | 149 | 0.3444 | 0.20638 | 0.14869 | 0.85893 | 0.75978 | 0.9375 | 0.90533 |
+| mamba2 | 5 | 41 | 197 | 0.35786 | 0.23484 | 0.1667 | 0.86844 | 0.87448 | 0.92244 | 1.042 |
+| mamba2 | 14 | 37 | 174 | 0.38131 | 0.27637 | 0.19668 | 0.80103 | 0.89361 | 0.86154 | 1.0648 |
+| mamba2 | 30 | 32 | 184 | 0.42474 | 0.29395 | 0.21508 | 0.79338 | 0.90627 | 0.85047 | 1.0799 |
+| ode-rnn | 1 | 40 | 149 | 0.34586 | 0.20412 | 0.14789 | 0.85514 | 0.77943 | 0.91625 | 0.92875 |
+| ode-rnn | 5 | 41 | 197 | 0.34176 | 0.214 | 0.15738 | 0.90058 | 0.9026 | 0.93952 | 1.0755 |
+| ode-rnn | 14 | 37 | 174 | 0.3904 | 0.26737 | 0.19807 | 0.80675 | 0.89198 | 0.85002 | 1.0629 |
+| ode-rnn | 30 | 32 | 184 | 0.46666 | 0.29119 | 0.22569 | 0.76427 | 0.8523 | 0.81323 | 1.0156 |
 | ou | 1 | 40 | 149 | 0.36022 | 0.22807 | 0.18313 | 0.88595 | 1.0707 | 0.90458 | 1.2758 |
 | ou | 5 | 41 | 197 | 0.35477 | 0.24209 | 0.18549 | 0.89245 | 1.08 | 0.91176 | 1.2869 |
 | ou | 14 | 37 | 174 | 0.41066 | 0.2878 | 0.21285 | 0.89287 | 1.0933 | 0.89726 | 1.3027 |
@@ -137,6 +149,18 @@ These 95% percentile intervals use 2,000 resamples of people within each panel m
 | s4 | 5 | 0.2636 to 0.4189 | 0.178 to 0.2894 | 0.8154 to 0.9612 | 0.876 to 0.9822 |
 | s4 | 14 | 0.2985 to 0.4512 | 0.2117 to 0.3278 | 0.6604 to 0.8638 | 0.7954 to 0.9551 |
 | s4 | 30 | 0.3406 to 0.5688 | 0.2359 to 0.3602 | 0.6436 to 0.8592 | 0.7029 to 0.9002 |
+| s5 | 1 | 0.1961 to 0.5398 | 0.1374 to 0.3076 | 0.7108 to 0.9042 | 0.7733 to 0.9467 |
+| s5 | 5 | 0.2404 to 0.4306 | 0.152 to 0.2766 | 0.8157 to 0.9614 | 0.8741 to 0.9807 |
+| s5 | 14 | 0.2922 to 0.4754 | 0.2055 to 0.3371 | 0.6677 to 0.8826 | 0.7646 to 0.9444 |
+| s5 | 30 | 0.3264 to 0.669 | 0.2255 to 0.3795 | 0.5527 to 0.7976 | 0.6166 to 0.8479 |
+| mamba2 | 1 | 0.2056 to 0.4922 | 0.1413 to 0.293 | 0.7583 to 0.9475 | 0.8733 to 0.9875 |
+| mamba2 | 5 | 0.2742 to 0.4358 | 0.1822 to 0.2977 | 0.7826 to 0.9369 | 0.8591 to 0.9738 |
+| mamba2 | 14 | 0.3129 to 0.4483 | 0.2259 to 0.3329 | 0.7043 to 0.886 | 0.7772 to 0.9324 |
+| mamba2 | 30 | 0.3331 to 0.5392 | 0.2453 to 0.3545 | 0.6799 to 0.886 | 0.7554 to 0.9317 |
+| ode-rnn | 1 | 0.2006 to 0.4997 | 0.1377 to 0.2937 | 0.7567 to 0.9424 | 0.8396 to 0.9792 |
+| ode-rnn | 5 | 0.251 to 0.4332 | 0.1585 to 0.2815 | 0.8163 to 0.9661 | 0.8768 to 0.9846 |
+| ode-rnn | 14 | 0.3024 to 0.475 | 0.2048 to 0.3363 | 0.691 to 0.9061 | 0.746 to 0.9439 |
+| ode-rnn | 30 | 0.3126 to 0.6341 | 0.2203 to 0.3746 | 0.6525 to 0.8627 | 0.7007 to 0.9068 |
 | ou | 1 | 0.2394 to 0.4771 | 0.1622 to 0.3101 | 0.797 to 0.9635 | 0.8187 to 0.9767 |
 | ou | 5 | 0.2777 to 0.4371 | 0.1889 to 0.3047 | 0.813 to 0.9555 | 0.8345 to 0.9688 |
 | ou | 14 | 0.3195 to 0.4972 | 0.2327 to 0.353 | 0.8075 to 0.958 | 0.8131 to 0.9627 |

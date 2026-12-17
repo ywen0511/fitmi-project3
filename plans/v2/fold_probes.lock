@@ -1,0 +1,30 @@
+{
+  "1": {
+    "1701": {
+      "count": 2601,
+      "digest": "92b30b589b61e6670fb86e070f9b0e8795965f25cef8fa03c8ab61a6dfc9875e"
+    },
+    "1702": {
+      "count": 2601,
+      "digest": "b0444eeb7e3f4e691a2cabac78468e6c255815aadfcf3bcdfa0576bb573eca7d"
+    },
+    "1703": {
+      "count": 2601,
+      "digest": "0a0ab65a84e5e5a11d67ead22685d5f92ca992cba3ae4d6d9d53ee68ad04adc0"
+    }
+  },
+  "0": {
+    "1701": {
+      "count": 2598,
+      "digest": "2aa6d34ac258af65cea34172513612e6569234e52feb96a0d3a9f15b3b67267d"
+    },
+    "1702": {
+      "count": 2598,
+      "digest": "1a1b45e78cf3f1fddb04d24ec971a00957cf06c36b7bc13b321b68ca5a8a7a8f"
+    },
+    "1703": {
+      "count": 2598,
+      "digest": "399dbb828d66733503aacf91f952cfff033efb4323b66c489dc5e8d806e7db33"
+    }
+  }
+}
