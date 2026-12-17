@@ -45,6 +45,7 @@ def verified(k):
 
 
 def verify(k):
+    ticket=lock("restore-"+k)
     src=folder(k)
     dest=BASE/'restored'/src.name
     dest.parent.mkdir(exist_ok=True)
