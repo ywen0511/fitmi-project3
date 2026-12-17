@@ -72,7 +72,9 @@ class Patient(nn.Module):
                 seq=self.patch(torch.cat([seq.masked_fill(mask[...,None],0),z1[:,:,-1:]],2).flatten(1).reshape(len(x),-1,4*self.width+4))
                 mask=mask.reshape(len(x),-1,4).all(-1)
             causal=torch.ones((seq.size(1),seq.size(1)),device=x.device,dtype=torch.bool).triu(1)
-            h1=self.transition(seq,mask=causal,src_key_padding_mask=mask)[:,-1]
+            blocked=causal[None] | mask[:,None,:]
+            blocked.diagonal(dim1=1,dim2=2).fill_(False)
+            h1=self.transition(seq,mask=blocked.repeat_interleave(4,dim=0))[:,-1]
         else:h1,z1=self.transition(x,h0,z,dt,valid)
         updated=(h1,z1,torch.where(rest,previous,recorded),torch.where(rest,age,torch.zeros_like(age)),
                  torch.where(rest,seen,torch.ones_like(seen)))
