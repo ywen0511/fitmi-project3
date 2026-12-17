@@ -115,6 +115,9 @@ def status(keys):
 def execute(k,gpu):
     ticket=lock(k)
     job=JOBS[k]
+    if job["kind"]=="fold":
+        from p3.v2.folds import authorize
+        authorize(job)
     r=state(k)
     if r['status']=='complete':return
     if r.get('commit',HEAD)!=HEAD:raise SystemExit('Resume in pinned revision '+r['commit'])

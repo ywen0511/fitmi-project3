@@ -91,4 +91,7 @@ def registered():
         key='nuts-'+str(seed)
         jobs[key]=dict(jobs['posterior'],id=key,stage=RUN+'-'+key,kind='nuts',dependencies=['posterior'],
                        config=sha([jobs['posterior']['config'],spec]),seed=seed,settings=spec)
+    if (DIR/'expanded.json').is_file():
+        from .folds import jobs_for
+        jobs.update(jobs_for(json.loads((DIR/'expanded.json').read_text()),jobs['selection']))
     return jobs

@@ -171,7 +171,7 @@ def train(c,d,setting,drill=False):
     if not drill:s['preprocess_seconds']=time.monotonic()-started
     if m in (17,18):
         from .adapter import Bank
-        d.bank=Bank(d,m)
+        if not hasattr(d,"bank"):d.bank=Bank(d,m)
         lookup=d.bank.training(keys,data)
     c.cuda()
     if m in (17,18):

@@ -183,7 +183,7 @@ def train(c,d,setting):
     refit=c.job['kind']=='refit'
     count=CFG['vi']['steps']
     if refit:count=load(c.job['dependencies'][setting])['selected']
-    if c.job['kind']=='development':
+    if c.job['kind'] in ('development','fold'):
         starts=c.s.get('starts',[])
         for j in range(len(starts),3):
             p,q,model=optimize(c,d,name,count,c.seed+j,validation)

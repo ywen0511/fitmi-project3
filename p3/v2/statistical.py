@@ -68,7 +68,7 @@ def predict(m,x):
     raise ValueError('Unsupported statistical family')
 
 
-def fit(d,kind,setting):
+def fit(d,kind,setting,seed=1701):
     pop=population(d)
     x,y,people,late,cold=training(d,d.train,pop)
     m=dict(id=kind,pop=torch.tensor(pop),preproc=d.preproc,setting=setting)
@@ -86,7 +86,7 @@ def fit(d,kind,setting):
         m.update(coef=torch.tensor(beta),random=torch.tensor(random))
     if kind==3:
         from sklearn.ensemble import GradientBoostingRegressor
-        reg=GradientBoostingRegressor(n_estimators=setting,learning_rate=.05,max_depth=3,random_state=1701).fit(x,y)
+        reg=GradientBoostingRegressor(n_estimators=setting,learning_rate=.05,max_depth=3,random_state=seed).fit(x,y)
         array=np.zeros((setting,15,5))
         for k,est in enumerate(reg.estimators_[:,0]):
             t=est.tree_
