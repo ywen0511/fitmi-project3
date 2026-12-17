@@ -4,9 +4,9 @@
   "status": "Historical draft. P4C selected for the reference pilot. Use the current agent instructions for execution.",
   "goal": "Before any RL: run fixed (non-adaptive) training schedules through the Project 2 twin + frozen reward and answer Q1 direction (does more training give more reward?), Q2 size (are differences between schedules large relative to ArmCAM measurement noise?), Q3 gamma sensitivity (does the ranking depend on the training->test bridge?).",
   "twin": {
-    "model": "P4C NUTS posterior, Project2/analysis/p4real/results/p4real/P4C/nuts (4 chains; 200 draws evenly spaced, as Project2 src/dr_sim.py), loaded with Project2 src/p4real_run.build (read-only)",
+    "model": "Use data/p4c_reference.npz and p3/pilot.py. Take 200 evenly spaced indices over the 4,000 joint draws across four chains.",
     "structure": "per user x task, log-parameters = global + task effect + user effect (additive, no user x task term); kappa additionally: population dose and time slopes + personal dose and time slopes + Mundlak terms (user's real between-means of the features, kept fixed). Exponents 0.5 (learning) / 0.3 (immediate dose) fixed.",
-    "features": "x_dose = (log(1 + cumulative dose over all tasks) - 5.684162) / 1.461521; x_time = (log(1 + days since first use) - 5.159286) / 1.206471 (Project2 real_build.json Word constants). Cumulative dose includes training and test sets.",
+    "features": "x_dose = (log(1 + cumulative dose over all tasks) - 5.684162) / 1.461521; x_time = (log(1 + days since first use) - 5.159286) / 1.206471 (use full precision from config/word.json). Cumulative dose includes training and test sets.",
     "virtual_patients": "the 146 subset-A users (their posterior user effects), each on all 10 tasks in J; tasks a user never practised use the same additive formula. Start = first use: cumulative dose 0, day 0, latent state mean 0 (stationary start)."
   },
   "calendar": {
@@ -16,7 +16,7 @@
   },
   "dose": {
     "sets": "at most one set per task per day (one observation, as in the big data); a schedule gives minutes per task per day",
-    "conversion": "u = r * T / dose_p95_j, r = expected rate = b + m + D u^0.3 (floored at 0), solved by bisection; dose_p95 from Project2 inputs covariates_A.json",
+    "conversion": "u = r * T / dose_p95_j, r = expected rate = b + m + D u^0.3 (floored at 0), solved by bisection; dose_p95 from config/covariates_A.json",
     "support_cap": "u <= 2.073 (99th percentile of big-data training u in J, 110,732 obs); minutes beyond the cap add no dose; share of capped sets reported"
   },
   "schedules": {
@@ -42,12 +42,12 @@
   "readouts_prespecified": {
     "Q1": "pass if mean R_task(P2) - R_task(P0) > 0 with 95% interval excluding 0; fail -> stop and inspect the twin before RL",
     "Q2": "largest |paired difference| among training schedules P1-P7: < 0.5 ArmCAM points -> 'little room for scheduling', discuss before RL; 0.5-1 -> borderline; >= 1 -> proceed",
-    "Q3": "top schedule unchanged and Kendall tau >= 0.8 under S1 and S2 -> gamma not critical; otherwise revisit PLAN_jointobs.json"
+    "Q3": "top schedule unchanged and Kendall tau >= 0.8 under S1 and S2 -> gamma not critical; otherwise report instability and audit the bridge with data/assessment.npz"
   },
   "self_checks_before_run": [
     "coefficient function: equals P4C coefficients() on all 1,877 real episodes for 3 draws (max abs diff < 1e-10)",
-    "step function: with the real schedule and real features, zero noise, reproduces Project2 core.simulate (state and y) on 20 episodes (< 1e-10)",
+    "step function: with the real schedule and real features, zero noise, reproduces simulate in reference/core.py (state and y) on 20 episodes (< 1e-10)",
     "dose solver: u solves the fixed point to 1e-10; u = 0 when T = 0"
   ],
-  "isolation": "reads Project2 posterior/inputs and Project3 checks/results (read-only); writes only Project3/src/p3_env_fixed.py and Project3/results/env_fixed/; nice 19, single-thread BLAS, <= 4 processes"
+  "isolation": "Use only the private release inputs and this checkout. Write to the run workspace. Use single-thread BLAS for this CPU pilot."
 }

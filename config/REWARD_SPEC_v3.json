@@ -65,7 +65,18 @@
         },
         "sensitivity": {
           "name": "M_shrink",
-          "beta_j": "posterior means in results/beta_v1/weights.json (two negative)",
+          "beta_j": {
+            "Thumb Opposition": 0.3782,
+            "Wrist Flexion": -0.2446,
+            "Flipping": -0.1909,
+            "Rotation": 0.1392,
+            "Finger Tapping": 0.1814,
+            "Gripping": 0.1839,
+            "Reach to Target #1": 0.619,
+            "Reach to Target #2": 0.2366,
+            "Wrist Supination": 0.223,
+            "Shoulder Flexion": 0.3811
+          },
           "zeta0": 24.327,
           "zetaT": 2.982,
           "sd_zeta_i": 3.96,
@@ -91,7 +102,7 @@
       "agent_zeta_update": "agent prior zeta_i ~ N(0, 4.07^2); after each ArmCAM, conjugate normal update with residual r_k = ArmCAM_k - (24.405 + 0.185 sum_j z_jk(measured same day) + 3.236 s_k), sigma_e = 2.449; observations at 30 may be treated as censored. zeta_i does not enter the primary reward."
     }
   },
-  "source": "results/beta_v1 (plan checks/PLAN_beta.json, sha256 9d954773...)",
+  "source": "Frozen beta_v1 calibration. The bundled M_shrink coefficients are the ten original posterior means, including two negative estimates. Main constants unchanged.",
   "environment_constraints": {
     "action_set": "tasks in J only; never-selected tasks still enter the reward through their expected test performance",
     "caps_main": "<= 60 min/day, <= 3 h/week, rest days allowed",

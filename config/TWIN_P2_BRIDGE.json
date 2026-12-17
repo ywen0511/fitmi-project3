@@ -7,7 +7,7 @@
   "main": "gamma_j = 1 for all 10 tasks in J. Primary reward is a change (wk26 - wk0), so alpha_j cancels: R = 0.185 * sum_j dL_ij / s_j + 3.236 * ds, s_j from REWARD_SPEC_v3.",
   "sensitivities": {
     "S1_WF": "gamma_WristFlexion = 0.12, others 1",
-    "S2_B0": "gamma_j = B0 corrected within-person slopes (results/jointobs_B0.json); Finger Tapping (insufficient) = 1",
+    "S2_B0": "gamma_j = B0 corrected within-person slopes (config/jointobs_B0.json); Finger Tapping (insufficient) = 1",
     "S3_floor": "all gamma_j = 0.7; used only to give a lower bound for ABSOLUTE ArmCAM changes, not for ranking"
   },
   "assumptions_stated": [
@@ -15,6 +15,6 @@
     "big-data training (~1-min home sets) = Rukshana training scale (identity; untestable, no shared participants)",
     "uncorrected within slopes were mostly 0.6-0.7, so absolute reward magnitudes may be overstated by ~10-30%"
   ],
-  "evidence": "results/jointobs_B0.json (plan checks/PLAN_jointobs_B0.json, sha ca51b96669b7)",
-  "full_joint_model": "checks/PLAN_jointobs.json stays DRAFT; revisit only if the S1/S2 sensitivities change policy rankings"
+  "evidence": "config/jointobs_B0.json",
+  "full_joint_model": "An optional future research direction. Audit any S1 or S2 ranking reversals using the supplied paired observations."
 }

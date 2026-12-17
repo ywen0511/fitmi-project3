@@ -23,6 +23,15 @@ class Checks(unittest.TestCase):
             self.assertAlmostEqual(score(MEAN+delta,52,who)-score(MEAN,52,who),retained_gain(delta))
         self.assertAlmostEqual(retained_gain(delta,'S3'),.7*retained_gain(delta))
         self.assertEqual(gamma('S2')[4],1.)
+    def test_shrink(self):
+        _,beta=weights('sensitivity')
+        self.assertEqual((beta<0).sum(),2)
+        self.assertEqual(beta[TASKS.index('Wrist Flexion')],-.2446)
+        for i in range(10):
+            dy=SD*np.eye(10)[i]
+            gain=score(MEAN+dy,52,weighting='sensitivity')-score(MEAN,52,weighting='sensitivity')
+            self.assertAlmostEqual(gain,beta[i])
+            self.assertAlmostEqual(gain,retained_gain(dy,weighting='sensitivity'))
     def test_dose(self):
         x,c=dose(np.zeros(10),MEAN,.2)
         self.assertFalse(x.any())

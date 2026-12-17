@@ -16,18 +16,27 @@ def validate(minutes):
         raise ValueError("Training window or budget violation")
     return a
 
-def score(test_mean,stroke_weeks,patient_offset=0.):
+def weights(weighting):
+    if weighting not in ('main', 'sensitivity'):
+        raise ValueError(weighting)
+    w = LAYERS['weights'][weighting]
+    beta = w['beta_j']
+    return w, np.array([beta[k] for k in TASKS]) if isinstance(beta, dict) else np.full(10, beta)
+
+def score(test_mean,stroke_weeks,patient_offset=0.,*,weighting='main'):
     y=np.asarray(test_mean)
     if y.shape[-1]!=10 or not np.isfinite(y).all() or np.any(np.asarray(stroke_weeks)<0):
         raise ValueError("Invalid 10-task test means or stroke clock")
-    return (24.405+patient_offset+.185*((y-MEAN)/SD).sum(-1)
-            +3.236*(np.log1p(stroke_weeks)-3.2441)/.9449)
+    w,beta=weights(weighting)
+    return (w['zeta0']+patient_offset+(beta*(y-MEAN)/SD).sum(-1)
+            +w['zetaT']*(np.log1p(stroke_weeks)-3.2441)/.9449)
 
-def observe(y,stroke_weeks,patient_offset,rng):
+def observe(y,stroke_weeks,patient_offset,rng,*,weighting='main'):
     """Noisy assessments returned to an agent, never the clean score."""
-    ac=score(y,stroke_weeks,patient_offset)
+    ac=score(y,stroke_weeks,patient_offset,weighting=weighting)
+    w,_=weights(weighting)
     return (np.maximum(0,np.rint(15*(y+rng.normal(size=np.shape(y))*NOISE)))/15,
-            np.rint(np.clip(ac+2.449*rng.normal(size=np.shape(ac)),0,30)))
+            np.rint(np.clip(ac+w["sigma_e"]*rng.normal(size=np.shape(ac)),0,30)))
 
 def gamma(variant):
     if variant=='main': return np.ones(10)
@@ -39,9 +48,10 @@ def gamma(variant):
     if variant=='S3': return np.full(10,.7)
     raise ValueError(variant)
 
-def retained_gain(delta,variant='main'):
+def retained_gain(delta,variant='main',*,weighting='main'):
     """Schedule-dependent part only. delta is change in pre-test b+x, reps/s."""
-    return .185*(np.asarray(delta)*gamma(variant)/SD).sum(-1)
+    _,beta=weights(weighting)
+    return (beta*np.asarray(delta)*gamma(variant)/SD).sum(-1)
 
 def fixed(name,typical=None,focus=(0,1,2)):
     a=np.zeros((182,10))

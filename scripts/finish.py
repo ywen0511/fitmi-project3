@@ -2,6 +2,7 @@
 import argparse,json,sys,subprocess,re,hashlib
 from pathlib import Path
 from publish import ROOT,run
+from evidence import check_export,read_object
 parser=argparse.ArgumentParser()
 parser.add_argument('stage')
 parser.add_argument('--upload',action='store_true')
@@ -16,9 +17,12 @@ head=run('git','rev-parse','HEAD')
 bad=[]
 for i,j in enumerate(jobs):
     file=out/'jobs'/str(i)/'outcome.json'
-    d=json.loads(file.read_text()) if file.exists() else {}
+    d=read_object(file)
+    errors,hashes=check_export(file.parent,j)
     h=hashlib.sha256(json.dumps(j,sort_keys=True).encode()).hexdigest()
-    if d.get('commit')!=head or d.get('state')!='complete' or d.get('job_sha256')!=h:bad.append(i)
+    if (errors or d.get('evidence')!=hashes or d.get('index')!=i or d.get('exit')!=0 or
+            d.get('commit')!=head or d.get('state')!='complete' or d.get('job_sha256')!=h):
+        bad.append(i)
 (out/'jobs.json').write_text(json.dumps(jobs,indent=2))
 (out/'status.json').write_text(json.dumps(dict(state='partial' if bad else 'complete',commit=head,
             jobs=len(jobs),failed_or_missing=bad,stage=a.stage),indent=2))

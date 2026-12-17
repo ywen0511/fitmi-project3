@@ -7,5 +7,5 @@
     1.461521258648519,
     1.206470699042618
   ],
-  "feature_formula": "(log1p([D,T_days])-training_mean)/training_sd, D,T reconstructed from legacy columns exactly as word_fixtures.py"
+  "feature_formula": "(log1p([D,T_days])-training_mean)/training_sd, D is strictly prior cumulative normalized practice across tasks and T_days is elapsed time since first use"
 }

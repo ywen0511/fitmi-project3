@@ -1,5 +1,5 @@
 {
-  "amends": "checks/REWARD_SPEC_v3.json (frozen, sha256 3014b6cb43fc...); adds the test-observation noise; no change to the reward",
+  "amends": "config/REWARD_SPEC_v3.json; adds the test-observation noise; no change to the reward",
   "created": "2026-10-23",
   "user": "\"\u53ef\u4ee5\" (add test noise as amend2)",
   "observation_model": "y_obs = max(0, round(15 * (yhat_test + eps)) ) / 15, eps ~ N(0, sigma_pre_j^2), independent across tasks and visits; one attempt per task per test",
@@ -42,7 +42,7 @@
   "notes": [
     "Three chronic participants. Includes real changes over two weeks. Treat as upper bounds.",
     "sigma_pre = sqrt(sigma_total^2 - (1/15)^2/12) so that rounding to whole repetitions restores sigma_total",
-    "visit score rule for any future refit: last valid attempt (results/beta_v1_1; checks/PLAN_beta_v11.json)",
+    "visit score rule for any future refit: last valid attempt",
     "beta v1.1 (last valid attempt) gave b = 0.178 vs 0.185; spec v3 kept (difference far below uncertainty)"
   ]
 }
