@@ -1,281 +1,155 @@
-# FitMi Project 3 | 48–72 hour pilot
+# FitMi Project 3 V1 | End-to-end digital twin and scheduling study
 
-When assigned this file for execution, **implement, test, run, monitor and deliver the pilot** on the authorized two-node cluster. Use up to eight A100s total in interruptible allocations of four hours or less. Read the [mandatory interruption and restart procedure](#mandatory-interruption-and-restart-procedure) before implementing workers. Use the single shared uv environment `ucb_proj` for all project execution. Start with the access checks below. No second prompt, local Mac files, proposal slides or previous chat are needed. Use English for code, records and reports.
+**Read this file and execute the study.** Implement the missing methods, test them, run the experiments, monitor interrupted jobs, analyze the results and deliver verified artifacts. This is the assignment for `codex/project3-v1` in [ywen0511/fitmi-project3](https://github.com/ywen0511/fitmi-project3). It supersedes the V0 pilot and its completion pass for this branch. No additional prompt, local Mac files or proposal slides are required.
 
-**Question.** Does a twin that forecasts better also choose better schedules? Compare four distinct capabilities and realized scheduling outcomes under one frozen patient environment. Keep the single-state practice/time P4C without a performance ceiling as the anchor. Report disagreement between rankings, including negative findings.
+**Research question.** When a digital twin forecasts a patient's performance more accurately, does it also guide a scheduler to a larger retained gain? Measure prediction, four separate twin capabilities and realized scheduling outcomes. Accept agreement, disagreement and inconclusive evidence. Keep P4C with practice and elapsed time, without a performance ceiling, as the scientific anchor.
 
-This is the complete first-pass assignment. It supersedes the full-study counts, branches and examples in the other documents. Keep the original study design in Git history. Do not run the full sweep, additional folds, extra training seeds, daily replanning, a large hyperparameter search or a second stage of experiments without a new assignment.
+## 1. Start a fresh, auditable run
 
-## Budget and order of work
+Preserve `main`, `codex/project3-pilot`, existing tags, input Releases, V0 jobs and all prior artifacts. Use the inherited code as a reference. The old ledger, `plans/completion.json`, `config/experiment.json` grid, fitted weights, adapters, environment, predictions, cached features and policy trajectories cannot satisfy V1 cells. Refit every scientific model and regenerate every result from verified inputs. The only pretrained exceptions are pinned public foundation weights. Historical P4C draws are for the reference check only. Resume only an exact V1 job with matching inputs, code and configuration.
 
-Start the elapsed-time clock at first execution. Record UTC start, deadlines and progress in `reports/RUN_LEDGER.md` on `codex/project3-pilot`. The 48–72 hour target includes implementation, queueing, training and publication. No cluster throughput has been measured yet. Deliver verified results as they become available.
+1. Inspect active jobs, delivery queues and any V1 ledger on the authorized coordinator. Use a separate checkout and restricted persistent storage. Never switch an active checkout or disturb another run. If starting with only this document, clone as shown. If an appropriate V1 checkout exists, resume there.
+2. Record a unique lowercase run ID such as `v1-20261217a`, UTC start and deadlines in `reports/v1/RUN_LEDGER.md`. Prefix every stage with the run ID. Keep job results, manifests and recovery stores isolated from V0. Keep private paths and patient-level records out of Git.
+3. Target a first substantive delivery within 48 hours and a verified handoff by 72 hours from first execution, including development and queueing. Save progress throughout. Use up to eight authorized A100s across two nodes, at most four hours per allocation. Fewer GPUs may run the same jobs sequentially. Respect site permissions and the aggregate cap across arrays. Do not assume access to another host. Stop new computation at the cutoff, save unfinished jobs and deliver an honest partial result if needed. Never shrink the design to meet the clock.
 
-| Elapsed time | Work and evidence |
-|---|---|
-| 0–4 h | Check access, bootstrap, inspect existing jobs, lock the pilot plan, profile one short batch and one planning step. Identify missing packages or weights early. |
-| 4–24 h | Implement and test the shared interface, run reference checks, compare four generators on the panel and freeze one fold-specific environment. Start independent twin fits in parallel. |
-| 24–48 h | Finish the nine twin baselines and four capability tables. Train PPO variants once the environment is frozen. Prepare a 48-hour status and the first verified tables. Queue them if write access is pending. |
-| 48–66 h | Finish the two matched scheduling comparisons and targeted sensitivity checks. Retry recoverable failures within budget. |
-| 66–72 h | Reserve time for restoring artifacts, recomputing tables and releasing the report. Stop new work that cannot finish within the window. |
+### Coordinator setup
 
-If everything verifies earlier, deliver immediately. If the deadline is at risk, prioritize the frozen environment, P4C, a recurrent baseline, a time-series model, local Qwen, the four capabilities and both matched comparisons. Record every unfinished method explicitly. At 72 hours save resumable state, prevent new launches, publish a verified partial result if necessary and report remaining work. Do not extend the budget automatically or claim success for incomplete cells.
-
-## 1. Start or resume safely
-
-**The owner authorizes the assigned research agent to push source, plans and sanitized reports directly to `codex/project3-pilot` and to create and upload encrypted result and checkpoint Releases in this repository.** Do this automatically throughout the pilot. No separate approval is needed for each push or upload. Keep the existing identity, encryption, verification and data protections. This instruction grants task authorization. GitHub enforces the credentials on the remote host.
-
-**Start with read access. Do not wait for a collaborator invitation, GitHub login or write permission to begin.** On a public checkout, clone and download the original inputs anonymously if necessary. Run the CPU checks, implement workers, commit reviewed source locally on `codex/project3-pilot` and execute the pilot. On a private checkout the coordinator must already have read access. Never ask for a token in chat. Use the approved coordinator login or secret for uploads only.
-
-**Defer publication automatically when write access is pending.** Keep cumulative results and all unverified recovery generations on restricted persistent storage. The active coordinator checks every five minutes. Once the signed-in account has GitHub Contents write access, it can fast-forward the pilot branch to the exact reviewed local commit and publish the latest recoverable state and accumulated results. The owner may accept the invitation during the run. A browser login elsewhere does not authenticate the coordinator. If the coordinator is anonymous, establish a GitHub CLI session there before expecting uploads. If a token is replaced in the environment, restart the monitor or uploader with the updated environment. Never copy credentials into a job, message, log or repository.
-
-Use a persistent submit host. Keep each pending checkout clean and pinned to its original revision. Use a separate checkout per active or pending revision with a single linear source history. Do not rewrite history, push unrelated changes or use force. A result can be complete locally while publication is pending. For completed stages check `runs/STAGE/delivery.json`. The automatic watcher retries every five minutes for up to 72 hours after queueing without consuming a GPU. If interrupted or expired, restart it in the original checkout with `"$UCB_PYTHON" scripts/delivery.py STAGE --watch`. Use `--once` for a single retry. If the site disallows background processes, use its persistent coordinator service for the same command. Never claim remote delivery until the receipt says `uploaded` and the required restore tests pass. Do not rerun completed experiments to resolve upload permissions.
-
-Use only [ywen0511/fitmi-project3](https://github.com/ywen0511/fitmi-project3) on GitHub, repository ID `1499827552`. Both public and private visibility are supported. Never change visibility or access, fork the repository or bypass its identity and permission checks. If those checks fail, stop transfers and notify the owner. Keep the GitHub credential on the authorized coordinator. No patient data, prompts, logs, results or weights may go to third-party APIs, model hubs, trackers, file shares or other repositories. No GitHub-hosted compute. Inbound package and permitted pretrained-weight downloads are allowed. Use local-only inference and disable telemetry.
-
-For a fresh start on the authorized submit host with Git, GitHub CLI, uv and Python 3.11, run the following in Bash. Skip cloning if already in the correct checkout. Use the same shell for the setup blocks.
+Run the first block from a fresh restricted directory only. For a private checkout use the approved Git credential helper.
 
 ```bash
 set -euo pipefail
 umask 077
-repo=ywen0511/fitmi-project3
-export GIT_TERMINAL_PROMPT=0
-if [[ ! -d .git && ! -f .git ]]; then
-  git -c credential.helper= -c 'credential.helper=!gh auth git-credential' clone "https://github.com/$repo.git"
-  cd fitmi-project3
-fi
-source scripts/ucb_env.sh --create
-source scripts/read_access.sh
-git config user.name >/dev/null || git config --local user.name "Project 3 Research Agent"
-git config user.email >/dev/null || git config --local user.email "project3-agent@example.invalid"
-case "$(git remote get-url --push origin)" in
-  "https://github.com/$repo.git"|"https://github.com/$repo")
-    git config --local --replace-all credential.https://github.com.helper ""
-    git config --local --add credential.https://github.com.helper '!gh auth git-credential' ;;
-  "git@github.com:$repo.git"|"git@github.com:$repo") ;;
-  *) echo "Unexpected push destination" >&2; exit 1 ;;
-esac
-git fetch origin
-branch=codex/project3-pilot
-if git show-ref --verify --quiet "refs/remotes/origin/$branch"; then
-  git switch "$branch"
-  git merge --ff-only "origin/$branch"
-else
-  if git show-ref --verify --quiet "refs/heads/$branch"; then
-    git switch "$branch"
-  else
-    git switch -c "$branch" origin/main
-  fi
-fi
+git clone --single-branch --branch codex/project3-v1 https://github.com/ywen0511/fitmi-project3.git fitmi-project3-v1
+cd fitmi-project3-v1
 ```
 
-For an existing pilot checkout, inspect the ledger, branch, existing plans, running allocations, stage IDs and releases first. Integrate the latest main branch into an idle coordinator checkout before launching new work. Verify that `scripts/seal.py` and `scripts/rotation.py` exist and that the shared environment includes the dependencies in requirements-reference.txt. Never update a live worker checkout. Resume the original deadline. Never overwrite ongoing work or resubmit a running cell. Use a dedicated immutable checkout per active revision. Check the push URL against the approved repository before pushing.
-
-## One mandatory uv environment for the entire pilot
-
-Use exactly one shared, uv-managed Python 3.11 environment named **`ucb_proj`** for every project run. This includes data checks, CPU fits, GPU training, LLM inference, evaluation, tests, subprocesses, monitoring, checkpointing, uploads, restores and retries. Use it on both nodes and the coordinator. Never run research code in base Python, a second virtual environment, a per-model environment or a temporary `uv run` environment. System tools such as Bash, Git, GitHub CLI, Slurm, uv and the GPU driver remain host tools.
-
-1. Reuse the project's existing `ucb_proj` if available. Set `UCB_PROJ_ENV` to its absolute shared path on every host and checkout. Otherwise create it once on the coordinator with the setup block below. The default is `$PWD/ucb_proj` in the initial shared checkout. Keep that path fixed across restarts and source revisions. Verify that the base interpreter, libraries and environment are accessible at the same paths on both nodes. Never recreate an environment under running jobs.
-2. Use `source scripts/ucb_env.sh --require` at the repository root in every new Bash shell or custom launcher. Use `"$UCB_PYTHON"` for every Python command and `sys.executable` for Python children. Source the same environment for CPU-only jobs, interactive allocations and recovery commands. Launch any distributed tools as modules of that interpreter. The supplied batch scripts enforce the same environment and fail if the check fails.
-3. Install all required packages into that one environment with `uv pip install --python "$UCB_PYTHON"`. Resolve a compatible CUDA/PyTorch and model dependency set before dispatch. Run `uv pip check --python "$UCB_PYTHON"`, record a sanitized version lock with `uv pip freeze --python "$UCB_PYTHON"` and check CUDA availability inside an allocation on each node. Freeze dependencies while jobs run. If a model cannot run in the shared environment, record the conflict and continue compatible cells. Never silently create an alternative environment.
-4. Use the real Slurm job name `ucb_proj` for every CPU and GPU allocation, including manual `sbatch`, `salloc` and `srun` submissions. Preserve Slurm IDs, array indices, stage names, commands, interpreter paths and resource use in the restricted ledger. Verify `sys.prefix`, `sys.executable`, the Slurm job name and GPU allocation in a smoke test on each node. Check placement in Slurm because an array can place both tasks on the same node. Keep exact paths in restricted local logs only. The scheduler label identifies the project. System process and GPU monitors may still display Python, native libraries, threads, account names and command lines. Keep these accurate and respect cluster accounting.
-
-## 2. Activate the pilot on the GPU branch
-
-The repository's original `config/experiment.json` drives `scripts/grid.py`. Run this block **on the pilot branch before generating any jobs**. It creates the smaller configuration and checks all three grids. Keep the main branch unchanged. The stage IDs below refer to the first run. Reuse identical plans on resume and use a new ID for a changed run.
+Use exactly one shared uv-managed Python 3.11 environment named `ucb_proj` for every Python process, including CPU work, monitoring, testing, analysis, recovery and delivery. Set `UCB_PROJ_ENV` to the same absolute shared path ending in `/ucb_proj` on every host. Reuse the existing environment when available. Never change an environment under active jobs. If the existing environment is busy, continue code review and implementation until it can be updated safely.
 
 ```bash
-test "$(git branch --show-current)" = codex/project3-pilot
-source scripts/ucb_env.sh --create
-"$UCB_PYTHON" - <<'PY'
-import json, subprocess, sys
-from pathlib import Path
-
-path = Path("config/experiment.json")
-old = json.loads(path.read_text())
-cfg = dict(old, status="Project 3 pilot, 48–72 hours", profile="pilot-v1",
-           seed=[1701], outer_folds=[0],
-           environments=["P4C", "GRU-SSM", "Transformer", "P4C-GRU-residual"],
-           twins=["P4C", "P40", "P4D", "GRU", "Transformer", "Mamba-3",
-                  "PatchTST", "Chronos-2", "Qwen3-8B"],
-           policies=["equal", "greedy", "CEM-MPC", "masked-PPO", "recurrent-PPO"],
-           cem=dict(horizon=14, candidates=64, elite=8, iterations=2,
-                    posterior_draws=1, replan_days=7),
-           history_observations=[0, 5, 10, 20], history_weeks=[0, 2, 4, 8],
-           forecast_visits=[1, 5], forecast_days=[14, 30],
-           bootstrap_patients=1000, train_days=168, final_day=182,
-           minutes_per_day=60, minutes_per_week=180, step_minutes=1)
-if old.get("profile") and old != cfg:
-    raise SystemExit("Existing profile differs. Reconcile with the ledger before resuming.")
-path.write_text(json.dumps(cfg, indent=2) + "\n")
-Path("plans").mkdir(exist_ok=True)
-for kind, count in [("environments", 4), ("twins", 9), ("policies", 5)]:
-    stage = "pilot-" + kind + "-v1"
-    jobs = Path("runs") / stage / "jobs.json"
-    if not jobs.exists():
-        subprocess.run([sys.executable, "scripts/grid.py", stage, kind], check=True)
-    rows = json.loads(jobs.read_text())
-    assert len(rows) == count and {j["model"] for j in rows} == set(cfg[kind])
-    assert all(j["seed"] == 1701 and j["kind"] == kind for j in rows)
-    if kind == "environments":
-        assert all(j["split"] == "development_panel_only" and "fold" not in j for j in rows)
-    else:
-        assert all(j["fold"] == 0 for j in rows)
-    plan = Path("plans") / (stage + ".json")
-    if plan.exists():
-        assert json.loads(plan.read_text()) == rows
-    else:
-        plan.write_bytes(jobs.read_bytes())
-    print("Verified", stage, count)
-PY
-bash scripts/bootstrap.sh
-source scripts/ucb_env.sh --require
-```
-
-Bootstrap retrieves the four arrays from this repository's `inputs-v1` and `assessment-v1` releases and checks integrity, replay, cold starts, checkpoint resume and packaging. It may print all five fold sizes as a data check. Only fold 0 is assigned. It does not train scientific models or launch the benchmark. If the site separates staging and computation, fetch on the approved coordinator and run the offline checks inside a permitted CPU allocation.
-
-Read [DATA.md](docs/DATA.md), [OPERATIONS.md](docs/OPERATIONS.md), [reward v3](config/REWARD_SPEC_v3.json), [test noise](config/test_noise.json) and [the P4C bridge](config/TWIN_P2_BRIDGE.json) yourself. Use the runbook for worker interfaces, privacy, monitoring and restoration. Use the scope, branch and grids in this file for the pilot. Record the environment lock, GPU memory, CUDA and package versions. Pre-cache the exact approved model revisions. Use the same shared `ucb_proj` for GPU work and source `cluster/offline.sh` inside compute jobs.
-
-## Storage, release keys and disk limits
-
-**Upload on schedule whether this repository is public or private.** The owner controls visibility. Never toggle it. Publishing requires an authenticated GitHub CLI with Contents write access to this exact non-fork repository. Training and local saves can proceed before that permission arrives. Use the supplied publisher for all recovery and final artifacts. It encrypts every part and the manifest before upload in either visibility mode. Only non-sensitive code, configuration and a sanitized progress ledger belong in Git. Release names, commit messages, file sizes and tags are visible when public. Keep them free of patient information. Older input releases are unencrypted. Inform the owner if they are publicly accessible and continue encrypted result uploads. Never re-upload inputs.
-
-- On the trusted coordinator, bootstrap initializes a private AES-SIV key file automatically. Prefer a durable absolute `P3_RELEASE_KEY_FILE` outside every checkout in a dedicated owner-only directory (0700, key 0600). By default it lives beside the checkout at `../.fitmi-release-<uid>/ucb_proj.key`. Reuse the same file for all monitors, retries, checkouts and restores. Back it up in the approved restricted cluster secret store before long runs. Never commit, upload, print or send the key to a compute job. If moving hosts, recover the original key first. A replacement cannot decrypt previous releases. The standard restore script recognizes encrypted releases automatically.
-- Use one shared `P3_MODEL_CACHE` on both nodes, with the default next to the shared uv environment. Pre-cache each frozen base revision once. Point model loaders to those local files. For Qwen3-8B save only the adapter or prompt configuration, trainable optimizer state, calibration and base hashes. Never serialize the full frozen model. Keep checkpoints cumulative and compact. Avoid replicating predictions in many formats.
-- Storage telemetry is informational. Launch experiments regardless of utilization and quota percentage. Preserve checkpointing, encrypted delivery, verified restoration and safe rotation.
-- After the first snapshot, every two hours and at stage exit, the coordinator uploads the two newest good generations and the most recent validation best per job, deduplicating overlaps. It downloads, decrypts, restores and checks every member against the original manifest. Only then may it retire superseded local recovery generations. A failed upload or validation preserves the originals. Newly arriving generations, legacy snapshots, damaged files and other jobs stay untouched. This rotation never deletes the input data, final exports, remote releases or model cache.
-- During model selection save a new best immediately with `is_best=True` only on strict improvement of a predefined validation metric. Restore the best score on resume. Never select by test outcomes. Jobs without a validation metric keep two restart generations. The latest and best may coincide. Until a successful backup, extra generations can accumulate. Check actual disk usage and the `round_trip_verified` field in each recovery receipt.
-
-## Mandatory interruption and restart procedure
-
-Assume either node can disappear without warning. **Run in short, independent segments. Save partial results and resumable checkpoints throughout every stage.** The pilot budget spans many allocations. It never requires eight GPUs to remain continuously available. Use available devices from one to eight, with one job per GPU by default. Keep completed cells, reduce concurrency if a node disappears and resume on any compatible device. Do not restart the study or reset its deadline.
-
-| When | Required action |
-|---|---|
-| Before launch | Verify the checkout's ignored `runs/` directory is on restricted persistent storage shared by the submit host and compute nodes. Test a write on one node and a read from the other. Node-local scratch alone is insufficient. If necessary, mount or stage to approved persistent cluster storage before training. |
-| Each allocation | Request at most four hours, or less if required by the site. Plan useful work in segments of at most 3 h 45 min, reserving at least 15 minutes for a checkpoint and clean exit. Check the real allocation end time. Never assume a warning will arrive. |
-| First safe step and every 30 minutes | Write an atomic recovery generation containing both cumulative partial results and a loadable state. Check the clock at least once a minute and break long batches into safe chunks. Save at milestones, before a voluntary pause and at the end of each job too. Flush completed evaluation rows after each patient or shard. |
-| First available generation and every two hours | The persistent coordinator in `cluster/monitor.sh` publishes changed state to a separate encrypted `recovery-*` Release and verifies restoration. It checks for write access every five minutes and queues delivery at array exit. Until access arrives, keep saving locally. Each uploaded snapshot includes the latest valid state of each available job in that stage. Never wait until the whole study finishes. |
-| Warning, outage or time limit | Stop scheduling new batches, checkpoint at the next safe boundary, then exit with code 75 if unfinished. A sudden kill can skip this step. Recover the last valid generation. Keep earlier verified copies until a replacement has been restored successfully. |
-| After each segment | Check the receipt in `runs/STAGE/last-recovery.json`, stage status and scheduler accounting. Record the UTC time, job key, next step, processed counts, interim metrics, release link, remaining cells and next command. Flag stale or missing backups and retry immediately. |
-
-### Connect every scientific worker before launching it
-
-Use [p3/recovery.py](p3/recovery.py) inside **each** training, simulation, evaluation and reporting loop. The monitor cannot infer model state or progress from a running process. Implement the model-specific functions in this pattern. Share the exact dispatched job dictionary, including a stable shard identifier for sharded jobs. Save before exiting even when the segment ends before the first scheduled interval.
-
-```python
-from p3.recovery import Recovery
-
-restart = Recovery(job)
-previous = restart.latest()
-if previous is not None:
-    restore_state_and_results(previous)
-while not finished():
-    if not restart.stopping() and not near_allocation_end():
-        run_one_bounded_unit()
-    pause = restart.stopping() or near_allocation_end()
-    new_best = validation_improved_since_last_save()
-    if new_best or restart.due() or pause or milestone() or finished():
-        restart.save(cumulative_metrics(), write_restart_files, is_best=bool(new_best))
-    if pause and not finished():
-        raise SystemExit(75)
-write_final_export()
-```
-
-The writer receives an empty temporary directory. Write a nonempty `state.pt`, `state.npz`, `state.json` or `state.safetensors` plus cumulative `results.parquet`, `results.jsonl` or `results.npz` where applicable. See the allowlist in the helper. It writes `metrics.json`, hashes files and commits the generation by atomic rename. Keep at least the newest two verified generations on shared storage. Monitor quota, archive safely and shard large jobs before hitting storage or release limits. Save compact adapters or trainable state for frozen bases. No raw datasets, private prompts, credentials, third-party base weights or unfiltered logs.
-
-- For fits save the current model state and the best validation metric and generation ID, optimizer, scheduler, scaler, epoch, batch cursor, early stopping, preprocessing, sampler and Python/NumPy/CPU/CUDA RNG states. For P4C include the optimizer or chain, adaptation, sample index and accumulated draws as appropriate.
-- For PPO also save policy, critic, normalization, rollout buffer or a complete update boundary, episode state, masks and counters. For CEM and evaluation save patient, replicate, week, current belief and simulator state, remaining budget, partial plans, keyed noise position and completed row keys. Keep cumulative results sufficient to resume without duplicates.
-- Include dataset, split, configuration, base revision and frozen environment hashes in the restart state. Verify them before loading. Only deserialize trusted project checkpoints. Resume at the next unfinished unit and compare against an uninterrupted short run.
-
-### Recover without repeating completed work
-
-The supplied launcher requests a Slurm warning five minutes before timeout. Its batch shell creates `P3_WORK/STOP` on USR1 or TERM. Implement an independent wall-clock cutoff too. Keep one persistent monitor per stage on a permitted coordinator separate from GPU nodes. Checkpoint timers and the two-hour backup must keep working if the interactive agent disconnects. If the monitor dies, restart `bash cluster/monitor.sh STAGE` in the original checkout. If GitHub is temporarily unavailable retain shared generations and let the monitor retry. A delayed delivery does not block computation. Keep the repository identity and write-access checks enabled.
-
-Exit 75 from the delivery helper means publication is pending and never triggers a compute retry. On worker exit 75, preemption, node failure or timeout, inspect `sacct` and the partial index. Confirm the prior job is no longer running. **Automatically resubmit only unfinished cells** within the remaining budget using a new stage ID, copying the exact original job objects to its `jobs.json`. Keep the same source commit, shared `runs/recovery-store/` and job parameters. The lookup key uses the commit and canonical job JSON, independent of stage ID, array position, node and device. Do not change the active checkout to update the ledger. Keep ledger changes in a separate coordinator checkout. Prevent concurrent writers for a job. Diagnose repeated failures instead of looping indefinitely.
-
-If write access is pending, check shared-storage headroom frequently because automatic retirement waits for a verified upload. If shared state is lost, restore the latest verified recovery release for each affected cell. Match the pushed source commit, reconstruct the stage job list from the locked plan and run the following on the authorized coordinator with `STAGE` and `TAG` set to the matching stage ID and recovery tag. Use an earlier verified release if the newest lacks the cell. Quarantine a damaged local generation before importing its replacement. Never load an incompatible checkpoint silently.
-
-```bash
-source scripts/ucb_env.sh --require
-source scripts/read_access.sh
+set -euo pipefail
 umask 077
-: "${STAGE:?set the stage ID}" "${TAG:?set the verified recovery tag}"
-[[ "$TAG" == recovery-* ]]
-restore_dir=$(mktemp -d "runs/restore-XXXXXXXX")
-gh release download "$TAG" --repo "$GH_REPO" -D "$restore_dir/parts"
-"$UCB_PYTHON" scripts/restore.py "$restore_dir/parts" "$restore_dir/restored"
-"$UCB_PYTHON" scripts/snapshot.py "$STAGE" --import-from "$restore_dir/restored"
+test "$(git branch --show-current)" = codex/project3-v1
+source scripts/ucb_env.sh --create
+source scripts/read_access.sh
+uv pip install --python "$UCB_PYTHON" -r requirements-reference.txt
+uv pip check --python "$UCB_PYTHON"
+bash scripts/fetch.sh
+"$UCB_PYTHON" -m p3.splits
 ```
 
-Before large runs, exercise the synthetic Slurm smoke test below and test one deliberate interruption and restart per worker family on small development inputs. If write access is pending, verify the local recovery state and continue. Verify its release after delivery. Confirm no lost or duplicate scored rows and that the next update agrees within numerical tolerance. A recovery snapshot is always partial. Continue to publish final stage results and deployable checkpoints separately.
-
-## 3. Lock the data and simulator contract
-
-- Verify all **9,703 episodes**, 1,207 people, 840,274 observations and 987,978 visit-task rows. Keep all 20 tasks for dynamics and the ten v3 tasks in the specified order for actions and assessment. Retain stable patient keys, visit grouping, elapsed days, irregular gaps, within-day order, weekday and missingness. Never join the separate 26-person assessment cohort to the home cohort.
-- Use `p3.splits.panel(d)` for generator selection only, with 160 non-A people for training and 51 for selection. After locking the winning family call `p3.splits.study_split(d, 0)` for 808 training, 199 validation and 200 test people. The primary scheduling sample is the **30 A patients in the test split**. Report eligibility and exclusions. Never fit on test patients. Never use all 146 A patients for this pilot's held-out scheduling results.
-- Fit transforms and task dose scales on the appropriate training split. Use actual prefixes only. Recompute prior all-task exposure from completed visits, updating after each visit. Preserve observed duration separately from prescribed action. Missing observations do not imply rest. Perturb future observations and verify identical earlier predictions and actions. Keep the historical 4,000 P4C draws and full-history means confined to reproduction. Use `p3.refit.neutral_state(problem)` for cold starts. For prospective P4C estimate between-person terms from training priors and revealed history only.
-- Implement environment reset, evaluator-only state cloning, assessment, action step, twin update, conditional rollout and weekly scheduling. The evaluator alone sees hidden state and noise-free scores. Agents receive prior actions, measured training outcomes, noisy assessments, calendar and budget. Match initial conditions and keyed exogenous noise across methods. Never score a plan using the proposing twin's own predicted reward.
-- Train on days 0–167. Days 168–181 are washout. Assess before training every 14 days from day 0 through day 182, including baseline and retention. Ten 15-second tests are outside the training budget. Apply any test learning after measurement, identically across methods. Choose nonnegative integer training minutes, at most one set per task per day, at most 60 minutes/day and 180 minutes per seven-day protocol week. Rest is allowed. Check every trajectory using `p3.protocol.validate`.
-- Preserve the P4C practice/time mechanism in [reference/core.py](reference/core.py) and [reference/r5_model.py](reference/r5_model.py). The rate is `b + x + D*u**0.3`. Update memory with `kappa*sqrt(u)` after observing the set and decay by `exp(-dt/tau)` between events. Use the original noise and hierarchical slope structure. The normalized dose cap 2.073 in the duration solver is an extrapolation limit. Keep performance uncapped. Use historical P95 values only for replay and parameterize the solver with training-only scales for new fits.
-- Primary outcome is the change in the **unclipped expected v3 ArmCAM-scale index** from day 0 to day 182. Report the task component separately. The time term cancels within paired policy differences. For absolute scores use the explicitly hypothetical 52-week post-stroke baseline. Actual home stroke dates are unavailable. Clip and round only noisy observations and secondary measures. Use the frozen v3 coefficients and `p3.protocol` helpers. Label all scheduling effects as simulated.
-
-## 4. Implement and execute the pilot
-
-The repository contains CPU references, helpers and dispatch tools. Scientific workers still need implementation. Write missing code under `p3/` and `workers/`, test it, commit it on the pilot branch and execute it. Do not stop at a plan, a passed bootstrap or generated JSON. The 18 grid entries are model and policy templates. Add explicit jobs for the reference checks, winner refit, paired evaluations, targeted sensitivities and reporting. Freeze a machine-readable ledger of expected cells and analysis choices before testing.
-
-### Day 1 | Select a single patient environment
-
-1. Use `workers/fixed.py` to check tests-only P0 and equal-allocation P2 with the historical reference on a small historical replay sample. Confirm clock, dose, learning order, budgets and washout. Keep these checks separate from model selection. Defer the full historical P0–P7 sweep.
-2. Implement `workers/environment.py` for P4C, a GRU state-space model, an action-conditioned Transformer and a P4C plus GRU residual model. Use identical data and prefix budgets. Reject generators that cannot use proposed actions, run a stable 182-day trajectory or preserve temporal order.
-3. On panel selection patients choose the lowest average rank across patient-balanced 1/5-visit error, 14/30-day open-loop error, distributional fidelity, calibration and response consistency across observed dose/gap strata. Freeze availability rules and stability thresholds before selection. Break ties by lower 30-day error then lower cost. Report all component scores and rejected models. Never select for downstream policy advantage. If none qualify, report a blocker for scheduling and continue standalone forecasts.
-4. Use `workers/refit.py` to refit the chosen family once on fold 0 training data, select checkpoints by validation and freeze the simulator, preprocessing, patient initialization rule and hashes. Share it across all comparisons. For held-out cases initialize from the allowed prefix and training population. Never condition on the hidden test suffix.
-
-### Day 2 | Nine twins and four capabilities
-
-Use `workers/twin.py` for P4C, P40, P4D, GRU, Transformer, Mamba-3, PatchTST, Chronos-2 and local Qwen3-8B. Start with compact neural fits and validation early stopping. Use pinned, frozen base weights for Chronos and Qwen with a training-only adapter or calibration where needed. Preserve masks and timing for regular-grid models. For Qwen constrain numeric output, validate the schema and record failures and inference cost. Never substitute a different model under a registered name.
-
-Report patient-balanced RMSE and MAE at 1 and 5 visits and 14 and 30 days, plus CRPS where available. Use a common observation mask and report counts. Keep these forecasts separate from the following four capability tables. Do not combine them into a single score.
-
-| Capability | Matched test | Minimum report |
-|---|---|---|
-| Explainability | Perturb dose or rest in controlled histories, one factor at a time | Direction agreement, response curves and recovery error where identifiable |
-| Intervenability | Fork identical simulator states across feasible equal-minute plans | Gain-difference error, plan rank agreement and regret within the common set |
-| Learnability | Reveal 0/5/10/20 observations and 0/2/4/8 weeks on separate axes | Frozen versus updated forecast and regret curves, available patients and update cost |
-| Diversability | Sample repeated plausible futures given the same prefix and plan | 90% and 95% coverage, width and CRPS, separating measurement noise from latent uncertainty |
-
-Benchmark a small matched plan set on development data first. Use the same eight predeclared feasible plans for every twin's ranking test. Supply planned durations explicitly. If a model cannot support action conditioning, retain its forecasts and label unsupported capability cells with reasons. If full CEM is too costly for a local foundation model, report the eight-plan comparison for all eligible twins separately and mark the missing CEM cell. Never pool unequal search budgets.
-
-### Day 3 | Separate twin quality from scheduling quality
-
-Use `workers/policy.py` and `workers/evaluate.py`. Run two paired comparisons with the same 30 held-out A cases, initial conditions, reward, constraints and exogenous noise. Reuse the shared P4C × CEM result once.
-
-1. **Vary the twin, hold CEM-MPC fixed.** Run all eligible twins with identical planner settings. Compare forecast and capability rankings with realized retained gain and decision regret. Report rank reversals and uncertainty.
-2. **Hold P4C fixed, vary the scheduler.** Run Fixed (`equal`, P2, 3 minutes per task on six days each week), Greedy, CEM-MPC, masked PPO and recurrent PPO. Train PPO on training simulators only, mask infeasible choices before sampling and preserve the joint action log probability. Select by validation. Keep privileged state out of policy inputs.
-
-At days 0, 7, …, 161 plan a week at a time, for **24 decisions**. Apply any scheduled assessment before that decision. Use 64 CEM candidates per iteration, 8 elites, 2 iterations, a 14-day lookahead truncated at the training boundary and a point estimate for planning. Score the remaining horizon with the same fixed feasible continuation through washout and terminal assessment. Execute seven days, update the twin with actual observations and replan next week. Enforce the same weekly decision clock for all adaptive schedulers. Record cap hits, unused minutes, violations, latency and GPU hours.
-
-Limit robustness work to two checks. Re-score the P4C bridge under S1 and S2 where applicable, and compare frozen versus updated P4C under the same CEM budget. Keep leakage and feasibility checks mandatory. Use 1,000 paired patient-level bootstrap resamples with seed 1701 for 95% intervals, keeping repeated outcomes nested within patient. Report one-fold, one-seed uncertainty honestly. Avoid claims of cross-fold stability, causal clinical effects or global optimality.
-
-## 5. Launch, monitor and publish to the same repository
-
-Use the [worker and release contract](docs/OPERATIONS.md). Confirm site-specific Slurm account, partition, runtime, shared storage and available GPU memory. Prefer independent one-GPU tasks across both nodes. Keep the total concurrent limit across arrays at eight. Schedule CPU-only fits separately. If Slurm is unavailable, implement the equivalent scheduler adapter with the same dispatcher and finalizer. Keep the coordinator alive on a permitted host. Run the synthetic cluster smoke test before scientific dispatch.
-
-Commit only non-sensitive plans, code and documentation. The following example is for a fresh pilot branch. Commit the tested worker code and any additional stage plans explicitly before their corresponding launch. Never use a blanket add. The monitor pushes the reviewed pilot revision once write permission is available.
+Persist the resolved absolute environment path in restricted coordinator configuration. Set that same path before activating any additional checkout or batch job. Before production, run the following CPU checks on a permitted host in a subshell. Keep authentication and publication on the coordinator.
 
 ```bash
-source scripts/ucb_env.sh --require
-source scripts/read_access.sh
-git add config/experiment.json plans/pilot-{environments,twins,policies}-v1.json
-git commit -m "Lock one-fold Project 3 pilot grids"
-export PYTHONPATH="$PWD" P3_TIME=00:10:00 P3_CPUS=2 P3_MAX_GPU=2
-"$UCB_PYTHON" scripts/grid.py pilot-smoke-v1 smoke
-bash cluster/submit.sh pilot-smoke-v1 tests/smoke_worker.py
+(
+  set -euo pipefail
+  source scripts/ucb_env.sh --require
+  source cluster/offline.sh
+  unset GH_TOKEN GITHUB_TOKEN P3_RELEASE_KEY_FILE
+  "$UCB_PYTHON" -m unittest discover -s tests -v
+  "$UCB_PYTHON" -m p3.pilot
+  "$UCB_PYTHON" -m p3.refit
+)
 ```
 
-For each ready stage, revalidate `ucb_proj` and set resources from measured needs. For example, after committing the reviewed environment worker locally, use `P3_TIME=04:00:00 P3_MAX_GPU=4 bash cluster/submit.sh pilot-environments-v1 workers/environment.py` if all four use GPUs. Otherwise split the locked plan by resource class, preserve all cell keys and use separate stage IDs. The analogous mappings are `pilot-twins-v1` to `workers/twin.py` and `pilot-policies-v1` to `workers/policy.py`. Add and run the evaluation and analysis jobs explicitly. After disconnection resume with `bash cluster/monitor.sh STAGE` and the original checkout.
+Inspect `docs/DATA.md` and `docs/OPERATIONS.md` for file formats and existing helpers. Resolve and lock a compatible CUDA and model stack in the same environment before dispatch. Verify the reference tests after any dependency change. In every new shell source `scripts/ucb_env.sh --require`. Use `"$UCB_PYTHON"` and `sys.executable` for children. Cache permitted pinned weights once, verify every required file and hash, then source `cluster/offline.sh` in workers. Keep all training and inference local. Use the scheduler job name `ucb_proj` with accurate job, resource and process records.
 
-The submitter finalizes the local index and runs `bash cluster/deliver.sh STAGE` automatically. A pending delivery is independent of the scientific job status. Every worker must write nonempty `metrics.json` and `provenance.json`. Where required, include `checkpoint.json` with relative file paths, SHA-256 digests and a tested reload command. Include model or adapter, preprocessing, calibration, RNG and resume state as needed. For frozen bases retain revision, hashes, tokenizer, adapter and sanitized template only. Do not redistribute base weights or private prompts.
+**Repair the inherited launch path before production.** Implement a versioned launcher, grid, worker registry, analyzer and verifier. Inspect `cluster/local.sh`, `cluster/complete.sh`, `cluster/submit.sh`, `cluster/queue-local.sh`, `scripts/delivery.py` and related tests. V0 contains CPU-only settings, a fixed deadline, pilot branch checks and fixed stage lists. Pin V1 submission and publication to `codex/project3-v1`, retain repository and permission checks, use a fresh deadline and respect scheduler-provided GPU visibility. Never redirect an old queue. Prove with a dry run that an incorrect destination is rejected.
 
-Use `workers/robustness.py` and `workers/report.py` or equivalent tested modules. Save paired predictions, actions, intervals, failures, cost, tables, figures, data dictionary, environment selection record, exact source SHA and a machine-readable comparison index. Publish the final analysis export with `bash cluster/deliver.sh STAGE` after writing its status per the runbook. Keep raw logs, input files and credentials out of exports. Use only encrypted GitHub Releases in this repository.
+Run a CUDA forward pass and backward pass on each available node and a real miniature planning batch. Record device, memory, throughput and estimated time by stage. Use GPUs for neural fits, foundation inference and policy optimization. CPU references, posterior calculations and compiled simulations are appropriate where efficient. Without GPU access, continue independent CPU work and report GPU cells as pending. Never report a CPU substitute as completed GPU work.
 
-Restore every release into a fresh directory, verify hashes, test checkpoint reloads and recompute the headline tables from archived outputs. Reconcile all planned keys against verified results. Record missing, failed or unsupported cells and retry lineage. Report **complete** only when all required cells and deliveries verify. Otherwise report **partial** or **blocked** with precise reasons, release links and the next resumable command. Deliver an English summary answering the research question, including limitations and any disagreement between prediction and schedule rankings.
+## 2. Freeze the experiment before opening V1 test outcomes
+
+Commit `plans/v1/protocol.json`, a generated cell manifest, eligibility rules, hyperparameter budgets, seeds, model versions, acceptance tests and analysis definitions. Give each cell a stable ID, dependencies, data and configuration hashes, expected outputs and status. Lock the plan before scoring. Preserve changes as dated amendments. V0 already examined fold 0, so describe this as a revised comparison on a previously examined split. Keep all tuning on training and validation data.
+
+| Required block | Scope |
+|---|---|
+| Reference | Replay P0 and P2 on historical draws. Verify chronology, dose, learning order, assessment and washout. |
+| Environment selection | P4C, GRU state-space, action-conditioned Transformer and P4C + GRU residual. Choose one family on the development panel. |
+| Primary twins | P4C, P40, P4D, GRU, Transformer, Mamba-3, PatchTST, Chronos-2 + action adapter and Qwen3-8B + action adapter. |
+| Additional controls | Unadapted Chronos-2 and Qwen3-8B forecasts, population-only P4C and the fixed eight-plan policy library. Keep these separate from the primary nine. |
+| Twin comparison | All nine primary twins under the same CEM-MPC planner, with all four capability tests. |
+| Policy comparison | Personalized P4C with equal allocation, greedy, CEM-MPC, masked PPO and recurrent PPO. Reuse the identical P4C-CEM cell once. |
+| Robustness | Frozen versus updated P4C, S1 and S2 reward rescoring, matched eight-plan policy comparison and a same-family environment check. |
+
+Use fold 0 for this 72-hour assignment. Use training seeds 1701, 1702 and 1703 for every stochastic primary twin and PPO fit. Run the entire first seed before prioritizing remaining replications. Fit deterministic methods once and pair their evaluations across the same scenarios. Use separate seed streams for generator selection, environment fitting, model training, planning and simulation. Freeze one patient environment across all primary comparisons. No other folds are required for this handoff. Never claim cross-fold generalization.
+
+### Cohort and clock
+
+- Verify the input hashes and counts for 1,207 people, 9,703 person-task episodes, 840,274 measured observations and 987,978 visit-task rows. Keep 20 tasks for dynamics and the ten v3 tasks in reward order for schedules. Treat `episode == -1` as exposure context only. Never join the separate 26-person assessment cohort to home users.
+- Use `p3.splits.panel` for 160 training and 51 selection people. Then use `p3.splits.study_split(d, 0)` for 808 training, 199 validation and 200 test people. The primary paired cohort is the 30 held-out A patients. Report all 200 separately for broader prediction coverage.
+- Fit all transforms and dose scales on the applicable training set only. Preserve relative days, weekdays, within-day ordering, gaps and missingness. Compute prior exposure from completed visits across all tasks. Keep completed seconds distinct from prescribed minutes. Never use a patient's future mean, outcomes or realized exposure in a prefix.
+- Start from the first five completed visits. Measure forecast error at +1 and +5 visits and the first eligible visit in days [14,21] and [30,37] after the prefix. Score observed targets only. Publish eligibility, exclusions and counts per horizon. V0's 3,051 target rows are a diagnostic for the old full-test mask, never a target to force.
+- For the primary ranking, use the same eligible A patients for forecast error and gain at each horizon. Recompute the gain ranking on that exact subset. Include a common-patient sensitivity across horizons. Use patient-balanced metrics. Distinguish a history-only forecast from a conditional forecast with a common supplied schedule. For history-only forecasts marginalize unknown actions using a training-only model or report unsupported cells. If observed future durations are used as proxies in the conditional analysis, give identical information to all compared methods and label it explicitly. Separate native forecast-only baselines when their inputs differ.
+
+## 3. Build independent patients and personalized twins
+
+### Select and freeze one patient environment
+
+Train all four candidates from scratch on the panel. Check temporal ordering, finite 182-day rollouts, nontrivial response to admissible interventions and stability under repeated noise draws. Predeclare numeric thresholds using training data. Reject failures with reasons. Rank eligible families by the mean rank across visit RMSE, calendar RMSE, predictive distribution fidelity, calibration and response consistency across observed dose and gap strata. Break ties by lower 30-day RMSE then cost. Publish components and uncertainties. Keep policy rewards out of selection.
+
+Refit the winner separately on a prespecified patient-level bootstrap of the fold training set with an independent seed and validation-only checkpoint selection. Freeze the fitted model, preprocessing, initialization, latent parameter sampling and hashes before testing. Generate a hidden patient from the allowed prefix, including patient heterogeneity and process noise. Draw hidden parameters once per patient and replicate. Pair the same hidden patient and keyed innovations across methods. The evaluator alone owns hidden state, realizations, future noise and noise-free rewards. A twin may use its own training fit, revealed history, past actions, measured outcomes, noisy assessments and calendar.
+
+Never pass the environment checkpoint, fitted coefficients, hidden posterior samples or state to a twin. Assert distinct artifact lineage and test that privileged-state mutations cannot change a policy decision given identical observations. Even separate fits in one family share structural assumptions. Include rankings with the winning family excluded and a diagnostic on disjoint environment and twin training patients for P4C and the strongest validation-selected neural rival. Keep that sensitivity separate from the single primary environment.
+
+### P4C, P40 and P4D
+
+Preserve `reference/core.py`, `reference/r5_model.py` and `reference/r11_model.py` semantics. P4C has practice and time effects on learning, P4D practice only, and P40 neither. Preserve the observation model, hierarchical task and patient effects, personal slopes where applicable and between-person adjustment. Rate is `b + x + D*u**0.3`. After observing a set add `kappa*sqrt(u)` to memory and decay it by `exp(-dt/tau)` between events. The normalized dose cap 2.073 limits extrapolation in the duration solver. Performance remains uncapped.
+
+Start with `p3.refit.neutral_state`. Fit hierarchical scales and uncertainty using verified variational inference or posterior sampling. Validate approximate inference against a small training-only reference and log convergence, stability across starts, posterior diagnostics and predictive checks. Fixed-scale MAP is an ablation. Infer each new patient's intercepts and applicable slopes from the revealed prefix with shrinkage, then update beliefs as observations arrive. Propagate parameter and state uncertainty. Save posterior summaries at multiple prefix lengths and test that different informative histories can change personal slopes, while an empty history recovers the population prior. Report weak identification and failed convergence.
+
+### Neural and foundation models
+
+- Train on the complete eligible training histories with masked, overlapping or sampled windows spanning early and late observations. Log coverage by episode and time, including rows after observation 48. Avoid a fixed first-48 cutoff. Include irregular timing, action, task identity, observation masks and uncertainty. Test on held-out multi-step forecasts and rollouts.
+- GRU and Transformer must learn action-dependent transitions that run throughout simulated futures. Implement a documented Mamba-3 backbone and a masked, time-aware PatchTST with genuine patch encoding. Verify the implementation against the pinned architecture or a numerical reference. Label custom approximations separately. A common six-parameter mechanistic decoder alone cannot qualify these four entries.
+- Start the neural search at widths 64 and 128 with at least two blocks where appropriate. Compare at least two validation configurations per family on the first seed, then lock the chosen configuration. Allow up to 100 epochs, validate every epoch and use patience 10 after at least 10 epochs. Report actual optimizer steps, parameters, validation curves, early-stop decisions and calibration. A run still improving at its cap is budget-limited. Check learning on a small overfit test and against a persistence baseline. Keep weak but valid results.
+- Load pinned local Chronos-2 and Qwen3-8B weights and verify the complete file list. Retain frozen zero-shot forecasts separately. For primary twins, train a time-aware action adapter or LoRA plus a continuous probabilistic output head using training patients only. Condition on proposed task, duration, timing and rest. Use pretrained representations in the learned response. A single decile token or scalar forecast driving a shared decoder is insufficient. Precompute history representations only when future interventions remain explicit inputs to the learned transition.
+- For both foundations show held-out action swaps, timing swaps, no-action and backbone-removal ablations. Confirm gradients reach trainable components and that checkpoint reload reproduces outputs. Log input schema, valid forecast counts, decoding failures, latency and memory. If an architecture or weight is unavailable, record a blocked cell. A proxy cannot inherit its name or satisfy its required cell.
+
+## 4. Evaluate prediction and four distinct capabilities
+
+For each primary twin, report RMSE, MAE, CRPS, sample counts, interval coverage and width by horizon and information regime. Use the same scoring keys within each comparison. Derive predictive scores from the supplied predictive distribution or empirical draws. Label approximations. Keep the following four tables separate. Do not construct an overall twin score.
+
+| Capability | Required experiment | Outputs |
+|---|---|---|
+| Explainability | Clone matched histories. Change one task's dose over 0, 1, 3 and 6 minutes at fixed rest. Then vary rest over 1, 7, 14 and 30 days after 3 minutes. Keep all other inputs fixed. | Signed response curves, direction agreement with a declared near-zero tolerance, magnitude and recovery error by task. |
+| Intervenability | Compare at least 32 predeclared equal-budget plans including the original eight. Include spacing, rest and task-mix contrasts. Fork identical hidden states, use paired noise, and estimate expected gains over at least 16 trajectories per plan. | Signed pairwise gain errors, patient-level rank agreement, top-plan accuracy and regret against the best plan in the set. |
+| Learnability | Reveal 0, 5, 10 and 20 observations and separately 0, 2, 4 and 8 weeks. Match frozen and updated conditions at the same origin with the same action history. Predict the next complete visit and repeat the plan test. | Forecast and regret curves, available patients, prefix counts, parameter or belief change and update cost. Explain any partial-visit boundary. |
+| Diversability | For identical prefixes and at least three fixed plans, generate at least 128 complete, temporally coherent futures per patient and twin through day 182. Sample patient uncertainty once per path, then propagate process and measurement noise separately. | 90% and 95% coverage, interval width, CRPS, variance decomposition, temporal correlation and endpoint spread. Separate observed-data calibration from simulator recovery. |
+
+Test that changing unrevealed outcomes leaves earlier predictions and actions unchanged. Also perturb future times and durations in the history-only regime. For conditional forecasts vary the supplied plan independently of measured outcomes. Measure calibration on held-out observations wherever identifiable. Simulated counterfactual agreement cannot establish a clinical effect.
+
+## 5. Compare scheduling fairly
+
+Use `p3.protocol` and frozen v3 task order and score coefficients. Simulate days 0–167 of training, days 168–181 of washout and assessments before training every 14 days from day 0 through day 182. Apply learning from ten 15-second tests after measurement, outside the training budget. Use nonnegative integer minutes, one set per task per day, at most 60 minutes daily and 180 per protocol week. Allow rest. Validate every trajectory, including integrality. Keep all 24 weekly decisions on the same clock. The primary outcome is day-182 minus baseline **unclipped expected ArmCAM-scale index** under the evaluator. Report task gain separately. Use the hypothetical 52-week baseline, pair time offsets and label every scheduling outcome as simulated.
+
+1. **Vary the twin.** Hold CEM-MPC fixed across all nine. Use a 14-day lookahead truncated at the training boundary, 64 candidates, eight elites and two iterations per decision. Score through washout with the same feasible equal continuation. Use the same predeclared point-estimate convention and planning seeds. Execute seven days, assimilate observations and replan. Batch candidate rollouts on GPU where useful. Report realized outcomes from the independent evaluator only.
+2. **Vary the scheduler.** Hold personalized P4C fixed. Use equal P2, greedy, CEM-MPC, masked PPO and recurrent PPO. Give adaptive methods the same feasible minute allocations using a shared constrained action builder with rest and early stop. A sequential masked or autoregressive policy must preserve joint log probability. Check actual reachable schedules on small enumerated cases. No dummy invalid action or eight-template restriction in the primary comparison. As a secondary controlled comparison restrict every adaptive method to the same eight plans and train corresponding restricted policies separately.
+3. **Train RL on training simulators only.** Use real on-policy rollouts and separate validation patients. Target at least 250,000 weekly decisions per primary PPO variant per seed, with at least five validation checkpoints. Extend toward one million if still improving and time allows. Report curves, validation gains, KL, entropy, clip fraction, value loss, constraint violations and comparison with random feasible and equal policies. Record restricted-policy budgets separately. Treat undertrained runs as partial. Keep true patient parameters, simulator rewards at inference and future data out of policy features.
+4. Evaluate at least eight paired simulation replicates per patient, independent of training seeds. Save patient, seed, replicate, weekly actions, assessments, gain, cap hits, unused minutes, violations, latency and compute use. Rescore identical trajectories under S1 and S2. Repeat P4C-CEM with measurement updates frozen. Never compare differing planning budgets as matched.
+
+## 6. Make interruption and delivery routine
+
+The inherited `Recovery.due()` uses a 1,800-second interval. Implement and test a V1 interval of at most 900 seconds. Replace fixed V0 stage names, timeouts, device labels, zero GPU-hour constants and report prose in the V1 path. Keep the original V0 records intact.
+
+Use a persistent authorized coordinator. Implement a single V1 entry point supporting plan, preflight, run, status, resume, verify and publish. Document the exact working commands in `reports/v1/RUNBOOK.md` and actually execute them. Commit reviewed code and plans before each dispatch. Keep immutable source revisions per live job. Use Slurm with a five-minute warning or an equivalent permitted scheduler. Track peak RAM, GPU memory, disk use, free bytes, quota, estimated next write and actual GPU-hours. Existing filesystem utilization over 80% alone must not block launch. Bound temporary files and recovery storage. On a real capacity or write failure preserve valid data and resume on approved storage.
+
+- Wire `p3/recovery.py` into every scientific worker. Save cumulative partial results and loadable state at least every 15 minutes, at validation best, after each evaluation shard, on warning and before exit. Bound work units so deadlines can be honored. Record model, optimizer, scheduler, scaler, sampler, RNG, posterior or chain state, cursor and signatures. Include PPO buffers or complete update boundaries. Save planning week, belief, evaluator state, noise keys, remaining budget, partial actions and completed row IDs.
+- Use atomic generations, one writer per job and restart from the newest valid compatible generation. Keep the latest two good generations plus validation best. Before production, deliberately interrupt and resume one small job per worker family, including posterior inference, neural fits, foundation adapters, PPO, planning and analysis. Compare the next update, row keys and outputs to an uninterrupted control at declared tolerances. Reject corrupted or mismatched state.
+- Check scheduler state before resubmission. On preemption, timeout or checkpoint exit 75 requeue only unfinished work under the original job identity. Distinguish pending publication from failed computation. Do not rerun a completed cell to fix permissions. Preserve a restart command and remaining budget after every segment.
+- At first recoverable state, every two hours with changes and at stage exit, publish encrypted snapshots with partial metrics and checkpoints. Publish separate final results and deployable checkpoints. Use `recovery-<run>-...` and `results-<run>-...` with immutable names. Verify remote download, authenticated decryption, checksums, restore and replay before rotating superseded local generations. Never delete prior releases or the only good copy.
+
+### GitHub is the sole outbound destination
+
+Use only `github.com/ywen0511/fitmi-project3`, repository ID `1499827552`. Verify identity, non-fork status, remote and write permission before transfers. Use existing approved coordinator credentials. Fast-forward reviewed V1 source, plans, tests and sanitized aggregate reports only to `codex/project3-v1`. Never force-push, change visibility, change access or modify the V0 branch. Start with read access. If publication is pending, retain private verified local results and retry every five minutes on the coordinator within the delivery window. Never mark queued assets as uploaded.
+
+Use the existing `scripts/seal.py`, `scripts/publish.py`, restore and rotation protections for both public and private visibility. Keep the original coordinator key outside Git with owner-only access and an approved restricted backup. Verify the key before resuming old V1 state. Never silently replace a missing key. For a genuinely fresh run, initialize a protected key once if needed. Never expose secrets, raw patient data, individual outputs, prompts, logs or base weights in Git, release descriptions or chat. Encrypt every result and checkpoint asset, including manifests, before upload. No Hugging Face uploads, external inference, telemetry, model hubs, trackers, other repositories or third-party storage. Inbound downloads of permitted packages and pretrained weights are allowed. Never pass credentials or the release key to compute workers.
+
+## 7. Prove what ran and report what the evidence supports
+
+Produce each of the following without further prompting.
+
+- **Reviewable summary.** Commit `reports/v1/STATUS.md` and `reports/v1/RESULTS.md` with disclosure-safe aggregate metrics, matched counts, training budgets reached, resource use, limitations, failed cells, release links and verification status. Omit identifiers, small identifying strata, raw traces and private paths. Keep detailed evidence encrypted. Report the exact status at 48 hours and at cutoff or earlier verified completion.
+- **Evidence package.** Include one row per expected cell with source revision, data and configuration hashes, pretrained revisions, initialization lineage, seed, host class, start/end UTC, device, measured runtime and memory, examples seen, training steps, validation history, selected checkpoint, actual evaluation counts, exclusions and immutable artifact checksums. Include executable replay commands, dependency lock, data dictionary, paired row keys and raw numerical tables inside the encrypted package.
+- **Analysis.** Report paired differences from P4C-CEM and 95% intervals using 2,000 patient-cluster bootstrap resamples. Keep all repeated outcomes together, average seeds and replicates within patient, and report between-seed variation separately. Recompute matched model rankings in each bootstrap. Show horizon-specific Spearman agreement, uncertainty and concrete rank reversals for prediction and each capability versus retained gain. Define orientation and ties in advance. Treat correlations across nine models as exploratory. A confidence interval crossing zero does not prove equivalence.
+- **Independent verification.** Restore the uploaded packages into a clean restricted directory. Rebuild tables and figures from per-patient outputs. Check hashes, row uniqueness, common masks, paired innovations, constraints and all declared counts. Reload every selected model and policy and reproduce a prespecified sample of predictions and trajectories. Test the report generator with reversed rankings and intervals that exclude zero. Compute winners and interpretation from the tables. No fixed outcome sentences.
+- **Final accounting.** Publish a manifest reconciliation with expected, completed, failed, blocked, pending and remotely verified counts by family. Use separate scientific and delivery statuses. Mark the study complete only when all mandatory cells and acceptance checks pass and remote restoration is verified. Otherwise state exactly what remains, why, the latest safe checkpoint and the executable resume command. Never treat a successful smoke test, an existing archive or elapsed time as proof of completion.
