@@ -35,5 +35,7 @@ with dest.open('w') as f:
     print('\n| Family | Expected | Planned | Running | Paused | Failed | Blocked | Computed | Verified | Rechecked |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|',file=f)
     for kind,c in [*counts.items(),('Total',totals)]:
         print('|',kind,'|',' | '.join(str(c[k]) for k in 'expected planned running paused failed blocked complete verified replayed'.split()),'|',file=f)
-    print('\nVerification here includes source identity, checksums, decryption, checkpoint reload and recovery round trip. Scientific replay and final acceptance are assessed separately. The study remains open until all mandatory checks pass. See [operating instructions](RUNBOOK.md) and [aggregate results](RESULTS.md).\n\n## Restored encrypted releases\n',file=f)
+    if totals['replayed']==len(jobs) and totals['verified']==len(jobs):
+        print('\nAll corrected cells passed source and artifact checks, authenticated decryption, checkpoint reload and recovery verification. Independent replay covered the paired forecasts and the first paired patient at replicate zero for each primary scheduling comparison. The analysis was recomputed from restored data. See [operating instructions](RUNBOOK.md), [limitations](METHODS.md) and [aggregate results](RESULTS.md).\n\n## Restored encrypted releases\n',file=f)
+    else:print('\nVerification here includes source identity, checksums, decryption, checkpoint reload and recovery round trip. Scientific replay and final acceptance are assessed separately. The study remains open until all mandatory checks pass. See [operating instructions](RUNBOOK.md) and [aggregate results](RESULTS.md).\n\n## Restored encrypted releases\n',file=f)
     print(*urls,sep='\n',file=f)
