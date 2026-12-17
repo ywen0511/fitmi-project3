@@ -1,0 +1,1936 @@
+{
+  "audit": {
+    "id": "audit",
+    "stage": "v2-20261217a-audit",
+    "kind": "audit",
+    "model": 0,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "audit-decoding": {
+    "id": "audit-decoding",
+    "stage": "v2-20261217a-audit-decoding",
+    "kind": "decode",
+    "model": 0,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "audit"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "history": {
+    "id": "history",
+    "stage": "v2-20261217a-history",
+    "kind": "reference",
+    "model": 0,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "posterior": {
+    "id": "posterior",
+    "stage": "v2-20261217a-posterior",
+    "kind": "diagnostic",
+    "model": 14,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "development-14": {
+    "id": "development-14",
+    "stage": "v2-20261217a-development-14",
+    "kind": "development",
+    "model": 14,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "posterior"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "development-5": {
+    "id": "development-5",
+    "stage": "v2-20261217a-development-5",
+    "kind": "development",
+    "model": 5,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "development-4": {
+    "id": "development-4",
+    "stage": "v2-20261217a-development-4",
+    "kind": "development",
+    "model": 4,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "milestone": {
+    "id": "milestone",
+    "stage": "v2-20261217a-milestone",
+    "kind": "milestone",
+    "model": 0,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "development-14",
+      "development-5",
+      "development-4"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "inner-1-0": {
+    "id": "inner-1-0",
+    "stage": "v2-20261217a-inner-1-0",
+    "kind": "inner",
+    "model": 1,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 0
+    },
+    "status": "planned"
+  },
+  "refit-1": {
+    "id": "refit-1",
+    "stage": "v2-20261217a-refit-1",
+    "kind": "refit",
+    "model": 1,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "inner-1-0"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "screen-1": {
+    "id": "screen-1",
+    "stage": "v2-20261217a-screen-1",
+    "kind": "screen",
+    "model": 1,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "refit-1"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "inner-2-0": {
+    "id": "inner-2-0",
+    "stage": "v2-20261217a-inner-2-0",
+    "kind": "inner",
+    "model": 2,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 0
+    },
+    "status": "planned"
+  },
+  "inner-2-1": {
+    "id": "inner-2-1",
+    "stage": "v2-20261217a-inner-2-1",
+    "kind": "inner",
+    "model": 2,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 1
+    },
+    "status": "planned"
+  },
+  "refit-2": {
+    "id": "refit-2",
+    "stage": "v2-20261217a-refit-2",
+    "kind": "refit",
+    "model": 2,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "inner-2-0",
+      "inner-2-1"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "screen-2": {
+    "id": "screen-2",
+    "stage": "v2-20261217a-screen-2",
+    "kind": "screen",
+    "model": 2,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "refit-2"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "fixed-2": {
+    "id": "fixed-2",
+    "stage": "v2-20261217a-fixed-2",
+    "kind": "fixed",
+    "model": 2,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "screen-2"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "inner-3-0": {
+    "id": "inner-3-0",
+    "stage": "v2-20261217a-inner-3-0",
+    "kind": "inner",
+    "model": 3,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 0
+    },
+    "status": "planned"
+  },
+  "inner-3-1": {
+    "id": "inner-3-1",
+    "stage": "v2-20261217a-inner-3-1",
+    "kind": "inner",
+    "model": 3,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 1
+    },
+    "status": "planned"
+  },
+  "refit-3": {
+    "id": "refit-3",
+    "stage": "v2-20261217a-refit-3",
+    "kind": "refit",
+    "model": 3,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "inner-3-0",
+      "inner-3-1"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "screen-3": {
+    "id": "screen-3",
+    "stage": "v2-20261217a-screen-3",
+    "kind": "screen",
+    "model": 3,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "refit-3"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "fixed-3": {
+    "id": "fixed-3",
+    "stage": "v2-20261217a-fixed-3",
+    "kind": "fixed",
+    "model": 3,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "screen-3"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "inner-4-0": {
+    "id": "inner-4-0",
+    "stage": "v2-20261217a-inner-4-0",
+    "kind": "inner",
+    "model": 4,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 0
+    },
+    "status": "planned"
+  },
+  "inner-4-1": {
+    "id": "inner-4-1",
+    "stage": "v2-20261217a-inner-4-1",
+    "kind": "inner",
+    "model": 4,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 1
+    },
+    "status": "planned"
+  },
+  "refit-4": {
+    "id": "refit-4",
+    "stage": "v2-20261217a-refit-4",
+    "kind": "refit",
+    "model": 4,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "inner-4-0",
+      "inner-4-1"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "screen-4": {
+    "id": "screen-4",
+    "stage": "v2-20261217a-screen-4",
+    "kind": "screen",
+    "model": 4,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "refit-4"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "fixed-4": {
+    "id": "fixed-4",
+    "stage": "v2-20261217a-fixed-4",
+    "kind": "fixed",
+    "model": 4,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "screen-4"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "inner-5-0": {
+    "id": "inner-5-0",
+    "stage": "v2-20261217a-inner-5-0",
+    "kind": "inner",
+    "model": 5,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 0
+    },
+    "status": "planned"
+  },
+  "inner-5-1": {
+    "id": "inner-5-1",
+    "stage": "v2-20261217a-inner-5-1",
+    "kind": "inner",
+    "model": 5,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 1
+    },
+    "status": "planned"
+  },
+  "refit-5": {
+    "id": "refit-5",
+    "stage": "v2-20261217a-refit-5",
+    "kind": "refit",
+    "model": 5,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "inner-5-0",
+      "inner-5-1"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "screen-5": {
+    "id": "screen-5",
+    "stage": "v2-20261217a-screen-5",
+    "kind": "screen",
+    "model": 5,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "refit-5"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "fixed-5": {
+    "id": "fixed-5",
+    "stage": "v2-20261217a-fixed-5",
+    "kind": "fixed",
+    "model": 5,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "screen-5"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "inner-6-0": {
+    "id": "inner-6-0",
+    "stage": "v2-20261217a-inner-6-0",
+    "kind": "inner",
+    "model": 6,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 0
+    },
+    "status": "planned"
+  },
+  "inner-6-1": {
+    "id": "inner-6-1",
+    "stage": "v2-20261217a-inner-6-1",
+    "kind": "inner",
+    "model": 6,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 1
+    },
+    "status": "planned"
+  },
+  "refit-6": {
+    "id": "refit-6",
+    "stage": "v2-20261217a-refit-6",
+    "kind": "refit",
+    "model": 6,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "inner-6-0",
+      "inner-6-1"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "screen-6": {
+    "id": "screen-6",
+    "stage": "v2-20261217a-screen-6",
+    "kind": "screen",
+    "model": 6,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "refit-6"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "fixed-6": {
+    "id": "fixed-6",
+    "stage": "v2-20261217a-fixed-6",
+    "kind": "fixed",
+    "model": 6,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "screen-6"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "inner-7-0": {
+    "id": "inner-7-0",
+    "stage": "v2-20261217a-inner-7-0",
+    "kind": "inner",
+    "model": 7,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 0
+    },
+    "status": "planned"
+  },
+  "inner-7-1": {
+    "id": "inner-7-1",
+    "stage": "v2-20261217a-inner-7-1",
+    "kind": "inner",
+    "model": 7,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 1
+    },
+    "status": "planned"
+  },
+  "refit-7": {
+    "id": "refit-7",
+    "stage": "v2-20261217a-refit-7",
+    "kind": "refit",
+    "model": 7,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "inner-7-0",
+      "inner-7-1"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "screen-7": {
+    "id": "screen-7",
+    "stage": "v2-20261217a-screen-7",
+    "kind": "screen",
+    "model": 7,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "refit-7"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "fixed-7": {
+    "id": "fixed-7",
+    "stage": "v2-20261217a-fixed-7",
+    "kind": "fixed",
+    "model": 7,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "screen-7"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "inner-8-0": {
+    "id": "inner-8-0",
+    "stage": "v2-20261217a-inner-8-0",
+    "kind": "inner",
+    "model": 8,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 0
+    },
+    "status": "planned"
+  },
+  "inner-8-1": {
+    "id": "inner-8-1",
+    "stage": "v2-20261217a-inner-8-1",
+    "kind": "inner",
+    "model": 8,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 1
+    },
+    "status": "planned"
+  },
+  "refit-8": {
+    "id": "refit-8",
+    "stage": "v2-20261217a-refit-8",
+    "kind": "refit",
+    "model": 8,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "inner-8-0",
+      "inner-8-1"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "screen-8": {
+    "id": "screen-8",
+    "stage": "v2-20261217a-screen-8",
+    "kind": "screen",
+    "model": 8,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "refit-8"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "fixed-8": {
+    "id": "fixed-8",
+    "stage": "v2-20261217a-fixed-8",
+    "kind": "fixed",
+    "model": 8,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "screen-8"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "inner-9-0": {
+    "id": "inner-9-0",
+    "stage": "v2-20261217a-inner-9-0",
+    "kind": "inner",
+    "model": 9,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 0
+    },
+    "status": "planned"
+  },
+  "inner-9-1": {
+    "id": "inner-9-1",
+    "stage": "v2-20261217a-inner-9-1",
+    "kind": "inner",
+    "model": 9,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 1
+    },
+    "status": "planned"
+  },
+  "refit-9": {
+    "id": "refit-9",
+    "stage": "v2-20261217a-refit-9",
+    "kind": "refit",
+    "model": 9,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "inner-9-0",
+      "inner-9-1"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "screen-9": {
+    "id": "screen-9",
+    "stage": "v2-20261217a-screen-9",
+    "kind": "screen",
+    "model": 9,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "refit-9"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "fixed-9": {
+    "id": "fixed-9",
+    "stage": "v2-20261217a-fixed-9",
+    "kind": "fixed",
+    "model": 9,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "screen-9"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "inner-10-0": {
+    "id": "inner-10-0",
+    "stage": "v2-20261217a-inner-10-0",
+    "kind": "inner",
+    "model": 10,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 0
+    },
+    "status": "planned"
+  },
+  "inner-10-1": {
+    "id": "inner-10-1",
+    "stage": "v2-20261217a-inner-10-1",
+    "kind": "inner",
+    "model": 10,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 1
+    },
+    "status": "planned"
+  },
+  "refit-10": {
+    "id": "refit-10",
+    "stage": "v2-20261217a-refit-10",
+    "kind": "refit",
+    "model": 10,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "inner-10-0",
+      "inner-10-1"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "screen-10": {
+    "id": "screen-10",
+    "stage": "v2-20261217a-screen-10",
+    "kind": "screen",
+    "model": 10,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "refit-10"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "fixed-10": {
+    "id": "fixed-10",
+    "stage": "v2-20261217a-fixed-10",
+    "kind": "fixed",
+    "model": 10,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "screen-10"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "inner-11-0": {
+    "id": "inner-11-0",
+    "stage": "v2-20261217a-inner-11-0",
+    "kind": "inner",
+    "model": 11,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 0
+    },
+    "status": "planned"
+  },
+  "inner-11-1": {
+    "id": "inner-11-1",
+    "stage": "v2-20261217a-inner-11-1",
+    "kind": "inner",
+    "model": 11,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 1
+    },
+    "status": "planned"
+  },
+  "refit-11": {
+    "id": "refit-11",
+    "stage": "v2-20261217a-refit-11",
+    "kind": "refit",
+    "model": 11,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "inner-11-0",
+      "inner-11-1"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "screen-11": {
+    "id": "screen-11",
+    "stage": "v2-20261217a-screen-11",
+    "kind": "screen",
+    "model": 11,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "refit-11"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "fixed-11": {
+    "id": "fixed-11",
+    "stage": "v2-20261217a-fixed-11",
+    "kind": "fixed",
+    "model": 11,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "screen-11"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "inner-12-0": {
+    "id": "inner-12-0",
+    "stage": "v2-20261217a-inner-12-0",
+    "kind": "inner",
+    "model": 12,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "posterior"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 0
+    },
+    "status": "planned"
+  },
+  "inner-12-1": {
+    "id": "inner-12-1",
+    "stage": "v2-20261217a-inner-12-1",
+    "kind": "inner",
+    "model": 12,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "posterior"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 1
+    },
+    "status": "planned"
+  },
+  "inner-12-2": {
+    "id": "inner-12-2",
+    "stage": "v2-20261217a-inner-12-2",
+    "kind": "inner",
+    "model": 12,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "posterior"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 2
+    },
+    "status": "planned"
+  },
+  "refit-12": {
+    "id": "refit-12",
+    "stage": "v2-20261217a-refit-12",
+    "kind": "refit",
+    "model": 12,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "inner-12-0",
+      "inner-12-1",
+      "inner-12-2"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "screen-12": {
+    "id": "screen-12",
+    "stage": "v2-20261217a-screen-12",
+    "kind": "screen",
+    "model": 12,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "refit-12"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "fixed-12": {
+    "id": "fixed-12",
+    "stage": "v2-20261217a-fixed-12",
+    "kind": "fixed",
+    "model": 12,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "screen-12"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "inner-13-0": {
+    "id": "inner-13-0",
+    "stage": "v2-20261217a-inner-13-0",
+    "kind": "inner",
+    "model": 13,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "posterior"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 0
+    },
+    "status": "planned"
+  },
+  "inner-13-1": {
+    "id": "inner-13-1",
+    "stage": "v2-20261217a-inner-13-1",
+    "kind": "inner",
+    "model": 13,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "posterior"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 1
+    },
+    "status": "planned"
+  },
+  "inner-13-2": {
+    "id": "inner-13-2",
+    "stage": "v2-20261217a-inner-13-2",
+    "kind": "inner",
+    "model": 13,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "posterior"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 2
+    },
+    "status": "planned"
+  },
+  "refit-13": {
+    "id": "refit-13",
+    "stage": "v2-20261217a-refit-13",
+    "kind": "refit",
+    "model": 13,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "inner-13-0",
+      "inner-13-1",
+      "inner-13-2"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "screen-13": {
+    "id": "screen-13",
+    "stage": "v2-20261217a-screen-13",
+    "kind": "screen",
+    "model": 13,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "refit-13"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "fixed-13": {
+    "id": "fixed-13",
+    "stage": "v2-20261217a-fixed-13",
+    "kind": "fixed",
+    "model": 13,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "screen-13"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "inner-14-0": {
+    "id": "inner-14-0",
+    "stage": "v2-20261217a-inner-14-0",
+    "kind": "inner",
+    "model": 14,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "posterior"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 0
+    },
+    "status": "planned"
+  },
+  "inner-14-1": {
+    "id": "inner-14-1",
+    "stage": "v2-20261217a-inner-14-1",
+    "kind": "inner",
+    "model": 14,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "posterior"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 1
+    },
+    "status": "planned"
+  },
+  "inner-14-2": {
+    "id": "inner-14-2",
+    "stage": "v2-20261217a-inner-14-2",
+    "kind": "inner",
+    "model": 14,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "posterior"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 2
+    },
+    "status": "planned"
+  },
+  "refit-14": {
+    "id": "refit-14",
+    "stage": "v2-20261217a-refit-14",
+    "kind": "refit",
+    "model": 14,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "inner-14-0",
+      "inner-14-1",
+      "inner-14-2"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "screen-14": {
+    "id": "screen-14",
+    "stage": "v2-20261217a-screen-14",
+    "kind": "screen",
+    "model": 14,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "refit-14"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "fixed-14": {
+    "id": "fixed-14",
+    "stage": "v2-20261217a-fixed-14",
+    "kind": "fixed",
+    "model": 14,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "screen-14"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "inner-15-0": {
+    "id": "inner-15-0",
+    "stage": "v2-20261217a-inner-15-0",
+    "kind": "inner",
+    "model": 15,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 0
+    },
+    "status": "planned"
+  },
+  "inner-15-1": {
+    "id": "inner-15-1",
+    "stage": "v2-20261217a-inner-15-1",
+    "kind": "inner",
+    "model": 15,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 1
+    },
+    "status": "planned"
+  },
+  "refit-15": {
+    "id": "refit-15",
+    "stage": "v2-20261217a-refit-15",
+    "kind": "refit",
+    "model": 15,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "inner-15-0",
+      "inner-15-1"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "screen-15": {
+    "id": "screen-15",
+    "stage": "v2-20261217a-screen-15",
+    "kind": "screen",
+    "model": 15,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "refit-15"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "fixed-15": {
+    "id": "fixed-15",
+    "stage": "v2-20261217a-fixed-15",
+    "kind": "fixed",
+    "model": 15,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "screen-15"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "inner-16-0": {
+    "id": "inner-16-0",
+    "stage": "v2-20261217a-inner-16-0",
+    "kind": "inner",
+    "model": 16,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 0
+    },
+    "status": "planned"
+  },
+  "inner-16-1": {
+    "id": "inner-16-1",
+    "stage": "v2-20261217a-inner-16-1",
+    "kind": "inner",
+    "model": 16,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 1
+    },
+    "status": "planned"
+  },
+  "refit-16": {
+    "id": "refit-16",
+    "stage": "v2-20261217a-refit-16",
+    "kind": "refit",
+    "model": 16,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "inner-16-0",
+      "inner-16-1"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "screen-16": {
+    "id": "screen-16",
+    "stage": "v2-20261217a-screen-16",
+    "kind": "screen",
+    "model": 16,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "refit-16"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "fixed-16": {
+    "id": "fixed-16",
+    "stage": "v2-20261217a-fixed-16",
+    "kind": "fixed",
+    "model": 16,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "screen-16"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "native-17": {
+    "id": "native-17",
+    "stage": "v2-20261217a-native-17",
+    "kind": "native",
+    "model": 17,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "inner-17-0": {
+    "id": "inner-17-0",
+    "stage": "v2-20261217a-inner-17-0",
+    "kind": "inner",
+    "model": 17,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "native-17"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 0
+    },
+    "status": "planned"
+  },
+  "inner-17-1": {
+    "id": "inner-17-1",
+    "stage": "v2-20261217a-inner-17-1",
+    "kind": "inner",
+    "model": 17,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "native-17"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 1
+    },
+    "status": "planned"
+  },
+  "refit-17": {
+    "id": "refit-17",
+    "stage": "v2-20261217a-refit-17",
+    "kind": "refit",
+    "model": 17,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "inner-17-0",
+      "inner-17-1"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "screen-17": {
+    "id": "screen-17",
+    "stage": "v2-20261217a-screen-17",
+    "kind": "screen",
+    "model": 17,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "refit-17"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "fixed-17": {
+    "id": "fixed-17",
+    "stage": "v2-20261217a-fixed-17",
+    "kind": "fixed",
+    "model": 17,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "screen-17"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "native-18": {
+    "id": "native-18",
+    "stage": "v2-20261217a-native-18",
+    "kind": "native",
+    "model": 18,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "inner-18-0": {
+    "id": "inner-18-0",
+    "stage": "v2-20261217a-inner-18-0",
+    "kind": "inner",
+    "model": 18,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "native-18"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 0
+    },
+    "status": "planned"
+  },
+  "inner-18-1": {
+    "id": "inner-18-1",
+    "stage": "v2-20261217a-inner-18-1",
+    "kind": "inner",
+    "model": 18,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "native-18"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 1
+    },
+    "status": "planned"
+  },
+  "refit-18": {
+    "id": "refit-18",
+    "stage": "v2-20261217a-refit-18",
+    "kind": "refit",
+    "model": 18,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "inner-18-0",
+      "inner-18-1"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "screen-18": {
+    "id": "screen-18",
+    "stage": "v2-20261217a-screen-18",
+    "kind": "screen",
+    "model": 18,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "refit-18"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "fixed-18": {
+    "id": "fixed-18",
+    "stage": "v2-20261217a-fixed-18",
+    "kind": "fixed",
+    "model": 18,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "screen-18"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "inner-19-0": {
+    "id": "inner-19-0",
+    "stage": "v2-20261217a-inner-19-0",
+    "kind": "inner",
+    "model": 19,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 0
+    },
+    "status": "planned"
+  },
+  "inner-19-1": {
+    "id": "inner-19-1",
+    "stage": "v2-20261217a-inner-19-1",
+    "kind": "inner",
+    "model": 19,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 1
+    },
+    "status": "planned"
+  },
+  "refit-19": {
+    "id": "refit-19",
+    "stage": "v2-20261217a-refit-19",
+    "kind": "refit",
+    "model": 19,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "inner-19-0",
+      "inner-19-1"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "screen-19": {
+    "id": "screen-19",
+    "stage": "v2-20261217a-screen-19",
+    "kind": "screen",
+    "model": 19,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "refit-19"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "fixed-19": {
+    "id": "fixed-19",
+    "stage": "v2-20261217a-fixed-19",
+    "kind": "fixed",
+    "model": 19,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "screen-19"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "inner-20-0": {
+    "id": "inner-20-0",
+    "stage": "v2-20261217a-inner-20-0",
+    "kind": "inner",
+    "model": 20,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 0
+    },
+    "status": "planned"
+  },
+  "inner-20-1": {
+    "id": "inner-20-1",
+    "stage": "v2-20261217a-inner-20-1",
+    "kind": "inner",
+    "model": 20,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 1
+    },
+    "status": "planned"
+  },
+  "refit-20": {
+    "id": "refit-20",
+    "stage": "v2-20261217a-refit-20",
+    "kind": "refit",
+    "model": 20,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "inner-20-0",
+      "inner-20-1"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "screen-20": {
+    "id": "screen-20",
+    "stage": "v2-20261217a-screen-20",
+    "kind": "screen",
+    "model": 20,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "refit-20"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "fixed-20": {
+    "id": "fixed-20",
+    "stage": "v2-20261217a-fixed-20",
+    "kind": "fixed",
+    "model": 20,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "screen-20"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "inner-21-0": {
+    "id": "inner-21-0",
+    "stage": "v2-20261217a-inner-21-0",
+    "kind": "inner",
+    "model": 21,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "screen-14"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 0
+    },
+    "status": "planned"
+  },
+  "inner-21-1": {
+    "id": "inner-21-1",
+    "stage": "v2-20261217a-inner-21-1",
+    "kind": "inner",
+    "model": 21,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "screen-14"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {
+      "configuration": 1
+    },
+    "status": "planned"
+  },
+  "refit-21": {
+    "id": "refit-21",
+    "stage": "v2-20261217a-refit-21",
+    "kind": "refit",
+    "model": 21,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "inner-21-0",
+      "inner-21-1"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "screen-21": {
+    "id": "screen-21",
+    "stage": "v2-20261217a-screen-21",
+    "kind": "screen",
+    "model": 21,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "refit-21"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "fixed-21": {
+    "id": "fixed-21",
+    "stage": "v2-20261217a-fixed-21",
+    "kind": "fixed",
+    "model": 21,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "screen-21"
+    ],
+    "gpu": true,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  },
+  "selection": {
+    "id": "selection",
+    "stage": "v2-20261217a-selection",
+    "kind": "selection",
+    "model": 0,
+    "seed": 1701,
+    "inputs": "23202ad52751da32f7eddf6f8354a8f26208657d78fcc88b801df7b1832ad2c7",
+    "config": "5269f8e483734366a55c5b40bfde7508f82cb833c39be4c66e6737d876b7d1ee",
+    "dependencies": [
+      "screen-1",
+      "screen-2",
+      "screen-3",
+      "screen-4",
+      "screen-5",
+      "screen-6",
+      "screen-7",
+      "screen-8",
+      "screen-9",
+      "screen-10",
+      "screen-11",
+      "screen-12",
+      "screen-13",
+      "screen-14",
+      "screen-15",
+      "screen-16",
+      "screen-17",
+      "screen-18",
+      "screen-19",
+      "screen-20",
+      "screen-21",
+      "milestone"
+    ],
+    "gpu": false,
+    "checkpoint": true,
+    "settings": {},
+    "status": "planned"
+  }
+}

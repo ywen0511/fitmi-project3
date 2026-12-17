@@ -1,0 +1,277 @@
+[
+  {
+    "id": 1,
+    "name": "last",
+    "role": "forecast",
+    "settings": [
+      0
+    ]
+  },
+  {
+    "id": 2,
+    "name": "mixed-ar",
+    "role": "competitive",
+    "settings": [
+      1,
+      10
+    ]
+  },
+  {
+    "id": 3,
+    "name": "boosting",
+    "role": "competitive",
+    "settings": [
+      100,
+      300
+    ]
+  },
+  {
+    "id": 4,
+    "name": "lstm",
+    "role": "competitive",
+    "settings": [
+      [
+        64,
+        16
+      ],
+      [
+        128,
+        64
+      ]
+    ]
+  },
+  {
+    "id": 5,
+    "name": "gru",
+    "role": "competitive",
+    "settings": [
+      [
+        64,
+        16
+      ],
+      [
+        128,
+        64
+      ]
+    ]
+  },
+  {
+    "id": 6,
+    "name": "transformer",
+    "role": "competitive",
+    "settings": [
+      [
+        64,
+        16
+      ],
+      [
+        128,
+        64
+      ]
+    ]
+  },
+  {
+    "id": 7,
+    "name": "s4",
+    "role": "competitive",
+    "settings": [
+      [
+        64,
+        16
+      ],
+      [
+        128,
+        64
+      ]
+    ]
+  },
+  {
+    "id": 8,
+    "name": "s5",
+    "role": "competitive",
+    "settings": [
+      [
+        64,
+        16
+      ],
+      [
+        128,
+        64
+      ]
+    ]
+  },
+  {
+    "id": 9,
+    "name": "mamba2",
+    "role": "competitive",
+    "settings": [
+      [
+        64,
+        16
+      ],
+      [
+        128,
+        64
+      ]
+    ]
+  },
+  {
+    "id": 10,
+    "name": "ode-rnn",
+    "role": "competitive",
+    "settings": [
+      [
+        64,
+        16
+      ],
+      [
+        128,
+        64
+      ]
+    ]
+  },
+  {
+    "id": 11,
+    "name": "ou",
+    "role": "competitive",
+    "settings": [
+      5,
+      20
+    ]
+  },
+  {
+    "id": 12,
+    "name": "p40",
+    "role": "anchor",
+    "settings": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "id": 13,
+    "name": "p4d",
+    "role": "anchor",
+    "settings": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "id": 14,
+    "name": "p4c",
+    "role": "anchor",
+    "settings": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "id": 15,
+    "name": "mamba3",
+    "role": "competitive",
+    "settings": [
+      [
+        64,
+        16
+      ],
+      [
+        128,
+        64
+      ]
+    ]
+  },
+  {
+    "id": 16,
+    "name": "patchtst",
+    "role": "competitive",
+    "settings": [
+      [
+        64,
+        16
+      ],
+      [
+        128,
+        64
+      ]
+    ]
+  },
+  {
+    "id": 17,
+    "name": "chronos2",
+    "role": "anchor",
+    "settings": [
+      [
+        64,
+        16
+      ],
+      [
+        128,
+        64
+      ]
+    ]
+  },
+  {
+    "id": 18,
+    "name": "qwen3-8b",
+    "role": "anchor",
+    "settings": [
+      [
+        64,
+        16
+      ],
+      [
+        128,
+        64
+      ]
+    ]
+  },
+  {
+    "id": 19,
+    "name": "gru-d",
+    "role": "competitive",
+    "settings": [
+      [
+        64,
+        16
+      ],
+      [
+        128,
+        64
+      ]
+    ]
+  },
+  {
+    "id": 20,
+    "name": "neural-cde",
+    "role": "competitive",
+    "settings": [
+      [
+        64,
+        16
+      ],
+      [
+        128,
+        64
+      ]
+    ]
+  },
+  {
+    "id": 21,
+    "name": "p4c-gru",
+    "role": "competitive",
+    "settings": [
+      [
+        64,
+        16
+      ],
+      [
+        128,
+        64
+      ]
+    ]
+  }
+]
