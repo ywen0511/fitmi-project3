@@ -101,7 +101,7 @@ def train(c,train,val,recurrent,space,prior='duration',credit='terminal'):
                     s.update(best=rolling,selected=i,stale=0,policy=pack(net.state_dict()),
                              validation=dict(deterministic=pack(a),sampled=pack(b)))
                 else:s['stale']+=1
-        c.poll(milestone=True,best=better)
+        c.poll(milestone=i%8==0,best=better)
     assert len(batches)>=lower and cfg['minimum']<=s['examples']<=cfg['max']
     picked=s['validation']['deterministic']
     x=picked['accounting']

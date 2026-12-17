@@ -19,10 +19,20 @@ def dump(path,data):
     os.replace(tmp,path)
 
 
+class SharedRecovery(Recovery):
+    """Retry a transient stale directory handle during authenticated rotation."""
+    def generations(self):
+        import errno
+        for attempt in range(7):
+            try:return super().generations()
+            except OSError as exc:
+                if exc.errno!=errno.ESTALE or attempt==6:raise
+                time.sleep(.1*(2**attempt))
+
 class Cell:
     def __init__(self,job,store=None,work=None):
         self.job=job
-        self.rec=Recovery(job,**({'store':store} if store else {}))
+        self.rec=SharedRecovery(job,**({'store':store} if store else {}))
         self.root=Path(work or os.environ['P3_WORK'])
         self.out=Path(work or os.environ['P3_EXPORT'])
         self.gpu=job['gpu']
