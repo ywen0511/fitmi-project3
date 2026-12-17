@@ -8,8 +8,9 @@ from p3 import protocol as pr
 
 
 class Recurrent:
-    def __init__(self,model,d,device):
-        self.net=net_for(model,device)
+    def __init__(self,model,d,device,precision=torch.float32):
+        self.precision=precision
+        self.net=net_for(model,device).to(precision)
         self.d=d
         self.device=device
         self.ids=torch.as_tensor(d.ids,device=device)
@@ -17,7 +18,7 @@ class Recurrent:
         self.equal=self.f(EQUAL)
         self.beta=torch.tensor(pr.weights('main')[1]/pr.SD,device=device,dtype=torch.float64)
         self.sigma=self.f(pr.NOISE)
-    def f(self,value):return torch.as_tensor(value,device=self.device,dtype=torch.float32)
+    def f(self,value):return torch.as_tensor(value,device=self.device,dtype=self.precision)
     @torch.no_grad()
     def initial(self,people,axis='visits',k=5):
         all_states=[]

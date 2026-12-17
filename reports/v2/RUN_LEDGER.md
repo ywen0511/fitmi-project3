@@ -5,3 +5,5 @@ Run v2-20261217a started 2026-12-17 14:23:33 UTC. The status milestone is Decemb
 No prior V2 job or delivery queue was found. Preserve previous branches, runs and releases. The coordinator and compute host share one uv-managed Python environment and restricted storage. Only the compute host can launch scientific GPU work. The original seven-device allowlist is unchanged. Recheck availability immediately before CUDA initialization and yield to other users. Never reserve a device between workers.
 
 The V1 r1 artifacts are restored for diagnosis only. Old launch and report paths contain a fixed V1 branch, clock, storage root, GPU labels, fold, generator, cardinalities and prose. The separate V2 registry derives eligibility from the new design. Passing an execution or recovery check confers no scientific acceptance.
+
+17 December, 14:45 UTC. The initial unfitted CDE transition with two RK4 steps exceeded the absolute 1e-6 reference threshold at width 64 (2.400e-6). Increased solver resolution to four steps before training. Retained the tolerance, masked long-gap sequence and independent dopri5 reference. Reference comparisons include parameter updates.
