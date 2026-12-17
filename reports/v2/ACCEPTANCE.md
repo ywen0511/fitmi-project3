@@ -11,7 +11,7 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | development-14 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
 | development-5 | complete | restored | replayed | pending | — |
 | development-4 | complete | restored | replayed | pending | — |
-| milestone | complete | pending | pending | pending | — |
+| milestone | complete | restored | replayed | development loop passed | — |
 | inner-1-0 | complete | restored | replayed | pending | — |
 | refit-1 | complete | restored | replayed | pending | — |
 | screen-1 | complete | restored | replayed | pending | — |
@@ -24,7 +24,7 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | inner-3-1 | complete | restored | replayed | pending | — |
 | refit-3 | complete | restored | replayed | pending | — |
 | screen-3 | complete | restored | replayed | pending | — |
-| fixed-3 | complete | pending | pending | pending | — |
+| fixed-3 | complete | restored | pending | pending | — |
 | inner-4-0 | complete | restored | replayed | pending | — |
 | inner-4-1 | complete | restored | replayed | pending | — |
 | refit-4 | complete | restored | replayed | pending | — |
@@ -104,7 +104,7 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | inner-18-1 | complete | restored | replayed | pending | — |
 | refit-18 | complete | restored | replayed | pending | — |
 | screen-18 | complete | restored | replayed | pending | — |
-| fixed-18 | paused | pending | pending | pending | — |
+| fixed-18 | planned | pending | pending | pending | — |
 | inner-19-0 | complete | restored | replayed | upstream or component evidence unresolved | — |
 | inner-19-1 | complete | restored | replayed | upstream or component evidence unresolved | — |
 | refit-19 | complete | restored | replayed | upstream or component evidence unresolved | — |
