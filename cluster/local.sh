@@ -11,7 +11,7 @@ exec 8>"runs/$stage/lock"
 flock -n 8 || exit 75
 mkdir -p "$(git rev-parse --git-common-dir)/private"
 backup(){
-  rsync -a --exclude='.writing-*' runs/ "$(git rev-parse --git-common-dir)/private/"
+  flock "$(git rev-parse --git-common-dir)/mirror.lock" rsync -a --exclude='.writing-*' runs/ "$(git rev-parse --git-common-dir)/private/"
 }
 trap backup EXIT
 for i in "$@"; do
