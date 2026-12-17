@@ -1,0 +1,15 @@
+{
+ "fixed":["P0","P2"],"refit":"best eligible panel family",
+ "prefix":"first 5 visits, assessment at simulation origin, offsets from last prefix time",
+ "forecasts":"visits +1,+5 and first visit on or after +14,+30 days within seven days. All observed target tasks. Condition on observed duration as proxy only. Open loop on intervening actions.",
+ "selection":["mean visit RMSE","mean day RMSE","absolute error of SD","absolute 90% coverage error","mean absolute bias by normalized dose 0.5 and gap 7 days"],
+ "gate":"finite absolute rates below 100 throughout equal and focused 182 day rollouts, nonzero terminal action response, all horizons populated",
+ "tie":["30 day RMSE","elapsed fit time"],
+ "plans":"equal; transfer two minutes daily from each of the next five cyclic tasks to focus j for j=0..6 on six days per week",
+ "evaluation":{"CEM-MPC":"each action twin plus frozen P4C","P4C":["equal","greedy","masked-PPO","recurrent-PPO"],"cases":30,"decisions":24},
+ "robustness":["S1","S2","frozen P4C"],
+ "capabilities":["explainability","intervenability","learnability","diversability"],
+ "report":["patient bootstrap 1701 x1000","rank comparison","costs","missing cells"],
+ "mechanistic":"fixed-scale hierarchical MAP, 60 Adam steps, select every 10 on validation visit RMSE. Unseen random effects at conditional prior center with filtered level.",
+ "neural":"prefix encoder with positive action-conditioned state-space decoder, early stopping on validation. Pretrain on training prefixes only."
+}
