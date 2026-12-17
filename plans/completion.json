@@ -1,0 +1,12 @@
+{
+ "scope":"Close missing action and personalization cells on fold zero only. Keep the archived simulator, original primary comparisons and matched random numbers.",
+ "protocol":"Evaluate the same forecast masks, four capabilities and 24-decision CEM for each extension. Repeat the fixed-anchor schedulers with the personalized twin.",
+ "models":["P4C-prefix","Chronos-2+action","Qwen3-8B+action","PatchTST-daily"],
+ "P4C":"Estimate the eight personal log parameters and slopes by penalized prefix likelihood. Shrink between-person terms towards the training population with ten pseudo-observations. Reuse the original validation-best global coefficients.",
+ "map_sha256":"db3036d9810740419a6a08cade898cfbdcfbd743f86ff2b1740f212ff4b6341a",
+ "bases":"Condition a positive state-space action decoder on frozen next-rate predictions. Qwen uses the last two task deciles, Chronos a masked daily grid. Learn task offsets and forecast loadings using training patients. Report separately from unadapted outputs.",
+ "validation":"Maximum 40 full-batch updates. Validate every five updates on mean one and five visit RMSE, patience three checks. No test selection.",
+ "patch":"24 daily bins, patch length four, mask and timing channels, encoder shared across task channels",
+ "comparison":"Present the upgraded nine and a separate bridge to the archived results. Pair bootstrap seed 1701, 1000 samples. Report all cells regardless of rank.",
+ "development":"Smoke on one authorized CPU host. Test interrupted vs uninterrupted jobs before dispatch. Model selection and noise seeds unchanged."
+}

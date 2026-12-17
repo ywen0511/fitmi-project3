@@ -1,0 +1,83 @@
+[
+  {
+    "seed": 1701,
+    "fold": 0,
+    "kind": "eval",
+    "twin": 7,
+    "model": "P4C-prefix",
+    "method": "CEM-MPC",
+    "checkpoint": false
+  },
+  {
+    "seed": 1701,
+    "fold": 0,
+    "kind": "eval",
+    "twin": 8,
+    "model": "Chronos-2+action",
+    "method": "CEM-MPC",
+    "checkpoint": false
+  },
+  {
+    "seed": 1701,
+    "fold": 0,
+    "kind": "eval",
+    "twin": 9,
+    "model": "Qwen3-8B+action",
+    "method": "CEM-MPC",
+    "checkpoint": false
+  },
+  {
+    "seed": 1701,
+    "fold": 0,
+    "kind": "eval",
+    "twin": 10,
+    "model": "PatchTST-daily",
+    "method": "CEM-MPC",
+    "checkpoint": false
+  },
+  {
+    "seed": 1701,
+    "fold": 0,
+    "kind": "eval",
+    "twin": 7,
+    "model": "P4C-prefix",
+    "method": "equal",
+    "checkpoint": false
+  },
+  {
+    "seed": 1701,
+    "fold": 0,
+    "kind": "eval",
+    "twin": 7,
+    "model": "P4C-prefix",
+    "method": "greedy",
+    "checkpoint": false
+  },
+  {
+    "seed": 1701,
+    "fold": 0,
+    "kind": "eval",
+    "twin": 7,
+    "model": "P4C-prefix",
+    "method": "masked-PPO",
+    "checkpoint": true
+  },
+  {
+    "seed": 1701,
+    "fold": 0,
+    "kind": "eval",
+    "twin": 7,
+    "model": "P4C-prefix",
+    "method": "recurrent-PPO",
+    "checkpoint": true
+  },
+  {
+    "seed": 1701,
+    "fold": 0,
+    "kind": "eval",
+    "twin": 7,
+    "model": "P4C-prefix",
+    "method": "frozen",
+    "checkpoint": false
+  }
+]

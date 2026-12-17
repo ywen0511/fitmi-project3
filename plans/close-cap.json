@@ -1,0 +1,38 @@
+[
+  {
+    "seed": 1701,
+    "fold": 0,
+    "kind": "cap",
+    "twin": 7,
+    "model": "P4C-prefix",
+    "method": "CEM-MPC",
+    "checkpoint": false
+  },
+  {
+    "seed": 1701,
+    "fold": 0,
+    "kind": "cap",
+    "twin": 8,
+    "model": "Chronos-2+action",
+    "method": "CEM-MPC",
+    "checkpoint": false
+  },
+  {
+    "seed": 1701,
+    "fold": 0,
+    "kind": "cap",
+    "twin": 9,
+    "model": "Qwen3-8B+action",
+    "method": "CEM-MPC",
+    "checkpoint": false
+  },
+  {
+    "seed": 1701,
+    "fold": 0,
+    "kind": "cap",
+    "twin": 10,
+    "model": "PatchTST-daily",
+    "method": "CEM-MPC",
+    "checkpoint": false
+  }
+]
