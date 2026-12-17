@@ -3,7 +3,7 @@ import json,os,time
 from pathlib import Path
 import numpy as np
 import torch
-from .grid import build,CFG,DIR,RUN,ROOT,sha
+from .grid import build,registered,CFG,DIR,RUN,ROOT,sha
 from .runtime import load,digest,dump
 from .rescore import check,score,agreement,corrected,expand
 from .milestone import restored,checker
@@ -130,7 +130,7 @@ def screen(key,s,j):
 
 def run(k):
     start=time.monotonic()
-    job=build()[k]
+    job=registered()[k]
     base=Path(os.environ['V2_ROOT'])/'records'
     r=json.loads((base/(k+'.json')).read_text())
     check((base/(k+'.verified')).exists(),'not restored')
@@ -140,7 +140,13 @@ def run(k):
     s=load(k,True)
     kind=job['kind']
     if kind=='milestone':result=milestone(s)
-    elif kind=='diagnostic':result=diagnostic(s)
+    elif kind=="nuts":
+        a=np.array(s["draws"])
+        check(a.shape==(1500,25) and np.isfinite(a).all(),"NUTS draws")
+        close(a[:,-1].sum(),s["metrics"]["divergences"],"divergences")
+        close(a[:,-3].mean(),s["metrics"]["acceptance"],"acceptance")
+        result=dict(samples=len(a))
+    elif kind=="diagnostic":result=diagnostic(s)
     elif kind=='screen':result=screen(k,s,job)
     elif kind=='reference':
         rows=s['rows']

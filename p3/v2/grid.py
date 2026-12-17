@@ -83,3 +83,12 @@ def plan():
         if not p.exists():p.write_text(json.dumps(obj,indent=2)+'\n')
         if json.loads(p.read_text())!=obj:raise ValueError('Changed lock '+name)
     print('Screen',len(build()),'expanded slots',len(expand([None]*5)))
+
+def registered():
+    jobs=build()
+    spec=json.loads((DIR/'diagnostic_extension.json').read_text())
+    for seed in spec['seeds']:
+        key='nuts-'+str(seed)
+        jobs[key]=dict(jobs['posterior'],id=key,stage=RUN+'-'+key,kind='nuts',dependencies=['posterior'],
+                       config=sha([jobs['posterior']['config'],spec]),seed=seed,settings=spec)
+    return jobs

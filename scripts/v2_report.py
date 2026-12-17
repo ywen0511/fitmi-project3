@@ -1,7 +1,7 @@
 """Generate public aggregate-only progress from records and authenticated restorations."""
 from pathlib import Path
 import os,json,collections,time,datetime
-from p3.v2.grid import ROOT,DIR,CFG,NAMES,RUN,build,expand
+from p3.v2.grid import ROOT,DIR,CFG,NAMES,RUN,registered,expand
 from p3.v2.runtime import load,digest
 from p3.v2.milestone import restored
 
@@ -12,7 +12,7 @@ link='https://github.com/ywen0511/fitmi-project3/releases/tag/results-'+RUN+'-'
 def read(p):return json.loads(p.read_text()) if p.exists() else {}
 def write(name,rows):(OUT/(name+'.md')).write_text('\n'.join(rows)+'\n')
 def report():
-    jobs=build()
+    jobs=registered()
     state={k:read(REC/(k+'.json')) for k in jobs}
     totals=collections.Counter()
     titles=['# Acceptance register','','Execution, integrity, implementation validity and benefit are independent. A dash means an assessment has not been made. Unassigned slots stay visible until the signed selection is available.','',
@@ -63,6 +63,6 @@ def report():
     write('SCREENING',screen+scores)
     status=(OUT/'STATUS.md').read_text().split('## Snapshot')[0].rstrip()
     date=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
-    write('STATUS',[status,'','## Snapshot on '+date,'',f"Of {len(jobs)} initial jobs, {totals['complete']} finished, {totals['restored']} passed encrypted restoration, {totals['running']} are running and {totals['paused']} are paused and {totals['planned']} are planned. {totals['failed']} currently have failed execution status. All {len(slots)} downstream slots remain pending. See [acceptance](ACCEPTANCE.md), [screening](SCREENING.md), [release and compute accounting](COMPUTE.md) and the [ledger](RUN_LEDGER.md)."])
+    write('STATUS',[status,'','## Snapshot on '+date,'',f"Of {len(jobs)} jobs including supplemental diagnostics, {totals['complete']} finished, {totals['restored']} passed encrypted restoration, {totals['running']} are running and {totals['paused']} are paused and {totals['planned']} are planned. {totals['failed']} currently have failed execution status. All {len(slots)} downstream slots remain pending. See [acceptance](ACCEPTANCE.md), [screening](SCREENING.md), [release and compute accounting](COMPUTE.md) and the [ledger](RUN_LEDGER.md)."])
     print(totals)
 if __name__=='__main__':report()

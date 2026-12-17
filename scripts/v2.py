@@ -1,7 +1,7 @@
 """V2 coordinator and compute entry point. Run from a committed revision."""
 import argparse,datetime,fcntl,json,os,shutil,signal,subprocess,sys,time,tempfile
 from pathlib import Path
-from p3.v2.grid import CFG,ROOT,DIR,RUN,plan
+from p3.v2.grid import CFG,ROOT,DIR,RUN,plan,registered
 from p3.v2.runtime import dump
 from p3.v2.devices import free
 from p3.recovery import digest
@@ -13,7 +13,7 @@ from seal import cipher
 
 BASE=Path(os.environ['V2_ROOT'])
 REC=BASE/'records'
-JOBS=json.loads((DIR/'cells.json').read_text())
+JOBS=registered()
 HEAD=run('git','rev-parse','HEAD')
 END=datetime.datetime.fromisoformat(CFG['cutoff']).timestamp()
 PYTHON=sys.executable
@@ -71,7 +71,7 @@ def verify(k):
 
 def publish(keys,watch):
     cipher()
-    ticket=lock('publisher')
+    ticket=lock("publisher-extension" if all(JOBS[k]["kind"]=="nuts" for k in keys) else "publisher")
     pending={}
     while True:
         for k in keys:
