@@ -1,6 +1,6 @@
-# V1 progress at 2026-12-17 07:49 UTC
+# V1 progress at 2026-12-17 08:49 UTC
 
-250 of 250 cells finished computation. 131 have downloaded, decrypted and reloaded result packages. 119 finished cells await delivery verification. Recorded GPU time for completed cells totals 0.162 hours.
+250 of 250 cells finished computation. 201 have downloaded, decrypted and reloaded result packages. 49 finished cells await delivery verification. Recorded GPU time for completed cells totals 0.162 hours.
 
 | Family | Expected | Planned | Running | Paused | Failed | Blocked | Computed | Verified | Rechecked |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -10,19 +10,19 @@
 | select | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1 |
 | environment | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1 |
 | native | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 2 | 2 |
-| fit | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 13 | 13 |
-| forecast | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 13 | 12 |
-| explain | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 13 | 13 |
-| intervene | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 12 | 12 |
-| learn | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 12 | 12 |
-| diverse | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 12 | 12 |
-| cem | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 12 | 12 |
+| fit | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 22 | 22 |
+| forecast | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 22 | 21 |
+| explain | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 21 | 21 |
+| intervene | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 21 | 21 |
+| learn | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 21 | 21 |
+| diverse | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 21 | 21 |
+| cem | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 21 | 21 |
 | tune | 12 | 0 | 0 | 0 | 0 | 0 | 12 | 12 | 12 |
-| policy | 19 | 0 | 0 | 0 | 0 | 0 | 19 | 11 | 11 |
-| ppo | 12 | 0 | 0 | 0 | 0 | 0 | 12 | 4 | 4 |
+| policy | 19 | 0 | 0 | 0 | 0 | 0 | 19 | 15 | 15 |
+| ppo | 12 | 0 | 0 | 0 | 0 | 0 | 12 | 8 | 8 |
 | control | 6 | 0 | 0 | 0 | 0 | 0 | 6 | 6 | 6 |
 | analysis | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 1 |
-| Total | 250 | 0 | 0 | 0 | 0 | 0 | 250 | 131 | 130 |
+| Total | 250 | 0 | 0 | 0 | 0 | 0 | 250 | 201 | 200 |
 
 Verification here includes source identity, checksums, decryption, checkpoint reload and recovery round trip. Scientific replay and final acceptance are assessed separately. The study remains open until all mandatory checks pass. See [operating instructions](RUNBOOK.md) and [aggregate results](RESULTS.md).
 
@@ -159,3 +159,73 @@ Verification here includes source identity, checksums, decryption, checkpoint re
 - [fit-gru-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-fit-gru-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-fit-gru-1702-dc4702a863ebd716)
 - [forecast-gru-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-forecast-gru-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-forecast-gru-1702-47bfdd197e211c33)
 - [explain-gru-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-explain-gru-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-explain-gru-1702-cba7a06fdfba02ce)
+- [intervene-gru-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-intervene-gru-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-intervene-gru-1702-b2426b74ad689d77)
+- [learn-gru-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-learn-gru-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-learn-gru-1702-de042cbf759856bc)
+- [diverse-gru-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-diverse-gru-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-diverse-gru-1702-40279c9a4117245e)
+- [cem-gru-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-cem-gru-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-cem-gru-1702-3b2747f379ec9f4e)
+- [fit-transformer-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-fit-transformer-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-fit-transformer-1702-9d57e1d3b4dad8ac)
+- [forecast-transformer-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-forecast-transformer-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-forecast-transformer-1702-edbaee4709288d61)
+- [explain-transformer-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-explain-transformer-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-explain-transformer-1702-a77323eb89565cd2)
+- [intervene-transformer-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-intervene-transformer-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-intervene-transformer-1702-7100915aafea71e1)
+- [learn-transformer-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-learn-transformer-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-learn-transformer-1702-a9823a8aaf587528)
+- [diverse-transformer-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-diverse-transformer-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-diverse-transformer-1702-ec74545df5f0daad)
+- [cem-transformer-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-cem-transformer-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-cem-transformer-1702-162c4f69a75aba4a)
+- [fit-mamba3-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-fit-mamba3-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-fit-mamba3-1702-0ba8dd0266c70e12)
+- [forecast-mamba3-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-forecast-mamba3-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-forecast-mamba3-1702-58319efc3211d8fc)
+- [explain-mamba3-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-explain-mamba3-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-explain-mamba3-1702-0778397fd977d835)
+- [intervene-mamba3-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-intervene-mamba3-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-intervene-mamba3-1702-8625d1c72a105a0b)
+- [learn-mamba3-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-learn-mamba3-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-learn-mamba3-1702-0202c588feb62c40)
+- [diverse-mamba3-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-diverse-mamba3-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-diverse-mamba3-1702-fc92cce295b90ca4)
+- [cem-mamba3-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-cem-mamba3-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-cem-mamba3-1702-82c7eeffada22723)
+- [fit-patchtst-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-fit-patchtst-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-fit-patchtst-1702-4c9d51c94225afc7)
+- [forecast-patchtst-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-forecast-patchtst-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-forecast-patchtst-1702-c84767f1e5e6eb0e)
+- [explain-patchtst-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-explain-patchtst-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-explain-patchtst-1702-97994e8699f149c1)
+- [intervene-patchtst-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-intervene-patchtst-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-intervene-patchtst-1702-8a397a7356c9f4de)
+- [learn-patchtst-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-learn-patchtst-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-learn-patchtst-1702-92875a01de55189a)
+- [diverse-patchtst-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-diverse-patchtst-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-diverse-patchtst-1702-d3c58e636421a07d)
+- [cem-patchtst-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-cem-patchtst-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-cem-patchtst-1702-259408665f872c50)
+- [fit-chronos-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-fit-chronos-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-fit-chronos-1702-ffcdf568ae36a826)
+- [forecast-chronos-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-forecast-chronos-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-forecast-chronos-1702-4434239efaa0382b)
+- [explain-chronos-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-explain-chronos-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-explain-chronos-1702-8e0ae4ac41619a67)
+- [intervene-chronos-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-intervene-chronos-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-intervene-chronos-1702-81b12eb64dd14d0b)
+- [learn-chronos-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-learn-chronos-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-learn-chronos-1702-c5c88d66ab1ca457)
+- [diverse-chronos-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-diverse-chronos-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-diverse-chronos-1702-1599a3bb5622c01f)
+- [cem-chronos-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-cem-chronos-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-cem-chronos-1702-57a7fe69685ba5ba)
+- [fit-qwen-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-fit-qwen-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-fit-qwen-1702-0c59003feab5eb28)
+- [forecast-qwen-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-forecast-qwen-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-forecast-qwen-1702-94ddaaf22d8430ab)
+- [explain-qwen-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-explain-qwen-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-explain-qwen-1702-76a7a5aa6addde2d)
+- [intervene-qwen-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-intervene-qwen-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-intervene-qwen-1702-3e2b0c3489b0df0e)
+- [learn-qwen-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-learn-qwen-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-learn-qwen-1702-9d249d6d5a488dae)
+- [diverse-qwen-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-diverse-qwen-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-diverse-qwen-1702-c52d660d8c928909)
+- [cem-qwen-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-cem-qwen-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-cem-qwen-1702-ddeca0e3ffbbb213)
+- [train-policy-ppo-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-train-policy-ppo-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-train-policy-ppo-1702-155599a521ba20d9)
+- [policy-ppo-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-policy-ppo-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-policy-ppo-1702-c60afc9574b199ea)
+- [train-policy-rppo-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-train-policy-rppo-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-train-policy-rppo-1702-2b3cd4a29586a9a2)
+- [policy-rppo-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-policy-rppo-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-policy-rppo-1702-c1b2f0a60088d6ca)
+- [train-library-ppo-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-train-library-ppo-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-train-library-ppo-1702-d47df1f2db7bdd73)
+- [library-ppo-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-library-ppo-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-library-ppo-1702-8cdc284748e9f667)
+- [train-library-rppo-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-train-library-rppo-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-train-library-rppo-1702-d7b206138c851433)
+- [library-rppo-1702](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-library-rppo-1702) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-library-rppo-1702-3670db490b9f6aaf)
+- [fit-p4c-1703](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-fit-p4c-1703) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-fit-p4c-1703-9ce1e919faae7513)
+- [forecast-p4c-1703](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-forecast-p4c-1703) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-forecast-p4c-1703-60043244428b836c)
+- [explain-p4c-1703](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-explain-p4c-1703) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-explain-p4c-1703-421e7e4be64bb6d2)
+- [intervene-p4c-1703](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-intervene-p4c-1703) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-intervene-p4c-1703-e9b9f21505a7e5ce)
+- [learn-p4c-1703](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-learn-p4c-1703) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-learn-p4c-1703-3ae929cd8b78e6b5)
+- [diverse-p4c-1703](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-diverse-p4c-1703) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-diverse-p4c-1703-cf5d9cd5ce4f6216)
+- [cem-p4c-1703](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-cem-p4c-1703) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-cem-p4c-1703-ad7bf30240cf381e)
+- [fit-p40-1703](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-fit-p40-1703) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-fit-p40-1703-16937220ea9a1f2e)
+- [forecast-p40-1703](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-forecast-p40-1703) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-forecast-p40-1703-728e21e0f44ef14c)
+- [explain-p40-1703](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-explain-p40-1703) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-explain-p40-1703-f54ff752bd4eb49a)
+- [intervene-p40-1703](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-intervene-p40-1703) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-intervene-p40-1703-561ad5832f22c27a)
+- [learn-p40-1703](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-learn-p40-1703) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-learn-p40-1703-5e16d1400a64e052)
+- [diverse-p40-1703](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-diverse-p40-1703) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-diverse-p40-1703-8c37d787246bc07f)
+- [cem-p40-1703](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-cem-p40-1703) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-cem-p40-1703-7ba54f02d941d3db)
+- [fit-p4d-1703](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-fit-p4d-1703) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-fit-p4d-1703-f539d63647650fc1)
+- [forecast-p4d-1703](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-forecast-p4d-1703) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-forecast-p4d-1703-268dbe6ad521e97f)
+- [explain-p4d-1703](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-explain-p4d-1703) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-explain-p4d-1703-8e8df7c16f99efa0)
+- [intervene-p4d-1703](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-intervene-p4d-1703) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-intervene-p4d-1703-bdf8b2d85298d32d)
+- [learn-p4d-1703](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-learn-p4d-1703) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-learn-p4d-1703-e36b79a00e1bf647)
+- [diverse-p4d-1703](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-diverse-p4d-1703) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-diverse-p4d-1703-aaa5040f4b2db5c0)
+- [cem-p4d-1703](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-cem-p4d-1703) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-cem-p4d-1703-347d8912626ee641)
+- [fit-gru-1703](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-fit-gru-1703) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-fit-gru-1703-9f5320ce93648f13)
+- [forecast-gru-1703](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v1-20261217a-r1-forecast-gru-1703) and [recovery](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v1-20261217a-r1-forecast-gru-1703-b4e5964da954a64d)
