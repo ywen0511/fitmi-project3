@@ -1,8 +1,22 @@
-# FitMi Project 3 V2 | Which patient models improve decisions?
+# FitMi Project 3 V2.1 | Which patient models improve decisions?
 
 **Execute this assignment from the repository alone.** Implement, run, monitor, resume, analyze and deliver the experiments below. This file supersedes the V0 and V1 instructions on `codex/project3-v2`. Preserve all previous branches, experiments, tags and assets. Use English for code, reports and logs. Begin with the audit and the broad screen. Do not stop after producing a plan.
 
 **Primary question.** Across models given the same observations and planning budget, does better forecasting predict higher retained simulated gain? Separately test whether newly observed patient responses improve the next decision and the final outcome. Report prediction, four capabilities and scheduling separately. A null or unfavorable result is a valid result.
+
+## Binding acceptance rules for V2.1
+
+These rules take priority over timing targets and older checklists. V2.1 uses the same V2 branch. Record the assignment commit and the SHA-256 of this file before dispatch. If a run already exists, inspect it without disturbing active workers. Mark pre-amendment evidence separately and rerun affected cells under a new revision. Never change a live checkout. A deadline produces a partial handoff, never a waiver.
+
+**End to end means a functioning closed loop.** On the production path a patient model consumes the revealed history, predicts outcomes for competing feasible plans, executes a selected week against the independent patient environment, assimilates the resulting noisy measurements and replans. Both the model state and the relative value of future choices must be capable of responding to new evidence. A demonstration on a toy network, a changed scalar prediction, a completed job or a changed random seed is insufficient. Jointly training the scheduler and twin is a separate research question.
+
+**First milestone before large dispatch.** Use only development patients. Implement a vertical slice for personalized P4C and one genuinely recurrent neural rival, with a separate development environment. Run all 24 decisions, washout and the final assessment. Restore both checkpoints in fresh processes and replay the same decisions. Test the V1 cancellation failure, an exactly responsive positive fixture and a no-effect null through the production planner. Require a known choice reversal in the positive fixture and unchanged relative values in the null. Verify that a deliberate return to the V1 additive shortcut fails. Publish a sanitized gate report with code revision, fit hashes and failure counts. Continue unrelated baseline work while fixing failures. Do not launch the full scheduling sweep until this milestone passes.
+
+**Three separate decisions.** Maintain one row per locked cell in `reports/v2/ACCEPTANCE.md`. Distinguish execution and artifact integrity, scientific validity of the implementation, and evidence of benefit. An honest negative or null effect can be valid science. A disconnected model, missing control or uninterpretable training run cannot earn adaptive acceptance. A model that fails the feedback check keeps its forecast and control results. Report it as nonresponsive or inconclusive and retain the failed run. Do not tune real patient outcomes to force a change.
+
+Before fitting any V2 model, pin the complete screening grid and a deterministic expansion rule for both folds, seeds, finalists, environments, controls, ablations and replications. After panel selection, generate and commit the expanded grid before test access. Enumerate every screened candidate and every empty finalist slot with reasons. Validate exact sets of cell IDs, patient masks, replicate keys, weekly decisions and seeds. A missing, duplicated, unsupported, skipped or budget-limited mandatory experiment means partial delivery. Prespecified exclusions supported by completed diagnostic evidence are valid exclusions. Unknown validators, stale hashes, empty arrays, nonfinite metrics and missing evidence must exit nonzero. Never convert failed validation to a success receipt. Publish partial results even when acceptance fails.
+
+Run all tuning strictly inside its authorized split. Fold 1 is also fold 0's validation pool. Lock both folds' V2 model and policy selections before releasing either fold's final test outcomes. Each fold's training process must be blind to the other fold's scores. Do not reuse another fold's learned weights or normalization. Keep holdout failures and any repairs in separate lineages.
 
 ## 1. Start safely and isolate V2
 
@@ -98,6 +112,90 @@ Train each neural family to predict multi-step conditional outcomes and evolve i
 - For P4C use the reference heteroscedastic OU likelihood, task and patient effects, free hierarchical scales, practice/time slopes and training-only between-person priors. Keep `b + x + D*u**0.3`, the `kappa*sqrt(u)` increment and exponential decay. The 2.073 normalized-dose limit controls extrapolation only. Use neutral initialization and multiple inference starts. Check scale and slope uncertainty on a manageable training subset against a posterior reference. Enforce predeclared convergence checks before promotion. Update the joint patient belief after each week's observations, including identifiable slopes. Avoid double-counting prefixes. Compare with frozen and state-only updates.
 - Build a blinded test suite on development data before selection. Inject high versus low observed responses at fixed history, clocks, prior actions, candidate set and random streams. Track posterior/hidden-state change, centered plan scores, ranking, chosen minutes and subsequent gain. Include synthetic cases where the preferred plan should reverse, an action-insensitive null case, and observed histories within training support. Verify unchanged earlier decisions when only unseen data or evaluator-private state changes. Reject structural cancellation and leakage. Real patients need not change allocation when the same plan remains optimal. Never optimize an arbitrary switch rate.
 - Use the same predetermined planning candidates and a high-precision numerical reference to distinguish real responsiveness from floating-point ties. Publish effect-size distributions and exact failure counts. Withhold claims of adaptive value until updated versus frozen decisions improve paired outcomes. Record negative findings.
+
+### Evidence required from the actual implementation
+
+- **Neural transitions.** For every action-capable finalist, trace the exact modules called when processing a measurement, a no-observation rest and two counterfactual actions at early, middle and late weeks. Save input, state, plan and output hashes, plus replayable private tensors. Show how a new observation changes a future action contrast. Verify gradient flow from a multi-step training loss and parameter change across an optimizer step in the claimed trainable modules. For frozen or nondifferentiable components use matched intervention and removal tests. Log context lengths, truncation, effective state dimension, depth, trainable and frozen parameter counts, task coverage, and targets before and after row 48. Never use one shared simulator with six rebranded initializers as independent learned transitions.
+- **Named architectures.** Record the upstream revision, configuration, tensor shapes and parameter mapping. Compare a custom implementation against independent reference outputs on a fixed masked sequence and an update step, including a long gap. A second expression of the same homemade recurrence cannot establish upstream equivalence. Keep an unverified approximation under its own name and mark the registered candidate unresolved. Small models are allowed with comparison to a larger configuration and learning curves. GPU minutes are never a performance target.
+- **Foundations.** For each promoted Qwen and Chronos fit, show fresh post-prefix backbone calls or equivalent incremental computation on new observations. Log calls, time, cache identity and invalidations. Show that candidate action and timing enter the learned temporal response, and that removing or permuting the backbone representation changes relative values on an informative fixture. Compare full and ablated held-out errors and gains with uncertainty. A frozen vector table plus a generic GRU is a control only. Identify the precise adapter training target and distinguish an adapted twin from a directly fine-tuned backbone.
+- **Personalization.** For P4C, save weekly posterior summaries and compare sequential updating with a from-scratch same-prefix reference on selected weeks. Check both personal slopes, scale uncertainty and double counting. Check convergence per seed and fold against locked thresholds. A finite covariance or a one-parameter check alone cannot pass. Include state-only, frozen and population controls under matched seeds. For each family report separately the zero-history task stratum and the effect of withholding other-task history.
+- **PPO.** Count fresh data-collection rounds, distinct weekly decisions and optimizer steps separately. Resolve training/evaluation parity failures before algorithm comparisons. Verify reward reconstruction, identical masks and training-minute accounting from saved actions. For each policy show the distributions of spent minutes and zero weeks by decoding mode, plus the fraction choosing one identical weekly template. A deterministic policy that collapses or remains worse than random needs a matched sampled-policy diagnostic and a validation-only investigation of action priors and credit assignment. Preserve the original result. A minimum step count alone cannot establish convergence.
+- **Independent verification.** Build a verifier before full dispatch. It must load the restored artifacts without training caches, use separate scoring code and rerun the actual planner without trusting an agent-written status or stored contrasts. Reconstruct each capability from individual records and recompute unrestricted and restricted-policy results. For each fold, seed, twin and policy, replay a prespecified sample spanning multiple patients and replicates from baseline through day 182. Include mutation tests that replace a model by a constant, bypass a backbone, drop a cell, duplicate a patient, alter a seed, bypass an online update and falsify a stored score. Each mutation must be rejected for the intended reason. Publish per-test counts, exceptions, commands and links to encrypted evidence. Report accelerator telemetry alongside separately timed CPU preprocessing, caches, inference, policy training, simulation, verification and uploads. If telemetry is unavailable, mark accelerator consumption unverified.
+
+### Executable cancellation check
+
+The Python block below has SHA-256 `8a17684f8c441b7db110076065f26747369e55291ec4b224b3305fdd7cdfacb5` with LF endings and one final newline. Install and test it before fitting. Run it automatically from both the production launcher and the independent restore command. Keep the reference copy at the assignment revision. Never change thresholds or traces in response to a failure. If a model genuinely does not respond, report that finding. A research result may be negative even when execution and integrity checks succeed.
+
+Use this check before promotion and again on every restored adaptive finalist, fold and seed. Run it on a separate prespecified development or validation probe set for that fit. Use training-only diagnostic probes during inner selection. Do not fit to the probes. Evaluate the independent environment with its own matched plan-response test, including a known heterogeneous control. If the environment makes every patient's best plan identical or its response is independent of all new information, flag the limits on personalization and run the alternate environment before claiming adaptive value.
+
+1. Lock probe definitions and the sampling rule before inspecting outcomes. Cover all eligible validation A patients at weeks 2, 12 and 22 plus cold starts and observed histories within training support. For the non-A development panel use its own eligible patients. Include less and more favorable plausible observations within training support. Log the reason for every unavailable probe. Use identical randomized first-round CEM plans in identical order, the same 64 feasible candidates including equal, and identical exogenous streams across the two branches. Clone the same pre-update state. Change only a newly observed response. The intervention must reach the actual production update and planning functions.
+2. Store the ordered probe IDs as a JSON array of lowercase SHA-256 digests of canonical probe definitions including candidate order, history, week and random keys. Lock its digest separately. Trace one JSON object per probe with `probe`, `checkpoint` (SHA-256 of the restored fit file), and eight arrays of 64 unrounded, finite objective values in common score units. Use `low` and `high` after ordinary updates, `replay_low` and `replay_high` from clean repeats, `frozen_low` and `frozen_high` with the new measurement withheld, and `private_low` and `private_high` after perturbing evaluator-only inputs and unseen outcomes while retaining the corresponding public history. Never pass the probe labels to the model. Also record selected actions for both complete planning rounds separately.
+3. Copy the following Python block verbatim into `scripts/v2_feedback_gate.py` during implementation. Pin its hash in the protocol, run it on encrypted evidence restored to restricted storage and invoke it from the acceptance verifier. Use `"$UCB_PYTHON" scripts/v2_feedback_gate.py "$PROBE_IDS" "$TRACE" "$RESTORED_FIT"`. Check the input digests against the independently locked manifest first. Any failure blocks the adaptive label for that fit. Test this exact check with a common offset, a missing record, a swapped checkpoint and a genuinely responsive pair.
+4. The statistic is the range across plans of the high-minus-low score shift. It equals the largest absolute change in any pairwise plan contrast. Zero means that feedback could not affect this candidate ordering through relative values. A nonzero span only rules out complete cancellation on the tested probes. It cannot certify accurate decisions, genuine module use or clinical benefit. Separately summarize all probes, rank changes, first-week action changes, signal versus numerical noise, frozen versus updated outcomes, and differences from the universal plan. Require behavioral replay and the independent tests above before accepting any scientific claim.
+
+```python
+"""Mechanical check of paired planner scores. Run separately per restored fit."""
+import hashlib
+import json
+import math
+import sys
+from pathlib import Path
+
+def require(ok, message):
+    if not ok:
+        raise SystemExit("REJECT: " + message)
+
+def sha(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1048576), b""):
+            h.update(block)
+    return h.hexdigest()
+
+def digest(x):
+    return isinstance(x, str) and len(x) == 64 and all(c in "0123456789abcdef" for c in x)
+
+def verify(expected, rows, checkpoint):
+    require(isinstance(expected, list) and len(expected) >= 2, "missing locked probes")
+    require(all(map(digest, expected)) and len(set(expected)) == len(expected), "invalid probe IDs")
+    require(digest(checkpoint), "invalid checkpoint")
+    seen = set()
+    effects = []
+    for row in rows:
+        key = row["probe"]
+        require(key in expected and key not in seen, "unexpected or duplicate probe")
+        seen.add(key)
+        require(row["checkpoint"] == checkpoint, "wrong fitted model")
+        def scores(name):
+            v = row[name]
+            require(isinstance(v, list) and len(v) == 64, "expected 64 first-round plans")
+            require(all(type(x) in (int, float) and math.isfinite(x) for x in v), "invalid score")
+            return v
+        low, high = scores("low"), scores("high")
+        def distance(a, b):
+            return max(abs(x-y) for x, y in zip(a, b))
+        noise = max(distance(low, scores("replay_low")), distance(high, scores("replay_high")))
+        tol = 1e-7 + 1e-6 * max(1., max(map(abs, low + high)))
+        require(noise <= tol, "non-reproducible scores")
+        require(distance(scores("frozen_low"), scores("frozen_high")) <= tol, "frozen control changed")
+        for name, ref in (("private_low", low), ("private_high", high)):
+            require(distance(ref, scores(name)) <= tol, "private or future inputs changed scores")
+        delta = [x-y for x, y in zip(high, low)]
+        span = max(delta) - min(delta)
+        require(math.isfinite(span), "overflow")
+        effects.append((span, span > 10 * tol))
+    require(seen == set(expected), "incomplete probe coverage")
+    hits = sum(flag for _, flag in effects)
+    print(json.dumps({"probes": len(seen), "responsive": hits, "max_span": max(v for v, _ in effects)}))
+    require(hits > 0, "no detectable change in relative plan values")
+
+if __name__ == "__main__":
+    _, manifest, trace, model = sys.argv
+    with open(trace, encoding="utf8") as f:
+        verify(json.loads(Path(manifest).read_text()), (json.loads(line) for line in f), sha(model))
+```
+
+The mechanical check above rejects complete cancellation. It is a necessary condition only. Also run a paired end-to-end fork on the production code for every finalist after restoration. From the same pre-observation checkpoint, deliver each response, execute both rounds of CEM and the chosen week, then continue through retention with paired hidden patients and innovations. Trace exactly which action was actually executed. Compare ordinary, no-update and shuffled-feedback branches. Require identical outputs on identical inputs, the expected positive-control reversal and no hidden-state access. Report the distribution of effects over all patients, weeks and seeds. One responsive probe alone cannot support a general claim. If real feedback never changes the executed action, label the observed policy behaviorally unchanged even when relative scores moved.
 
 ## 5. Lock patients, evaluation and controls
 
