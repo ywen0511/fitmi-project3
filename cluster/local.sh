@@ -14,6 +14,10 @@ backup(){
   flock "$(git rev-parse --git-common-dir)/mirror.lock" rsync -a --exclude='.writing-*' runs/ "$(git rev-parse --git-common-dir)/private/"
 }
 trap backup EXIT
+git rev-parse HEAD >"runs/$stage/source.sha"
+(while :; do sleep 15; if [[ -d runs/recovery-store ]]; then bash cluster/queue-local.sh "$stage" active >>"runs/$stage/retry.log" 2>&1 || true; fi; sleep 285; done) 8>&- &
+watcher=$!
+trap 'kill "$watcher" 2>/dev/null || true; backup' EXIT
 for i in "$@"; do
   test "$(date -u +%s)" -lt "$(date -ud '2026-12-20 04:20' +%s)"
   "$UCB_PYTHON" scripts/storage.py
@@ -23,3 +27,4 @@ for i in "$@"; do
 done
 "$UCB_PYTHON" scripts/finish.py "$stage"
 "$UCB_PYTHON" scripts/restore.py "runs/$stage/upload" "runs/$stage/restored"
+bash cluster/queue-local.sh "$stage" 8>&-
