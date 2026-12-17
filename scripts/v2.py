@@ -72,7 +72,7 @@ def verify(k):
 
 def publish(keys,watch):
     cipher()
-    ticket=lock("publisher-parts" if all(JOBS[k]["kind"]=="partition" for k in keys) else "publisher-extension" if all(JOBS[k]["kind"]=="nuts" for k in keys) else "publisher")
+    ticket=lock("publisher-fold" if all(JOBS[k]["kind"]=="fold" for k in keys) else "publisher-parts" if all(JOBS[k]["kind"]=="partition" for k in keys) else "publisher-extension" if all(JOBS[k]["kind"]=="nuts" for k in keys) else "publisher")
     pending={}
     while True:
         for k in keys:
@@ -115,6 +115,13 @@ def status(keys):
 def execute(k,gpu):
     ticket=lock(k)
     job=JOBS[k]
+    if job['kind'] in ('selection','fold'):
+        from p3.v2.selection import receipt
+        if job['kind']=='selection':
+            for name,dep in JOBS.items():
+                if dep['kind'] not in ('selection','nuts','fold') and name!='posterior':receipt(name)
+        else:
+            for name in job['dependencies']:receipt(name)
     if job["kind"]=="fold":
         from p3.v2.folds import authorize
         authorize(job)

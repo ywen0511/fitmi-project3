@@ -48,3 +48,35 @@ For each subsequent screen job the coordinator publishes and restores the encryp
 ```
 
 The [verification report](VERIFICATION.md) lists the independent development drills. The additional diagnostic command is `"$UCB_PYTHON" scripts/v2_diagnostics.py` after all four independent chains have been restored and verified.
+
+## Selection and fold boundaries
+
+The offline queue checks numerical replay evidence before selection, uses the pinned compute snapshot and waits without acquiring CUDA resources. It exits on unresolved worker failures. An active invocation owns an exclusive queue lock. After the panel comparison and its seven partition checks, the coordinator must restore the resulting selection and the compute host must verify it before expansion.
+
+```bash
+"$UCB_PYTHON" scripts/v2_queue.py selection
+```
+
+Generate the manifest in the coordinator checkout from verified selection evidence, review it, commit the exact file and deploy the immutable snapshot.
+
+```bash
+"$UCB_PYTHON" scripts/v2_lock.py expand
+```
+
+Only the committed expansion can supply jobs for the development queue. Run it on the approved compute host. The coordinator's fold publisher monitors the registered fold IDs.
+
+```bash
+"$UCB_PYTHON" scripts/v2_queue.py development
+```
+
+The coordinator checks both folds' development receipts and checkpoints before generating the paired lock. Commit and deploy that file before invoking the holdout queue on the compute host.
+
+```bash
+"$UCB_PYTHON" scripts/v2_lock.py paired
+```
+
+```bash
+"$UCB_PYTHON" scripts/v2_queue.py holdout
+```
+
+The fold commands describe the remaining workflow. Only evidence in the acceptance register counts toward completion.

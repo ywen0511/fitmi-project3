@@ -6,10 +6,15 @@ from .grid import CFG
 class Child:
     def __init__(self,parent,key,m,seed):
         self.parent=parent
-        self.s=parent.s.setdefault(key,{})
+        self.key=key
+        parent.s.setdefault(key,{})
         self.job=dict(parent.job,model=m)
         self.seed=seed
         self.device=parent.device
+    @property
+    def s(self):return self.parent.s[self.key]
+    @s.setter
+    def s(self,data):self.parent.s[self.key]=data
     def cuda(self):
         self.parent.cuda()
         self.device=self.parent.device
