@@ -31,3 +31,20 @@ Only the coordinator runs the single publication process. It encrypts recovery a
 ```
 
 The original commands for reference comparisons use scripts/v2_arch.py, scripts/v2_structured.py, scripts/v2_continuous.py and scripts/v2_selective.py with argument 9 or 15 for the latter. Run the latter on the approved compute host with the availability guard enabled. See [compute accounting](COMPUTE.md) for encrypted release links.
+
+## Patient-partition transition
+
+The original fixed-18 worker acknowledged the checkpoint request and exited at a day boundary. The coordinator verifies its encrypted recovery release first. In the committed compute snapshot, use the following once to retain the original attempt record, continue the partial patient, verify all partitions and reassemble the complete comparison. The command expects the six other partition workers to have been dispatched individually. The restricted compute configuration must be active. Use the device mask inherited from the scheduler and the original UUID allowlist.
+
+```bash
+"$UCB_PYTHON" scripts/v2_continue_panel.py
+```
+
+For each subsequent screen job the coordinator publishes and restores the encrypted export. Numerical replay runs in fresh compute processes with no keys or credentials. Run the guarded verification command for the exact cell after restoration. An existing restored directory permits offline replay.
+
+```bash
+"$UCB_PYTHON" scripts/v2.py verify "$CELL"
+"$UCB_PYTHON" scripts/v2_report.py
+```
+
+The [verification report](VERIFICATION.md) lists the independent development drills. The additional diagnostic command is `"$UCB_PYTHON" scripts/v2_diagnostics.py` after all four independent chains have been restored and verified.

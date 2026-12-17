@@ -17,3 +17,17 @@ Run `"$UCB_PYTHON" scripts/v2_mutations.py` in the restricted environment. It re
 ## Primary posterior failure
 
 The independent command `"$UCB_PYTHON" scripts/v2.py verify posterior` exited nonzero after authenticated restoration. The recomputed bulk ESS and R-hat vectors match the saved vectors. Eight of 22 tail ESS entries are undefined. Some split chains have no observations in a tail. The minimum finite bulk ESS is 7.30 and the largest R-hat is 1.607. The primary fit fails the convergence thresholds and has no numerical success receipt. Treat the primary variational uncertainty estimates as unsupported. The [original posterior evidence](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-posterior) remains intact. The four additional dense-mass chains are a separate diagnostic with a different sampler.
+
+## Development integration checks
+
+The following drills use development histories only. They do not contribute evaluation patients, optimizer steps or uncertainty estimates to the final comparison.
+
+| Command after the shared interpreter | Passed | Scope |
+|---|---:|---|
+| `scripts/v2_fold_drill.py` | 1/1 | Interrupt the GRU at day 84, load the serialized state and compare every saved value through day 182 with uninterrupted execution |
+| `scripts/v2_fork_drill.py` | 1/1 | Replay the same high or low input from a common week-2 history, verify identical repeated paths and withheld decisions, and execute both shuffled branches |
+| `scripts/v2_policy_drill.py` | 6/6 | Reproduce transitions and rewards on fixed actions and update feed-forward and recurrent policies in three action spaces |
+| `scripts/v2_baseline_drill.py` | 12/12 | Execute equal, random, greedy and CEM schedules on free, eight-plan and matched-spend spaces and replay each gain |
+| `scripts/v2_capability_drill.py` | 8/8 | Run the four capability implementations on two development patients each for P4C and GRU, validate serialization and reload in restricted mode |
+
+All these drills passed without unexpected exceptions. The policy drills test implementation paths only. No policy met its training minimum through these checks.
