@@ -55,13 +55,14 @@ def branch(base,w,keys,plans,rates,name):
                                       second=logs[1]['values']))
 
 @torch.no_grad()
-def probes(twin,d,key,save,poll):
-    ids,locked=lock(d)
-    assert locked==json.loads((DIR/'development.lock').read_text())[d.role]
+def probes(twin,d,key,save,poll,people_mask=None,seed=1701,expected=None):
+    ids,locked=lock(d,people_mask,seed)
+    if expected is None:expected=json.loads((DIR/'development.lock').read_text())[d.role]
+    if locked!=expected:raise ValueError('probe digest mismatch')
     file=restored(key);fit=digest(file)
     rates=support(d)
     blocks=save.setdefault('blocks',[])
-    for j,(w,k,people,keys,x,labels) in enumerate(groups(d)):
+    for j,(w,k,people,keys,x,labels) in enumerate(groups(d,people_mask,seed)):
         if j<len(blocks):continue
         t=history(twin,people,k,w,rates)
         rows=[dict(probe=id,checkpoint=fit) for id in labels]

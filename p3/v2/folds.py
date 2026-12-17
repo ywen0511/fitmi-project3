@@ -54,6 +54,9 @@ def jobs_for(grid,base):
         if stage=='analysis':
             deps=[k for k,v in grid.items() if v['fold']==fold and v['stage']!='analysis' and not v['exclusion']]
         gpu=(m in NEURAL) if fit or diagnostic else (stage!='analysis')
+        if diagnostic and r.get('slot')==0:
+            gpu=True
+            deps.append(f'f{fold}-world-alternate')
         out[key]=dict(base,id=key,stage=RUN+'-'+key,kind='fold',seed=seed,model=m or 0,
                        dependencies=deps,settings=r,gpu=gpu,access=access,config=sha([base['config'],r]),
                        status='excluded' if r['exclusion'] else 'planned')
@@ -68,6 +71,8 @@ def authorize(job):
     receipt('milestone')
     if job['access']=='holdout':
         lock=json.loads((DIR/'paired.lock').read_text())
+        import subprocess
+        check(json.loads(subprocess.check_output(['git','show','HEAD:plans/v2/paired.lock']))==lock,'uncommitted test barrier')
         check(lock['manifest']==sha(specs) and set(lock['folds'])=={'0','1'},'dual lock')
         from .milestone import restored
         jobs=jobs_for(specs,dict(config=''))
