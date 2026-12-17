@@ -16,6 +16,7 @@ for key,j in jobs.items():
     c=counts.setdefault(j['kind'],Counter())
     c[state]+=1
     c['expected']+=1
+    if (base/"records-r1"/(key+".replayed")).exists():c["replayed"]+=1
     if state=='complete':
         src=base/'revisions'/details['commit']/'runs'/j['stage']
         gpu+=json.loads((src/'export/jobs/0/provenance.json').read_text())['gpu_hours']
@@ -31,8 +32,8 @@ dest=ROOT/'reports/v1/STATUS.md'
 with dest.open('w') as f:
     print('# V1 progress at',now,file=f)
     print(f"\n{totals['complete']} of {len(jobs)} cells finished computation. {totals['verified']} have downloaded, decrypted and reloaded result packages. {totals['complete']-totals['verified']} finished cells await delivery verification. Recorded GPU time for completed cells totals {gpu:.3f} hours.",file=f)
-    print('\n| Family | Expected | Planned | Running | Paused | Failed | Blocked | Computed | Verified |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|',file=f)
+    print('\n| Family | Expected | Planned | Running | Paused | Failed | Blocked | Computed | Verified | Rechecked |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|',file=f)
     for kind,c in [*counts.items(),('Total',totals)]:
-        print('|',kind,'|',' | '.join(str(c[k]) for k in 'expected planned running paused failed blocked complete verified'.split()),'|',file=f)
+        print('|',kind,'|',' | '.join(str(c[k]) for k in 'expected planned running paused failed blocked complete verified replayed'.split()),'|',file=f)
     print('\nVerification here includes source identity, checksums, decryption, checkpoint reload and recovery round trip. Scientific replay and final acceptance are assessed separately. The study remains open until all mandatory checks pass. See [operating instructions](RUNBOOK.md) and [aggregate results](RESULTS.md).\n\n## Restored encrypted releases\n',file=f)
     print(*urls,sep='\n',file=f)
