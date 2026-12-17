@@ -1,0 +1,86 @@
+[
+  {
+    "twin": 0,
+    "method": "CEM-MPC",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": false
+  },
+  {
+    "twin": 1,
+    "method": "CEM-MPC",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": false
+  },
+  {
+    "twin": 2,
+    "method": "CEM-MPC",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": false
+  },
+  {
+    "twin": 3,
+    "method": "CEM-MPC",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": false
+  },
+  {
+    "twin": 4,
+    "method": "CEM-MPC",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": false
+  },
+  {
+    "twin": 5,
+    "method": "CEM-MPC",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": false
+  },
+  {
+    "twin": 6,
+    "method": "CEM-MPC",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": false
+  },
+  {
+    "twin": 0,
+    "method": "equal",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": false
+  },
+  {
+    "twin": 0,
+    "method": "greedy",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": false
+  },
+  {
+    "twin": 0,
+    "method": "masked-PPO",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": true
+  },
+  {
+    "twin": 0,
+    "method": "recurrent-PPO",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": true
+  },
+  {
+    "twin": 0,
+    "method": "frozen",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": false
+  }
+]
