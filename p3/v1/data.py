@@ -18,7 +18,7 @@ class Cohort:
         if role in ('panel','diagnostic'):
             train,self.val=panel(d)
             assert (len(train),len(self.val))==(160,51)
-            if role=='diagnostic':train=train[:24]
+            if role=="diagnostic":train=train[:64]
         else:
             split=study_split(d,0)
             train,self.val,self.test=split['train'],split['validation'],split['test']

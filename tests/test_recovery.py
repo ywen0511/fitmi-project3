@@ -141,7 +141,7 @@ step = json.loads((prev/"state.json").read_text())["next"]
 (out/"metrics.json").write_text(json.dumps({"resumed": step}))
 (out/"provenance.json").write_text('{"source": "test"}')
 """)
-            env = dict(os.environ, SLURM_ARRAY_TASK_ID="0", SLURM_SUBMIT_DIR=tmp)
+            env = dict(os.environ, SLURM_ARRAY_TASK_ID="0", SLURM_SUBMIT_DIR=tmp, GIT_DIR=str(ROOT / ".git"))
             for stage in ("first", "retry"):
                 folder = cwd / "runs" / stage
                 folder.mkdir(parents=True)
