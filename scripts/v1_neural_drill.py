@@ -5,7 +5,9 @@ from p3.v1.neural import fit
 from p3.v1.runtime import Cell
 from v1_drill import drill
 import torch
-d=Cohort('panel')
+import sys
+name=sys.argv[1] if len(sys.argv)>1 else 'gru'
+d=Cohort('panel' if name=='gru' else 'study')
 allowed=free()
 if not allowed:raise SystemExit(75)
 os.environ['CUDA_VISIBLE_DEVICES']=uid=allowed[0]
@@ -18,4 +20,4 @@ def reuse(self):
     self.gpu_start=time.time()
     if getattr(self,'cuda_rng',None) is not None:torch.cuda.set_rng_state(self.cuda_rng)
 Cell.cuda=reuse
-drill('panel-gru',lambda c:fit(c,d,'gru',True),1)
+drill('panel-gru' if name=='gru' else 'tune-'+name+'-64',lambda c:fit(c,d,name,True),1)
