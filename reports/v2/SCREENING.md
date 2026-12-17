@@ -12,7 +12,7 @@ Only authenticated restored results appear here. The primary comparison uses con
 | 06 | transformer | restored | complete | pending |
 | 07 | s4 | restored | complete | SciPy and upstream HiPPO agreement only. Full S4 upstream comparison unresolved. |
 | 08 | s5 | restored | complete | pending |
-| 09 | mamba2 | restored | running | pending |
+| 09 | mamba2 | restored | complete | pending |
 | 10 | ode-rnn | restored | complete | pending |
 | 11 | ou | restored | complete | pending |
 | 12 | p40 | restored | complete | Posterior convergence failed. Control only. |
