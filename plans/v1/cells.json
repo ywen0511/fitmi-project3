@@ -1,0 +1,5179 @@
+{
+  "reference": {
+    "id": "reference",
+    "stage": "v1-20261217a-reference",
+    "kind": "reference",
+    "model": "p0-p2",
+    "seed": 7101,
+    "dependencies": [],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "posterior-check": {
+    "id": "posterior-check",
+    "stage": "v1-20261217a-posterior-check",
+    "kind": "diagnostic",
+    "model": "p4c",
+    "seed": 7101,
+    "dependencies": [],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "panel-p4c": {
+    "id": "panel-p4c",
+    "stage": "v1-20261217a-panel-p4c",
+    "kind": "panel",
+    "model": "p4c",
+    "seed": 2101,
+    "dependencies": [
+      "reference",
+      "posterior-check"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "panel-gru": {
+    "id": "panel-gru",
+    "stage": "v1-20261217a-panel-gru",
+    "kind": "panel",
+    "model": "gru",
+    "seed": 2101,
+    "dependencies": [
+      "reference",
+      "posterior-check"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "panel-transformer": {
+    "id": "panel-transformer",
+    "stage": "v1-20261217a-panel-transformer",
+    "kind": "panel",
+    "model": "transformer",
+    "seed": 2101,
+    "dependencies": [
+      "reference",
+      "posterior-check"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "panel-residual": {
+    "id": "panel-residual",
+    "stage": "v1-20261217a-panel-residual",
+    "kind": "panel",
+    "model": "residual",
+    "seed": 2101,
+    "dependencies": [
+      "reference",
+      "posterior-check",
+      "panel-p4c"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "selection": {
+    "id": "selection",
+    "stage": "v1-20261217a-selection",
+    "kind": "select",
+    "model": "rank",
+    "seed": 2101,
+    "dependencies": [
+      "panel-p4c",
+      "panel-gru",
+      "panel-transformer",
+      "panel-residual"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "environment": {
+    "id": "environment",
+    "stage": "v1-20261217a-environment",
+    "kind": "environment",
+    "model": "winner",
+    "seed": 3101,
+    "dependencies": [
+      "selection"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "native-chronos": {
+    "id": "native-chronos",
+    "stage": "v1-20261217a-native-chronos",
+    "kind": "native",
+    "model": "chronos",
+    "seed": 1701,
+    "dependencies": [
+      "environment"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "native-qwen": {
+    "id": "native-qwen",
+    "stage": "v1-20261217a-native-qwen",
+    "kind": "native",
+    "model": "qwen",
+    "seed": 1701,
+    "dependencies": [
+      "environment"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "fit-p4c-1701": {
+    "id": "fit-p4c-1701",
+    "stage": "v1-20261217a-fit-p4c-1701",
+    "kind": "fit",
+    "model": "p4c",
+    "seed": 1701,
+    "dependencies": [
+      "environment"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "forecast-p4c-1701": {
+    "id": "forecast-p4c-1701",
+    "stage": "v1-20261217a-forecast-p4c-1701",
+    "kind": "forecast",
+    "model": "p4c",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "explain-p4c-1701": {
+    "id": "explain-p4c-1701",
+    "stage": "v1-20261217a-explain-p4c-1701",
+    "kind": "explain",
+    "model": "p4c",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "intervene-p4c-1701": {
+    "id": "intervene-p4c-1701",
+    "stage": "v1-20261217a-intervene-p4c-1701",
+    "kind": "intervene",
+    "model": "p4c",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "learn-p4c-1701": {
+    "id": "learn-p4c-1701",
+    "stage": "v1-20261217a-learn-p4c-1701",
+    "kind": "learn",
+    "model": "p4c",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "diverse-p4c-1701": {
+    "id": "diverse-p4c-1701",
+    "stage": "v1-20261217a-diverse-p4c-1701",
+    "kind": "diverse",
+    "model": "p4c",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "cem-p4c-1701": {
+    "id": "cem-p4c-1701",
+    "stage": "v1-20261217a-cem-p4c-1701",
+    "kind": "cem",
+    "model": "p4c",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "fit-p40-1701": {
+    "id": "fit-p40-1701",
+    "stage": "v1-20261217a-fit-p40-1701",
+    "kind": "fit",
+    "model": "p40",
+    "seed": 1701,
+    "dependencies": [
+      "environment"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "forecast-p40-1701": {
+    "id": "forecast-p40-1701",
+    "stage": "v1-20261217a-forecast-p40-1701",
+    "kind": "forecast",
+    "model": "p40",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p40-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "explain-p40-1701": {
+    "id": "explain-p40-1701",
+    "stage": "v1-20261217a-explain-p40-1701",
+    "kind": "explain",
+    "model": "p40",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p40-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "intervene-p40-1701": {
+    "id": "intervene-p40-1701",
+    "stage": "v1-20261217a-intervene-p40-1701",
+    "kind": "intervene",
+    "model": "p40",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p40-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "learn-p40-1701": {
+    "id": "learn-p40-1701",
+    "stage": "v1-20261217a-learn-p40-1701",
+    "kind": "learn",
+    "model": "p40",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p40-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "diverse-p40-1701": {
+    "id": "diverse-p40-1701",
+    "stage": "v1-20261217a-diverse-p40-1701",
+    "kind": "diverse",
+    "model": "p40",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p40-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "cem-p40-1701": {
+    "id": "cem-p40-1701",
+    "stage": "v1-20261217a-cem-p40-1701",
+    "kind": "cem",
+    "model": "p40",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p40-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "fit-p4d-1701": {
+    "id": "fit-p4d-1701",
+    "stage": "v1-20261217a-fit-p4d-1701",
+    "kind": "fit",
+    "model": "p4d",
+    "seed": 1701,
+    "dependencies": [
+      "environment"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "forecast-p4d-1701": {
+    "id": "forecast-p4d-1701",
+    "stage": "v1-20261217a-forecast-p4d-1701",
+    "kind": "forecast",
+    "model": "p4d",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4d-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "explain-p4d-1701": {
+    "id": "explain-p4d-1701",
+    "stage": "v1-20261217a-explain-p4d-1701",
+    "kind": "explain",
+    "model": "p4d",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4d-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "intervene-p4d-1701": {
+    "id": "intervene-p4d-1701",
+    "stage": "v1-20261217a-intervene-p4d-1701",
+    "kind": "intervene",
+    "model": "p4d",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4d-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "learn-p4d-1701": {
+    "id": "learn-p4d-1701",
+    "stage": "v1-20261217a-learn-p4d-1701",
+    "kind": "learn",
+    "model": "p4d",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4d-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "diverse-p4d-1701": {
+    "id": "diverse-p4d-1701",
+    "stage": "v1-20261217a-diverse-p4d-1701",
+    "kind": "diverse",
+    "model": "p4d",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4d-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "cem-p4d-1701": {
+    "id": "cem-p4d-1701",
+    "stage": "v1-20261217a-cem-p4d-1701",
+    "kind": "cem",
+    "model": "p4d",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4d-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "tune-gru-64": {
+    "id": "tune-gru-64",
+    "stage": "v1-20261217a-tune-gru-64",
+    "kind": "tune",
+    "model": "gru",
+    "seed": 1701,
+    "dependencies": [
+      "environment"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "width": 64
+    },
+    "status": "planned"
+  },
+  "tune-gru-128": {
+    "id": "tune-gru-128",
+    "stage": "v1-20261217a-tune-gru-128",
+    "kind": "tune",
+    "model": "gru",
+    "seed": 1701,
+    "dependencies": [
+      "environment"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "width": 128
+    },
+    "status": "planned"
+  },
+  "fit-gru-1701": {
+    "id": "fit-gru-1701",
+    "stage": "v1-20261217a-fit-gru-1701",
+    "kind": "fit",
+    "model": "gru",
+    "seed": 1701,
+    "dependencies": [
+      "tune-gru-64",
+      "tune-gru-128"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "forecast-gru-1701": {
+    "id": "forecast-gru-1701",
+    "stage": "v1-20261217a-forecast-gru-1701",
+    "kind": "forecast",
+    "model": "gru",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-gru-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "explain-gru-1701": {
+    "id": "explain-gru-1701",
+    "stage": "v1-20261217a-explain-gru-1701",
+    "kind": "explain",
+    "model": "gru",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-gru-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "intervene-gru-1701": {
+    "id": "intervene-gru-1701",
+    "stage": "v1-20261217a-intervene-gru-1701",
+    "kind": "intervene",
+    "model": "gru",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-gru-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "learn-gru-1701": {
+    "id": "learn-gru-1701",
+    "stage": "v1-20261217a-learn-gru-1701",
+    "kind": "learn",
+    "model": "gru",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-gru-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "diverse-gru-1701": {
+    "id": "diverse-gru-1701",
+    "stage": "v1-20261217a-diverse-gru-1701",
+    "kind": "diverse",
+    "model": "gru",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-gru-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "cem-gru-1701": {
+    "id": "cem-gru-1701",
+    "stage": "v1-20261217a-cem-gru-1701",
+    "kind": "cem",
+    "model": "gru",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-gru-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "tune-transformer-64": {
+    "id": "tune-transformer-64",
+    "stage": "v1-20261217a-tune-transformer-64",
+    "kind": "tune",
+    "model": "transformer",
+    "seed": 1701,
+    "dependencies": [
+      "environment"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "width": 64
+    },
+    "status": "planned"
+  },
+  "tune-transformer-128": {
+    "id": "tune-transformer-128",
+    "stage": "v1-20261217a-tune-transformer-128",
+    "kind": "tune",
+    "model": "transformer",
+    "seed": 1701,
+    "dependencies": [
+      "environment"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "width": 128
+    },
+    "status": "planned"
+  },
+  "fit-transformer-1701": {
+    "id": "fit-transformer-1701",
+    "stage": "v1-20261217a-fit-transformer-1701",
+    "kind": "fit",
+    "model": "transformer",
+    "seed": 1701,
+    "dependencies": [
+      "tune-transformer-64",
+      "tune-transformer-128"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "forecast-transformer-1701": {
+    "id": "forecast-transformer-1701",
+    "stage": "v1-20261217a-forecast-transformer-1701",
+    "kind": "forecast",
+    "model": "transformer",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-transformer-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "explain-transformer-1701": {
+    "id": "explain-transformer-1701",
+    "stage": "v1-20261217a-explain-transformer-1701",
+    "kind": "explain",
+    "model": "transformer",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-transformer-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "intervene-transformer-1701": {
+    "id": "intervene-transformer-1701",
+    "stage": "v1-20261217a-intervene-transformer-1701",
+    "kind": "intervene",
+    "model": "transformer",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-transformer-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "learn-transformer-1701": {
+    "id": "learn-transformer-1701",
+    "stage": "v1-20261217a-learn-transformer-1701",
+    "kind": "learn",
+    "model": "transformer",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-transformer-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "diverse-transformer-1701": {
+    "id": "diverse-transformer-1701",
+    "stage": "v1-20261217a-diverse-transformer-1701",
+    "kind": "diverse",
+    "model": "transformer",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-transformer-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "cem-transformer-1701": {
+    "id": "cem-transformer-1701",
+    "stage": "v1-20261217a-cem-transformer-1701",
+    "kind": "cem",
+    "model": "transformer",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-transformer-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "tune-mamba3-64": {
+    "id": "tune-mamba3-64",
+    "stage": "v1-20261217a-tune-mamba3-64",
+    "kind": "tune",
+    "model": "mamba3",
+    "seed": 1701,
+    "dependencies": [
+      "environment"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "width": 64
+    },
+    "status": "planned"
+  },
+  "tune-mamba3-128": {
+    "id": "tune-mamba3-128",
+    "stage": "v1-20261217a-tune-mamba3-128",
+    "kind": "tune",
+    "model": "mamba3",
+    "seed": 1701,
+    "dependencies": [
+      "environment"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "width": 128
+    },
+    "status": "planned"
+  },
+  "fit-mamba3-1701": {
+    "id": "fit-mamba3-1701",
+    "stage": "v1-20261217a-fit-mamba3-1701",
+    "kind": "fit",
+    "model": "mamba3",
+    "seed": 1701,
+    "dependencies": [
+      "tune-mamba3-64",
+      "tune-mamba3-128"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "forecast-mamba3-1701": {
+    "id": "forecast-mamba3-1701",
+    "stage": "v1-20261217a-forecast-mamba3-1701",
+    "kind": "forecast",
+    "model": "mamba3",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-mamba3-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "explain-mamba3-1701": {
+    "id": "explain-mamba3-1701",
+    "stage": "v1-20261217a-explain-mamba3-1701",
+    "kind": "explain",
+    "model": "mamba3",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-mamba3-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "intervene-mamba3-1701": {
+    "id": "intervene-mamba3-1701",
+    "stage": "v1-20261217a-intervene-mamba3-1701",
+    "kind": "intervene",
+    "model": "mamba3",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-mamba3-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "learn-mamba3-1701": {
+    "id": "learn-mamba3-1701",
+    "stage": "v1-20261217a-learn-mamba3-1701",
+    "kind": "learn",
+    "model": "mamba3",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-mamba3-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "diverse-mamba3-1701": {
+    "id": "diverse-mamba3-1701",
+    "stage": "v1-20261217a-diverse-mamba3-1701",
+    "kind": "diverse",
+    "model": "mamba3",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-mamba3-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "cem-mamba3-1701": {
+    "id": "cem-mamba3-1701",
+    "stage": "v1-20261217a-cem-mamba3-1701",
+    "kind": "cem",
+    "model": "mamba3",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-mamba3-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "tune-patchtst-64": {
+    "id": "tune-patchtst-64",
+    "stage": "v1-20261217a-tune-patchtst-64",
+    "kind": "tune",
+    "model": "patchtst",
+    "seed": 1701,
+    "dependencies": [
+      "environment"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "width": 64
+    },
+    "status": "planned"
+  },
+  "tune-patchtst-128": {
+    "id": "tune-patchtst-128",
+    "stage": "v1-20261217a-tune-patchtst-128",
+    "kind": "tune",
+    "model": "patchtst",
+    "seed": 1701,
+    "dependencies": [
+      "environment"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "width": 128
+    },
+    "status": "planned"
+  },
+  "fit-patchtst-1701": {
+    "id": "fit-patchtst-1701",
+    "stage": "v1-20261217a-fit-patchtst-1701",
+    "kind": "fit",
+    "model": "patchtst",
+    "seed": 1701,
+    "dependencies": [
+      "tune-patchtst-64",
+      "tune-patchtst-128"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "forecast-patchtst-1701": {
+    "id": "forecast-patchtst-1701",
+    "stage": "v1-20261217a-forecast-patchtst-1701",
+    "kind": "forecast",
+    "model": "patchtst",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-patchtst-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "explain-patchtst-1701": {
+    "id": "explain-patchtst-1701",
+    "stage": "v1-20261217a-explain-patchtst-1701",
+    "kind": "explain",
+    "model": "patchtst",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-patchtst-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "intervene-patchtst-1701": {
+    "id": "intervene-patchtst-1701",
+    "stage": "v1-20261217a-intervene-patchtst-1701",
+    "kind": "intervene",
+    "model": "patchtst",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-patchtst-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "learn-patchtst-1701": {
+    "id": "learn-patchtst-1701",
+    "stage": "v1-20261217a-learn-patchtst-1701",
+    "kind": "learn",
+    "model": "patchtst",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-patchtst-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "diverse-patchtst-1701": {
+    "id": "diverse-patchtst-1701",
+    "stage": "v1-20261217a-diverse-patchtst-1701",
+    "kind": "diverse",
+    "model": "patchtst",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-patchtst-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "cem-patchtst-1701": {
+    "id": "cem-patchtst-1701",
+    "stage": "v1-20261217a-cem-patchtst-1701",
+    "kind": "cem",
+    "model": "patchtst",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-patchtst-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "tune-chronos-64": {
+    "id": "tune-chronos-64",
+    "stage": "v1-20261217a-tune-chronos-64",
+    "kind": "tune",
+    "model": "chronos",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "native-chronos"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "width": 64
+    },
+    "status": "planned"
+  },
+  "tune-chronos-128": {
+    "id": "tune-chronos-128",
+    "stage": "v1-20261217a-tune-chronos-128",
+    "kind": "tune",
+    "model": "chronos",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "native-chronos"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "width": 128
+    },
+    "status": "planned"
+  },
+  "fit-chronos-1701": {
+    "id": "fit-chronos-1701",
+    "stage": "v1-20261217a-fit-chronos-1701",
+    "kind": "fit",
+    "model": "chronos",
+    "seed": 1701,
+    "dependencies": [
+      "tune-chronos-64",
+      "tune-chronos-128"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "forecast-chronos-1701": {
+    "id": "forecast-chronos-1701",
+    "stage": "v1-20261217a-forecast-chronos-1701",
+    "kind": "forecast",
+    "model": "chronos",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-chronos-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "explain-chronos-1701": {
+    "id": "explain-chronos-1701",
+    "stage": "v1-20261217a-explain-chronos-1701",
+    "kind": "explain",
+    "model": "chronos",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-chronos-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "intervene-chronos-1701": {
+    "id": "intervene-chronos-1701",
+    "stage": "v1-20261217a-intervene-chronos-1701",
+    "kind": "intervene",
+    "model": "chronos",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-chronos-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "learn-chronos-1701": {
+    "id": "learn-chronos-1701",
+    "stage": "v1-20261217a-learn-chronos-1701",
+    "kind": "learn",
+    "model": "chronos",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-chronos-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "diverse-chronos-1701": {
+    "id": "diverse-chronos-1701",
+    "stage": "v1-20261217a-diverse-chronos-1701",
+    "kind": "diverse",
+    "model": "chronos",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-chronos-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "cem-chronos-1701": {
+    "id": "cem-chronos-1701",
+    "stage": "v1-20261217a-cem-chronos-1701",
+    "kind": "cem",
+    "model": "chronos",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-chronos-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "tune-qwen-64": {
+    "id": "tune-qwen-64",
+    "stage": "v1-20261217a-tune-qwen-64",
+    "kind": "tune",
+    "model": "qwen",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "native-qwen"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "width": 64
+    },
+    "status": "planned"
+  },
+  "tune-qwen-128": {
+    "id": "tune-qwen-128",
+    "stage": "v1-20261217a-tune-qwen-128",
+    "kind": "tune",
+    "model": "qwen",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "native-qwen"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "width": 128
+    },
+    "status": "planned"
+  },
+  "fit-qwen-1701": {
+    "id": "fit-qwen-1701",
+    "stage": "v1-20261217a-fit-qwen-1701",
+    "kind": "fit",
+    "model": "qwen",
+    "seed": 1701,
+    "dependencies": [
+      "tune-qwen-64",
+      "tune-qwen-128"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "forecast-qwen-1701": {
+    "id": "forecast-qwen-1701",
+    "stage": "v1-20261217a-forecast-qwen-1701",
+    "kind": "forecast",
+    "model": "qwen",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-qwen-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "explain-qwen-1701": {
+    "id": "explain-qwen-1701",
+    "stage": "v1-20261217a-explain-qwen-1701",
+    "kind": "explain",
+    "model": "qwen",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-qwen-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "intervene-qwen-1701": {
+    "id": "intervene-qwen-1701",
+    "stage": "v1-20261217a-intervene-qwen-1701",
+    "kind": "intervene",
+    "model": "qwen",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-qwen-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "learn-qwen-1701": {
+    "id": "learn-qwen-1701",
+    "stage": "v1-20261217a-learn-qwen-1701",
+    "kind": "learn",
+    "model": "qwen",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-qwen-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "diverse-qwen-1701": {
+    "id": "diverse-qwen-1701",
+    "stage": "v1-20261217a-diverse-qwen-1701",
+    "kind": "diverse",
+    "model": "qwen",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-qwen-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "cem-qwen-1701": {
+    "id": "cem-qwen-1701",
+    "stage": "v1-20261217a-cem-qwen-1701",
+    "kind": "cem",
+    "model": "qwen",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-qwen-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "policy-equal-1701": {
+    "id": "policy-equal-1701",
+    "stage": "v1-20261217a-policy-equal-1701",
+    "kind": "policy",
+    "model": "equal",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": false
+    },
+    "status": "planned"
+  },
+  "policy-greedy-1701": {
+    "id": "policy-greedy-1701",
+    "stage": "v1-20261217a-policy-greedy-1701",
+    "kind": "policy",
+    "model": "greedy",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": false
+    },
+    "status": "planned"
+  },
+  "train-policy-ppo-1701": {
+    "id": "train-policy-ppo-1701",
+    "stage": "v1-20261217a-train-policy-ppo-1701",
+    "kind": "ppo",
+    "model": "ppo",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": false
+    },
+    "status": "planned"
+  },
+  "policy-ppo-1701": {
+    "id": "policy-ppo-1701",
+    "stage": "v1-20261217a-policy-ppo-1701",
+    "kind": "policy",
+    "model": "ppo",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "train-policy-ppo-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": false
+    },
+    "status": "planned"
+  },
+  "train-policy-rppo-1701": {
+    "id": "train-policy-rppo-1701",
+    "stage": "v1-20261217a-train-policy-rppo-1701",
+    "kind": "ppo",
+    "model": "rppo",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": false
+    },
+    "status": "planned"
+  },
+  "policy-rppo-1701": {
+    "id": "policy-rppo-1701",
+    "stage": "v1-20261217a-policy-rppo-1701",
+    "kind": "policy",
+    "model": "rppo",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "train-policy-rppo-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": false
+    },
+    "status": "planned"
+  },
+  "policy-random-1701": {
+    "id": "policy-random-1701",
+    "stage": "v1-20261217a-policy-random-1701",
+    "kind": "policy",
+    "model": "random",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": false
+    },
+    "status": "planned"
+  },
+  "library-equal-1701": {
+    "id": "library-equal-1701",
+    "stage": "v1-20261217a-library-equal-1701",
+    "kind": "policy",
+    "model": "equal",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": true
+    },
+    "status": "planned"
+  },
+  "library-greedy-1701": {
+    "id": "library-greedy-1701",
+    "stage": "v1-20261217a-library-greedy-1701",
+    "kind": "policy",
+    "model": "greedy",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": true
+    },
+    "status": "planned"
+  },
+  "library-cem-1701": {
+    "id": "library-cem-1701",
+    "stage": "v1-20261217a-library-cem-1701",
+    "kind": "policy",
+    "model": "cem",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": true
+    },
+    "status": "planned"
+  },
+  "train-library-ppo-1701": {
+    "id": "train-library-ppo-1701",
+    "stage": "v1-20261217a-train-library-ppo-1701",
+    "kind": "ppo",
+    "model": "ppo",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": true
+    },
+    "status": "planned"
+  },
+  "library-ppo-1701": {
+    "id": "library-ppo-1701",
+    "stage": "v1-20261217a-library-ppo-1701",
+    "kind": "policy",
+    "model": "ppo",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "train-library-ppo-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": true
+    },
+    "status": "planned"
+  },
+  "train-library-rppo-1701": {
+    "id": "train-library-rppo-1701",
+    "stage": "v1-20261217a-train-library-rppo-1701",
+    "kind": "ppo",
+    "model": "rppo",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": true
+    },
+    "status": "planned"
+  },
+  "library-rppo-1701": {
+    "id": "library-rppo-1701",
+    "stage": "v1-20261217a-library-rppo-1701",
+    "kind": "policy",
+    "model": "rppo",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "train-library-rppo-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": true
+    },
+    "status": "planned"
+  },
+  "library-random-1701": {
+    "id": "library-random-1701",
+    "stage": "v1-20261217a-library-random-1701",
+    "kind": "policy",
+    "model": "random",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": true
+    },
+    "status": "planned"
+  },
+  "control-population": {
+    "id": "control-population",
+    "stage": "v1-20261217a-control-population",
+    "kind": "control",
+    "model": "population",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "cem-p4c-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "control-frozen": {
+    "id": "control-frozen",
+    "stage": "v1-20261217a-control-frozen",
+    "kind": "control",
+    "model": "frozen",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "cem-p4c-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "control-s1": {
+    "id": "control-s1",
+    "stage": "v1-20261217a-control-s1",
+    "kind": "control",
+    "model": "s1",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "cem-p4c-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "control-s2": {
+    "id": "control-s2",
+    "stage": "v1-20261217a-control-s2",
+    "kind": "control",
+    "model": "s2",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "cem-p4c-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "control-exclude-family": {
+    "id": "control-exclude-family",
+    "stage": "v1-20261217a-control-exclude-family",
+    "kind": "control",
+    "model": "exclude-family",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "cem-p4c-1701"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "control-disjoint": {
+    "id": "control-disjoint",
+    "stage": "v1-20261217a-control-disjoint",
+    "kind": "control",
+    "model": "disjoint",
+    "seed": 1701,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "cem-p4c-1701",
+      "fit-gru-1701",
+      "fit-transformer-1701",
+      "fit-mamba3-1701",
+      "fit-patchtst-1701",
+      "fit-chronos-1701",
+      "fit-qwen-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "first-seed": {
+    "id": "first-seed",
+    "stage": "v1-20261217a-first-seed",
+    "kind": "analysis",
+    "model": "first",
+    "seed": 1701,
+    "dependencies": [
+      "forecast-p4c-1701",
+      "explain-p4c-1701",
+      "intervene-p4c-1701",
+      "learn-p4c-1701",
+      "diverse-p4c-1701",
+      "cem-p4c-1701",
+      "forecast-p40-1701",
+      "explain-p40-1701",
+      "intervene-p40-1701",
+      "learn-p40-1701",
+      "diverse-p40-1701",
+      "cem-p40-1701",
+      "forecast-p4d-1701",
+      "explain-p4d-1701",
+      "intervene-p4d-1701",
+      "learn-p4d-1701",
+      "diverse-p4d-1701",
+      "cem-p4d-1701",
+      "forecast-gru-1701",
+      "explain-gru-1701",
+      "intervene-gru-1701",
+      "learn-gru-1701",
+      "diverse-gru-1701",
+      "cem-gru-1701",
+      "forecast-transformer-1701",
+      "explain-transformer-1701",
+      "intervene-transformer-1701",
+      "learn-transformer-1701",
+      "diverse-transformer-1701",
+      "cem-transformer-1701",
+      "forecast-mamba3-1701",
+      "explain-mamba3-1701",
+      "intervene-mamba3-1701",
+      "learn-mamba3-1701",
+      "diverse-mamba3-1701",
+      "cem-mamba3-1701",
+      "forecast-patchtst-1701",
+      "explain-patchtst-1701",
+      "intervene-patchtst-1701",
+      "learn-patchtst-1701",
+      "diverse-patchtst-1701",
+      "cem-patchtst-1701",
+      "forecast-chronos-1701",
+      "explain-chronos-1701",
+      "intervene-chronos-1701",
+      "learn-chronos-1701",
+      "diverse-chronos-1701",
+      "cem-chronos-1701",
+      "forecast-qwen-1701",
+      "explain-qwen-1701",
+      "intervene-qwen-1701",
+      "learn-qwen-1701",
+      "diverse-qwen-1701",
+      "cem-qwen-1701",
+      "policy-equal-1701",
+      "policy-greedy-1701",
+      "policy-ppo-1701",
+      "policy-rppo-1701",
+      "policy-random-1701",
+      "library-equal-1701",
+      "library-greedy-1701",
+      "library-cem-1701",
+      "library-ppo-1701",
+      "library-rppo-1701",
+      "library-random-1701",
+      "control-population",
+      "control-frozen",
+      "control-s1",
+      "control-s2",
+      "control-exclude-family",
+      "control-disjoint",
+      "native-chronos",
+      "native-qwen"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "fit-gru-1702": {
+    "id": "fit-gru-1702",
+    "stage": "v1-20261217a-fit-gru-1702",
+    "kind": "fit",
+    "model": "gru",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "first-seed",
+      "fit-gru-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "forecast-gru-1702": {
+    "id": "forecast-gru-1702",
+    "stage": "v1-20261217a-forecast-gru-1702",
+    "kind": "forecast",
+    "model": "gru",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-gru-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "explain-gru-1702": {
+    "id": "explain-gru-1702",
+    "stage": "v1-20261217a-explain-gru-1702",
+    "kind": "explain",
+    "model": "gru",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-gru-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "intervene-gru-1702": {
+    "id": "intervene-gru-1702",
+    "stage": "v1-20261217a-intervene-gru-1702",
+    "kind": "intervene",
+    "model": "gru",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-gru-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "learn-gru-1702": {
+    "id": "learn-gru-1702",
+    "stage": "v1-20261217a-learn-gru-1702",
+    "kind": "learn",
+    "model": "gru",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-gru-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "diverse-gru-1702": {
+    "id": "diverse-gru-1702",
+    "stage": "v1-20261217a-diverse-gru-1702",
+    "kind": "diverse",
+    "model": "gru",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-gru-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "cem-gru-1702": {
+    "id": "cem-gru-1702",
+    "stage": "v1-20261217a-cem-gru-1702",
+    "kind": "cem",
+    "model": "gru",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-gru-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "fit-transformer-1702": {
+    "id": "fit-transformer-1702",
+    "stage": "v1-20261217a-fit-transformer-1702",
+    "kind": "fit",
+    "model": "transformer",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "first-seed",
+      "fit-transformer-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "forecast-transformer-1702": {
+    "id": "forecast-transformer-1702",
+    "stage": "v1-20261217a-forecast-transformer-1702",
+    "kind": "forecast",
+    "model": "transformer",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-transformer-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "explain-transformer-1702": {
+    "id": "explain-transformer-1702",
+    "stage": "v1-20261217a-explain-transformer-1702",
+    "kind": "explain",
+    "model": "transformer",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-transformer-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "intervene-transformer-1702": {
+    "id": "intervene-transformer-1702",
+    "stage": "v1-20261217a-intervene-transformer-1702",
+    "kind": "intervene",
+    "model": "transformer",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-transformer-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "learn-transformer-1702": {
+    "id": "learn-transformer-1702",
+    "stage": "v1-20261217a-learn-transformer-1702",
+    "kind": "learn",
+    "model": "transformer",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-transformer-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "diverse-transformer-1702": {
+    "id": "diverse-transformer-1702",
+    "stage": "v1-20261217a-diverse-transformer-1702",
+    "kind": "diverse",
+    "model": "transformer",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-transformer-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "cem-transformer-1702": {
+    "id": "cem-transformer-1702",
+    "stage": "v1-20261217a-cem-transformer-1702",
+    "kind": "cem",
+    "model": "transformer",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-transformer-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "fit-mamba3-1702": {
+    "id": "fit-mamba3-1702",
+    "stage": "v1-20261217a-fit-mamba3-1702",
+    "kind": "fit",
+    "model": "mamba3",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "first-seed",
+      "fit-mamba3-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "forecast-mamba3-1702": {
+    "id": "forecast-mamba3-1702",
+    "stage": "v1-20261217a-forecast-mamba3-1702",
+    "kind": "forecast",
+    "model": "mamba3",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-mamba3-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "explain-mamba3-1702": {
+    "id": "explain-mamba3-1702",
+    "stage": "v1-20261217a-explain-mamba3-1702",
+    "kind": "explain",
+    "model": "mamba3",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-mamba3-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "intervene-mamba3-1702": {
+    "id": "intervene-mamba3-1702",
+    "stage": "v1-20261217a-intervene-mamba3-1702",
+    "kind": "intervene",
+    "model": "mamba3",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-mamba3-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "learn-mamba3-1702": {
+    "id": "learn-mamba3-1702",
+    "stage": "v1-20261217a-learn-mamba3-1702",
+    "kind": "learn",
+    "model": "mamba3",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-mamba3-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "diverse-mamba3-1702": {
+    "id": "diverse-mamba3-1702",
+    "stage": "v1-20261217a-diverse-mamba3-1702",
+    "kind": "diverse",
+    "model": "mamba3",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-mamba3-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "cem-mamba3-1702": {
+    "id": "cem-mamba3-1702",
+    "stage": "v1-20261217a-cem-mamba3-1702",
+    "kind": "cem",
+    "model": "mamba3",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-mamba3-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "fit-patchtst-1702": {
+    "id": "fit-patchtst-1702",
+    "stage": "v1-20261217a-fit-patchtst-1702",
+    "kind": "fit",
+    "model": "patchtst",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "first-seed",
+      "fit-patchtst-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "forecast-patchtst-1702": {
+    "id": "forecast-patchtst-1702",
+    "stage": "v1-20261217a-forecast-patchtst-1702",
+    "kind": "forecast",
+    "model": "patchtst",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-patchtst-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "explain-patchtst-1702": {
+    "id": "explain-patchtst-1702",
+    "stage": "v1-20261217a-explain-patchtst-1702",
+    "kind": "explain",
+    "model": "patchtst",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-patchtst-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "intervene-patchtst-1702": {
+    "id": "intervene-patchtst-1702",
+    "stage": "v1-20261217a-intervene-patchtst-1702",
+    "kind": "intervene",
+    "model": "patchtst",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-patchtst-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "learn-patchtst-1702": {
+    "id": "learn-patchtst-1702",
+    "stage": "v1-20261217a-learn-patchtst-1702",
+    "kind": "learn",
+    "model": "patchtst",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-patchtst-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "diverse-patchtst-1702": {
+    "id": "diverse-patchtst-1702",
+    "stage": "v1-20261217a-diverse-patchtst-1702",
+    "kind": "diverse",
+    "model": "patchtst",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-patchtst-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "cem-patchtst-1702": {
+    "id": "cem-patchtst-1702",
+    "stage": "v1-20261217a-cem-patchtst-1702",
+    "kind": "cem",
+    "model": "patchtst",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-patchtst-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "fit-chronos-1702": {
+    "id": "fit-chronos-1702",
+    "stage": "v1-20261217a-fit-chronos-1702",
+    "kind": "fit",
+    "model": "chronos",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "first-seed",
+      "native-chronos",
+      "fit-chronos-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "forecast-chronos-1702": {
+    "id": "forecast-chronos-1702",
+    "stage": "v1-20261217a-forecast-chronos-1702",
+    "kind": "forecast",
+    "model": "chronos",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-chronos-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "explain-chronos-1702": {
+    "id": "explain-chronos-1702",
+    "stage": "v1-20261217a-explain-chronos-1702",
+    "kind": "explain",
+    "model": "chronos",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-chronos-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "intervene-chronos-1702": {
+    "id": "intervene-chronos-1702",
+    "stage": "v1-20261217a-intervene-chronos-1702",
+    "kind": "intervene",
+    "model": "chronos",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-chronos-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "learn-chronos-1702": {
+    "id": "learn-chronos-1702",
+    "stage": "v1-20261217a-learn-chronos-1702",
+    "kind": "learn",
+    "model": "chronos",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-chronos-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "diverse-chronos-1702": {
+    "id": "diverse-chronos-1702",
+    "stage": "v1-20261217a-diverse-chronos-1702",
+    "kind": "diverse",
+    "model": "chronos",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-chronos-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "cem-chronos-1702": {
+    "id": "cem-chronos-1702",
+    "stage": "v1-20261217a-cem-chronos-1702",
+    "kind": "cem",
+    "model": "chronos",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-chronos-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "fit-qwen-1702": {
+    "id": "fit-qwen-1702",
+    "stage": "v1-20261217a-fit-qwen-1702",
+    "kind": "fit",
+    "model": "qwen",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "first-seed",
+      "native-qwen",
+      "fit-qwen-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "forecast-qwen-1702": {
+    "id": "forecast-qwen-1702",
+    "stage": "v1-20261217a-forecast-qwen-1702",
+    "kind": "forecast",
+    "model": "qwen",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-qwen-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "explain-qwen-1702": {
+    "id": "explain-qwen-1702",
+    "stage": "v1-20261217a-explain-qwen-1702",
+    "kind": "explain",
+    "model": "qwen",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-qwen-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "intervene-qwen-1702": {
+    "id": "intervene-qwen-1702",
+    "stage": "v1-20261217a-intervene-qwen-1702",
+    "kind": "intervene",
+    "model": "qwen",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-qwen-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "learn-qwen-1702": {
+    "id": "learn-qwen-1702",
+    "stage": "v1-20261217a-learn-qwen-1702",
+    "kind": "learn",
+    "model": "qwen",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-qwen-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "diverse-qwen-1702": {
+    "id": "diverse-qwen-1702",
+    "stage": "v1-20261217a-diverse-qwen-1702",
+    "kind": "diverse",
+    "model": "qwen",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-qwen-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "cem-qwen-1702": {
+    "id": "cem-qwen-1702",
+    "stage": "v1-20261217a-cem-qwen-1702",
+    "kind": "cem",
+    "model": "qwen",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-qwen-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "train-policy-ppo-1702": {
+    "id": "train-policy-ppo-1702",
+    "stage": "v1-20261217a-train-policy-ppo-1702",
+    "kind": "ppo",
+    "model": "ppo",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "first-seed"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": false
+    },
+    "status": "planned"
+  },
+  "policy-ppo-1702": {
+    "id": "policy-ppo-1702",
+    "stage": "v1-20261217a-policy-ppo-1702",
+    "kind": "policy",
+    "model": "ppo",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "train-policy-ppo-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": false
+    },
+    "status": "planned"
+  },
+  "train-policy-rppo-1702": {
+    "id": "train-policy-rppo-1702",
+    "stage": "v1-20261217a-train-policy-rppo-1702",
+    "kind": "ppo",
+    "model": "rppo",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "first-seed"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": false
+    },
+    "status": "planned"
+  },
+  "policy-rppo-1702": {
+    "id": "policy-rppo-1702",
+    "stage": "v1-20261217a-policy-rppo-1702",
+    "kind": "policy",
+    "model": "rppo",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "train-policy-rppo-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": false
+    },
+    "status": "planned"
+  },
+  "train-library-ppo-1702": {
+    "id": "train-library-ppo-1702",
+    "stage": "v1-20261217a-train-library-ppo-1702",
+    "kind": "ppo",
+    "model": "ppo",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "first-seed"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": true
+    },
+    "status": "planned"
+  },
+  "library-ppo-1702": {
+    "id": "library-ppo-1702",
+    "stage": "v1-20261217a-library-ppo-1702",
+    "kind": "policy",
+    "model": "ppo",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "train-library-ppo-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": true
+    },
+    "status": "planned"
+  },
+  "train-library-rppo-1702": {
+    "id": "train-library-rppo-1702",
+    "stage": "v1-20261217a-train-library-rppo-1702",
+    "kind": "ppo",
+    "model": "rppo",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "first-seed"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": true
+    },
+    "status": "planned"
+  },
+  "library-rppo-1702": {
+    "id": "library-rppo-1702",
+    "stage": "v1-20261217a-library-rppo-1702",
+    "kind": "policy",
+    "model": "rppo",
+    "seed": 1702,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "train-library-rppo-1702"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": true
+    },
+    "status": "planned"
+  },
+  "fit-gru-1703": {
+    "id": "fit-gru-1703",
+    "stage": "v1-20261217a-fit-gru-1703",
+    "kind": "fit",
+    "model": "gru",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "first-seed",
+      "fit-gru-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "forecast-gru-1703": {
+    "id": "forecast-gru-1703",
+    "stage": "v1-20261217a-forecast-gru-1703",
+    "kind": "forecast",
+    "model": "gru",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-gru-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "explain-gru-1703": {
+    "id": "explain-gru-1703",
+    "stage": "v1-20261217a-explain-gru-1703",
+    "kind": "explain",
+    "model": "gru",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-gru-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "intervene-gru-1703": {
+    "id": "intervene-gru-1703",
+    "stage": "v1-20261217a-intervene-gru-1703",
+    "kind": "intervene",
+    "model": "gru",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-gru-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "learn-gru-1703": {
+    "id": "learn-gru-1703",
+    "stage": "v1-20261217a-learn-gru-1703",
+    "kind": "learn",
+    "model": "gru",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-gru-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "diverse-gru-1703": {
+    "id": "diverse-gru-1703",
+    "stage": "v1-20261217a-diverse-gru-1703",
+    "kind": "diverse",
+    "model": "gru",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-gru-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "cem-gru-1703": {
+    "id": "cem-gru-1703",
+    "stage": "v1-20261217a-cem-gru-1703",
+    "kind": "cem",
+    "model": "gru",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-gru-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "fit-transformer-1703": {
+    "id": "fit-transformer-1703",
+    "stage": "v1-20261217a-fit-transformer-1703",
+    "kind": "fit",
+    "model": "transformer",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "first-seed",
+      "fit-transformer-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "forecast-transformer-1703": {
+    "id": "forecast-transformer-1703",
+    "stage": "v1-20261217a-forecast-transformer-1703",
+    "kind": "forecast",
+    "model": "transformer",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-transformer-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "explain-transformer-1703": {
+    "id": "explain-transformer-1703",
+    "stage": "v1-20261217a-explain-transformer-1703",
+    "kind": "explain",
+    "model": "transformer",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-transformer-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "intervene-transformer-1703": {
+    "id": "intervene-transformer-1703",
+    "stage": "v1-20261217a-intervene-transformer-1703",
+    "kind": "intervene",
+    "model": "transformer",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-transformer-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "learn-transformer-1703": {
+    "id": "learn-transformer-1703",
+    "stage": "v1-20261217a-learn-transformer-1703",
+    "kind": "learn",
+    "model": "transformer",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-transformer-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "diverse-transformer-1703": {
+    "id": "diverse-transformer-1703",
+    "stage": "v1-20261217a-diverse-transformer-1703",
+    "kind": "diverse",
+    "model": "transformer",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-transformer-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "cem-transformer-1703": {
+    "id": "cem-transformer-1703",
+    "stage": "v1-20261217a-cem-transformer-1703",
+    "kind": "cem",
+    "model": "transformer",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-transformer-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "fit-mamba3-1703": {
+    "id": "fit-mamba3-1703",
+    "stage": "v1-20261217a-fit-mamba3-1703",
+    "kind": "fit",
+    "model": "mamba3",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "first-seed",
+      "fit-mamba3-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "forecast-mamba3-1703": {
+    "id": "forecast-mamba3-1703",
+    "stage": "v1-20261217a-forecast-mamba3-1703",
+    "kind": "forecast",
+    "model": "mamba3",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-mamba3-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "explain-mamba3-1703": {
+    "id": "explain-mamba3-1703",
+    "stage": "v1-20261217a-explain-mamba3-1703",
+    "kind": "explain",
+    "model": "mamba3",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-mamba3-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "intervene-mamba3-1703": {
+    "id": "intervene-mamba3-1703",
+    "stage": "v1-20261217a-intervene-mamba3-1703",
+    "kind": "intervene",
+    "model": "mamba3",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-mamba3-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "learn-mamba3-1703": {
+    "id": "learn-mamba3-1703",
+    "stage": "v1-20261217a-learn-mamba3-1703",
+    "kind": "learn",
+    "model": "mamba3",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-mamba3-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "diverse-mamba3-1703": {
+    "id": "diverse-mamba3-1703",
+    "stage": "v1-20261217a-diverse-mamba3-1703",
+    "kind": "diverse",
+    "model": "mamba3",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-mamba3-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "cem-mamba3-1703": {
+    "id": "cem-mamba3-1703",
+    "stage": "v1-20261217a-cem-mamba3-1703",
+    "kind": "cem",
+    "model": "mamba3",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-mamba3-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "fit-patchtst-1703": {
+    "id": "fit-patchtst-1703",
+    "stage": "v1-20261217a-fit-patchtst-1703",
+    "kind": "fit",
+    "model": "patchtst",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "first-seed",
+      "fit-patchtst-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "forecast-patchtst-1703": {
+    "id": "forecast-patchtst-1703",
+    "stage": "v1-20261217a-forecast-patchtst-1703",
+    "kind": "forecast",
+    "model": "patchtst",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-patchtst-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "explain-patchtst-1703": {
+    "id": "explain-patchtst-1703",
+    "stage": "v1-20261217a-explain-patchtst-1703",
+    "kind": "explain",
+    "model": "patchtst",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-patchtst-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "intervene-patchtst-1703": {
+    "id": "intervene-patchtst-1703",
+    "stage": "v1-20261217a-intervene-patchtst-1703",
+    "kind": "intervene",
+    "model": "patchtst",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-patchtst-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "learn-patchtst-1703": {
+    "id": "learn-patchtst-1703",
+    "stage": "v1-20261217a-learn-patchtst-1703",
+    "kind": "learn",
+    "model": "patchtst",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-patchtst-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "diverse-patchtst-1703": {
+    "id": "diverse-patchtst-1703",
+    "stage": "v1-20261217a-diverse-patchtst-1703",
+    "kind": "diverse",
+    "model": "patchtst",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-patchtst-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "cem-patchtst-1703": {
+    "id": "cem-patchtst-1703",
+    "stage": "v1-20261217a-cem-patchtst-1703",
+    "kind": "cem",
+    "model": "patchtst",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-patchtst-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "fit-chronos-1703": {
+    "id": "fit-chronos-1703",
+    "stage": "v1-20261217a-fit-chronos-1703",
+    "kind": "fit",
+    "model": "chronos",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "first-seed",
+      "native-chronos",
+      "fit-chronos-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "forecast-chronos-1703": {
+    "id": "forecast-chronos-1703",
+    "stage": "v1-20261217a-forecast-chronos-1703",
+    "kind": "forecast",
+    "model": "chronos",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-chronos-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "explain-chronos-1703": {
+    "id": "explain-chronos-1703",
+    "stage": "v1-20261217a-explain-chronos-1703",
+    "kind": "explain",
+    "model": "chronos",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-chronos-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "intervene-chronos-1703": {
+    "id": "intervene-chronos-1703",
+    "stage": "v1-20261217a-intervene-chronos-1703",
+    "kind": "intervene",
+    "model": "chronos",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-chronos-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "learn-chronos-1703": {
+    "id": "learn-chronos-1703",
+    "stage": "v1-20261217a-learn-chronos-1703",
+    "kind": "learn",
+    "model": "chronos",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-chronos-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "diverse-chronos-1703": {
+    "id": "diverse-chronos-1703",
+    "stage": "v1-20261217a-diverse-chronos-1703",
+    "kind": "diverse",
+    "model": "chronos",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-chronos-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "cem-chronos-1703": {
+    "id": "cem-chronos-1703",
+    "stage": "v1-20261217a-cem-chronos-1703",
+    "kind": "cem",
+    "model": "chronos",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-chronos-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "fit-qwen-1703": {
+    "id": "fit-qwen-1703",
+    "stage": "v1-20261217a-fit-qwen-1703",
+    "kind": "fit",
+    "model": "qwen",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "first-seed",
+      "native-qwen",
+      "fit-qwen-1701"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "forecast-qwen-1703": {
+    "id": "forecast-qwen-1703",
+    "stage": "v1-20261217a-forecast-qwen-1703",
+    "kind": "forecast",
+    "model": "qwen",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-qwen-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "explain-qwen-1703": {
+    "id": "explain-qwen-1703",
+    "stage": "v1-20261217a-explain-qwen-1703",
+    "kind": "explain",
+    "model": "qwen",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-qwen-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "intervene-qwen-1703": {
+    "id": "intervene-qwen-1703",
+    "stage": "v1-20261217a-intervene-qwen-1703",
+    "kind": "intervene",
+    "model": "qwen",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-qwen-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "learn-qwen-1703": {
+    "id": "learn-qwen-1703",
+    "stage": "v1-20261217a-learn-qwen-1703",
+    "kind": "learn",
+    "model": "qwen",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-qwen-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "diverse-qwen-1703": {
+    "id": "diverse-qwen-1703",
+    "stage": "v1-20261217a-diverse-qwen-1703",
+    "kind": "diverse",
+    "model": "qwen",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-qwen-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "cem-qwen-1703": {
+    "id": "cem-qwen-1703",
+    "stage": "v1-20261217a-cem-qwen-1703",
+    "kind": "cem",
+    "model": "qwen",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-qwen-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  },
+  "train-policy-ppo-1703": {
+    "id": "train-policy-ppo-1703",
+    "stage": "v1-20261217a-train-policy-ppo-1703",
+    "kind": "ppo",
+    "model": "ppo",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "first-seed"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": false
+    },
+    "status": "planned"
+  },
+  "policy-ppo-1703": {
+    "id": "policy-ppo-1703",
+    "stage": "v1-20261217a-policy-ppo-1703",
+    "kind": "policy",
+    "model": "ppo",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "train-policy-ppo-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": false
+    },
+    "status": "planned"
+  },
+  "train-policy-rppo-1703": {
+    "id": "train-policy-rppo-1703",
+    "stage": "v1-20261217a-train-policy-rppo-1703",
+    "kind": "ppo",
+    "model": "rppo",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "first-seed"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": false
+    },
+    "status": "planned"
+  },
+  "policy-rppo-1703": {
+    "id": "policy-rppo-1703",
+    "stage": "v1-20261217a-policy-rppo-1703",
+    "kind": "policy",
+    "model": "rppo",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "train-policy-rppo-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": false
+    },
+    "status": "planned"
+  },
+  "train-library-ppo-1703": {
+    "id": "train-library-ppo-1703",
+    "stage": "v1-20261217a-train-library-ppo-1703",
+    "kind": "ppo",
+    "model": "ppo",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "first-seed"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": true
+    },
+    "status": "planned"
+  },
+  "library-ppo-1703": {
+    "id": "library-ppo-1703",
+    "stage": "v1-20261217a-library-ppo-1703",
+    "kind": "policy",
+    "model": "ppo",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "train-library-ppo-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": true
+    },
+    "status": "planned"
+  },
+  "train-library-rppo-1703": {
+    "id": "train-library-rppo-1703",
+    "stage": "v1-20261217a-train-library-rppo-1703",
+    "kind": "ppo",
+    "model": "rppo",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "first-seed"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": true
+    },
+    "status": "planned"
+  },
+  "library-rppo-1703": {
+    "id": "library-rppo-1703",
+    "stage": "v1-20261217a-library-rppo-1703",
+    "kind": "policy",
+    "model": "rppo",
+    "seed": 1703,
+    "dependencies": [
+      "environment",
+      "fit-p4c-1701",
+      "train-library-rppo-1703"
+    ],
+    "gpu": true,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {
+      "restricted": true
+    },
+    "status": "planned"
+  },
+  "analysis": {
+    "id": "analysis",
+    "stage": "v1-20261217a-analysis",
+    "kind": "analysis",
+    "model": "all",
+    "seed": 6101,
+    "dependencies": [
+      "reference",
+      "posterior-check",
+      "panel-p4c",
+      "panel-gru",
+      "panel-transformer",
+      "panel-residual",
+      "selection",
+      "environment",
+      "native-chronos",
+      "native-qwen",
+      "fit-p4c-1701",
+      "forecast-p4c-1701",
+      "explain-p4c-1701",
+      "intervene-p4c-1701",
+      "learn-p4c-1701",
+      "diverse-p4c-1701",
+      "cem-p4c-1701",
+      "fit-p40-1701",
+      "forecast-p40-1701",
+      "explain-p40-1701",
+      "intervene-p40-1701",
+      "learn-p40-1701",
+      "diverse-p40-1701",
+      "cem-p40-1701",
+      "fit-p4d-1701",
+      "forecast-p4d-1701",
+      "explain-p4d-1701",
+      "intervene-p4d-1701",
+      "learn-p4d-1701",
+      "diverse-p4d-1701",
+      "cem-p4d-1701",
+      "tune-gru-64",
+      "tune-gru-128",
+      "fit-gru-1701",
+      "forecast-gru-1701",
+      "explain-gru-1701",
+      "intervene-gru-1701",
+      "learn-gru-1701",
+      "diverse-gru-1701",
+      "cem-gru-1701",
+      "tune-transformer-64",
+      "tune-transformer-128",
+      "fit-transformer-1701",
+      "forecast-transformer-1701",
+      "explain-transformer-1701",
+      "intervene-transformer-1701",
+      "learn-transformer-1701",
+      "diverse-transformer-1701",
+      "cem-transformer-1701",
+      "tune-mamba3-64",
+      "tune-mamba3-128",
+      "fit-mamba3-1701",
+      "forecast-mamba3-1701",
+      "explain-mamba3-1701",
+      "intervene-mamba3-1701",
+      "learn-mamba3-1701",
+      "diverse-mamba3-1701",
+      "cem-mamba3-1701",
+      "tune-patchtst-64",
+      "tune-patchtst-128",
+      "fit-patchtst-1701",
+      "forecast-patchtst-1701",
+      "explain-patchtst-1701",
+      "intervene-patchtst-1701",
+      "learn-patchtst-1701",
+      "diverse-patchtst-1701",
+      "cem-patchtst-1701",
+      "tune-chronos-64",
+      "tune-chronos-128",
+      "fit-chronos-1701",
+      "forecast-chronos-1701",
+      "explain-chronos-1701",
+      "intervene-chronos-1701",
+      "learn-chronos-1701",
+      "diverse-chronos-1701",
+      "cem-chronos-1701",
+      "tune-qwen-64",
+      "tune-qwen-128",
+      "fit-qwen-1701",
+      "forecast-qwen-1701",
+      "explain-qwen-1701",
+      "intervene-qwen-1701",
+      "learn-qwen-1701",
+      "diverse-qwen-1701",
+      "cem-qwen-1701",
+      "policy-equal-1701",
+      "policy-greedy-1701",
+      "train-policy-ppo-1701",
+      "policy-ppo-1701",
+      "train-policy-rppo-1701",
+      "policy-rppo-1701",
+      "policy-random-1701",
+      "library-equal-1701",
+      "library-greedy-1701",
+      "library-cem-1701",
+      "train-library-ppo-1701",
+      "library-ppo-1701",
+      "train-library-rppo-1701",
+      "library-rppo-1701",
+      "library-random-1701",
+      "control-population",
+      "control-frozen",
+      "control-s1",
+      "control-s2",
+      "control-exclude-family",
+      "control-disjoint",
+      "first-seed",
+      "fit-gru-1702",
+      "forecast-gru-1702",
+      "explain-gru-1702",
+      "intervene-gru-1702",
+      "learn-gru-1702",
+      "diverse-gru-1702",
+      "cem-gru-1702",
+      "fit-transformer-1702",
+      "forecast-transformer-1702",
+      "explain-transformer-1702",
+      "intervene-transformer-1702",
+      "learn-transformer-1702",
+      "diverse-transformer-1702",
+      "cem-transformer-1702",
+      "fit-mamba3-1702",
+      "forecast-mamba3-1702",
+      "explain-mamba3-1702",
+      "intervene-mamba3-1702",
+      "learn-mamba3-1702",
+      "diverse-mamba3-1702",
+      "cem-mamba3-1702",
+      "fit-patchtst-1702",
+      "forecast-patchtst-1702",
+      "explain-patchtst-1702",
+      "intervene-patchtst-1702",
+      "learn-patchtst-1702",
+      "diverse-patchtst-1702",
+      "cem-patchtst-1702",
+      "fit-chronos-1702",
+      "forecast-chronos-1702",
+      "explain-chronos-1702",
+      "intervene-chronos-1702",
+      "learn-chronos-1702",
+      "diverse-chronos-1702",
+      "cem-chronos-1702",
+      "fit-qwen-1702",
+      "forecast-qwen-1702",
+      "explain-qwen-1702",
+      "intervene-qwen-1702",
+      "learn-qwen-1702",
+      "diverse-qwen-1702",
+      "cem-qwen-1702",
+      "train-policy-ppo-1702",
+      "policy-ppo-1702",
+      "train-policy-rppo-1702",
+      "policy-rppo-1702",
+      "train-library-ppo-1702",
+      "library-ppo-1702",
+      "train-library-rppo-1702",
+      "library-rppo-1702",
+      "fit-gru-1703",
+      "forecast-gru-1703",
+      "explain-gru-1703",
+      "intervene-gru-1703",
+      "learn-gru-1703",
+      "diverse-gru-1703",
+      "cem-gru-1703",
+      "fit-transformer-1703",
+      "forecast-transformer-1703",
+      "explain-transformer-1703",
+      "intervene-transformer-1703",
+      "learn-transformer-1703",
+      "diverse-transformer-1703",
+      "cem-transformer-1703",
+      "fit-mamba3-1703",
+      "forecast-mamba3-1703",
+      "explain-mamba3-1703",
+      "intervene-mamba3-1703",
+      "learn-mamba3-1703",
+      "diverse-mamba3-1703",
+      "cem-mamba3-1703",
+      "fit-patchtst-1703",
+      "forecast-patchtst-1703",
+      "explain-patchtst-1703",
+      "intervene-patchtst-1703",
+      "learn-patchtst-1703",
+      "diverse-patchtst-1703",
+      "cem-patchtst-1703",
+      "fit-chronos-1703",
+      "forecast-chronos-1703",
+      "explain-chronos-1703",
+      "intervene-chronos-1703",
+      "learn-chronos-1703",
+      "diverse-chronos-1703",
+      "cem-chronos-1703",
+      "fit-qwen-1703",
+      "forecast-qwen-1703",
+      "explain-qwen-1703",
+      "intervene-qwen-1703",
+      "learn-qwen-1703",
+      "diverse-qwen-1703",
+      "cem-qwen-1703",
+      "train-policy-ppo-1703",
+      "policy-ppo-1703",
+      "train-policy-rppo-1703",
+      "policy-rppo-1703",
+      "train-library-ppo-1703",
+      "library-ppo-1703",
+      "train-library-rppo-1703",
+      "library-rppo-1703"
+    ],
+    "gpu": false,
+    "inputs": "a00c72cde909eba27ac0c82dd9c8475f136ee5907623f9b9b920a31b34c1e14f",
+    "config": "743c95200197fbbc96ea5cf5096b82a295a83048a63435f1c61bc7964cd9ce77",
+    "checkpoint": true,
+    "expected": [
+      "metrics.json",
+      "state.pt",
+      "provenance.json",
+      "checkpoint.json"
+    ],
+    "settings": {},
+    "status": "planned"
+  }
+}

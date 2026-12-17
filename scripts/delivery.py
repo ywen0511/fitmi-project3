@@ -1,4 +1,4 @@
-"""Coordinator-side delayed publication of a reviewed pilot revision and its artifacts."""
+"""Coordinator-side delayed publication of a reviewed V1 revision and its artifacts."""
 import argparse
 import fcntl
 import json
@@ -12,14 +12,14 @@ import time
 from publish import ROOT, REPO, guard, run
 from snapshot import backup
 
-BRANCH = "codex/project3-pilot"
+BRANCH = "codex/project3-v1"
 REF = "refs/heads/" + BRANCH
 
 
 def ensure_source(head):
-    """Only push a clean, pinned pilot branch. Never force or switch revisions."""
+    """Only push a clean, pinned V1 branch. Never force or switch revisions."""
     if run("git", "rev-parse", "HEAD") != head or run("git", "branch", "--show-current") != BRANCH:
-        raise RuntimeError("Resume from the original pilot branch and commit")
+        raise RuntimeError("Resume from the original V1 branch and commit")
     if run("git", "status", "--porcelain", "--untracked-files=no"):
         raise RuntimeError("Tracked files changed in the locked checkout")
     remote = run("git", "remote", "get-url", "--push", "--all", "origin")

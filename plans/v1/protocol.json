@@ -1,0 +1,19 @@
+{
+ "run":"v1-20261217a","start":"2026-12-17T05:20:58+00:00","checkpoint":"2026-12-19T05:20:58+00:00","cutoff":"2026-12-20T05:20:58+00:00",
+ "fold":0,"previously_examined":true,"training":[1701,1702,1703],"streams":{"panel":2101,"environment":3101,"planner":4101,"simulation":5101,"bootstrap":6101,"diagnostics":7101},
+ "twins":["p4c","p40","p4d","gru","transformer","mamba3","patchtst","chronos","qwen"],
+ "panel":["p4c","gru","transformer","residual"],"policies":["equal","greedy","cem","ppo","rppo"],
+ "reference":"Historical P0 and P2. Dose residual below 1e-7, chronology, learning order, tests, washout and feasibility.",
+ "panel_gate":{"absolute_rate_max":100,"min_terminal_contrast":1e-8,"draws":16,"max_bad_fraction":0,"criterion":"mean ascending midrank of mean visit RMSE, mean calendar RMSE, absolute SD discrepancy, absolute 90 percent coverage error and mean absolute signed bias by dose 0.5 and gap 7 days. Break ties by 30 day RMSE then cost."},
+ "prefix":"five complete visits, all tasks for context. Score targets only at first eligible complete visit per window. Conditional supplied task timing and duration proxies, no future measured rates or doses. Unknown future actions unsupported except native controls. Exclude episode -1 from loss.",
+ "horizons":[[1,1],[5,5],[14,21],[30,37]],"eligibility":"report full 200 and held-out 30 A. Match gains to exact A masks by horizon and intersection. Next complete visit after count prefix for learning.",
+ "personalization":"hierarchical VI with neutral initialization, all scales free. Two starts on training diagnostic. Compare one conditional learning effect with dense quadrature. Finite covariance and standardized location discrepancy below 0.25. Log failures. Prefix-conditioned Gaussian approximation to personal effects with OU innovations.",
+ "vi":{"steps":300,"warmup":60,"validation_every":25,"samples":128,"starts":[0,1],"convergence_relative":0.01},
+ "neural":{"widths":[64,128],"blocks":2,"learning_rate":0.001,"epochs":100,"min_epochs":10,"patience":10,"criterion":"mean validation one and five visit RMSE","window":32,"stride":16,"coverage":"all targets including after 48","mamba":"Mamba-3 SISO mamba-ssm 2.3.2.post1","patch_length":4,"foundation":"frozen local vector states, learned action, time and uncertainty head. Revisions in bases.lock."},
+ "environment":"bootstrap 808 people with replacement using environment seed. Independent fit and validation choice. Disjoint training halves of 404. Compare P4C with lowest validation error neural model.",
+ "cem":{"horizon":14,"candidates":64,"elite":8,"iterations":2,"replan":7,"point":"conditional mean, equal continuation through retention, common planning stream"},
+ "ppo":{"primary_min":250000,"primary_max":1000000,"restricted":250000,"validate_every":24576,"extend":"continue when last validation improves and wall time permits","action":"shared sequential integer allocations with task, day and stop masks. Restricted comparison uses eight weekly choices."},
+ "evaluation":{"patients":30,"replicates":8,"decisions":24,"train_days":168,"retention":182,"weeks_at_origin":52,"bootstrap":2000,"unit":"average replicates and seeds within person, resample patients with replacement and recompute ranks. Report seed variation and percentile intervals. Midranks, negative error and regret, positive agreement and gain. Exclude winning family separately."},
+ "capabilities":{"explain":{"dose":[0,1,3,6],"rest":[1,7,14,30],"neutral":0.0001},"intervene":{"plans":32,"draws":16},"learn":{"observations":[0,5,10,20],"weeks":[0,2,4,8],"conditions":["updated","frozen"]},"diverse":{"plans":[0,1,12],"paths":128,"process":"draw parameters once, propagate process and independent noisy observations"}},
+ "restart":{"seconds":840,"rtol":1e-5,"atol":1e-6,"allocation_seconds":14400,"warning_seconds":300}
+}

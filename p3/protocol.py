@@ -8,9 +8,9 @@ MEAN=np.array([LAYERS["m_j"][k] for k in TASKS])
 NOISE=np.array([config("test_noise")["sigma_pre_rounding_reps_per_s"][k] for k in TASKS])
 P95=np.array([config("covariates_A")["dose_p95"][k] for k in TASKS])
 TEST_DAYS=tuple(range(0,183,14))
-def validate(minutes):
+def validate(minutes, *, integral=False):
     a=np.asarray(minutes)
-    if a.shape!=(182,10) or not np.isfinite(a).all() or (a<0).any():
+    if a.shape!=(182,10) or not np.isfinite(a).all() or (a<0).any() or (integral and not np.equal(a,np.floor(a)).all()):
         raise ValueError("Expected finite nonnegative daily task minutes for days 0..181")
     if a[168:].any() or (a.sum(1)>60+1e-8).any() or (a.reshape(26,7,10).sum((1,2))>180+1e-8).any():
         raise ValueError("Training window or budget violation")

@@ -40,9 +40,9 @@ class ResumeTests(unittest.TestCase):
             clock.return_value = 0
             self.assertTrue(self.ck.due())
             first = self.save(1)
-            clock.return_value = 1799
+            clock.return_value = 839
             self.assertFalse(self.ck.due())
-            clock.return_value = 1800
+            clock.return_value = 840
             self.assertTrue(self.ck.due())
             self.save(2)
             (self.stage / "STOP").touch()

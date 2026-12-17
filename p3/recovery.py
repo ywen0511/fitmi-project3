@@ -59,7 +59,7 @@ def verify(path, key, commit):
 
 
 class Recovery:
-    """One writer per immutable job. Save at safe boundaries at least every 30 minutes."""
+    """One writer per immutable job. Save at safe boundaries at least every 14 minutes."""
     def __init__(self, job, *, store=STORE, commit=None):
         self.commit = commit or subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
@@ -71,7 +71,7 @@ class Recovery:
         return bool(os.getenv("P3_WORK")) and (Path(os.environ["P3_WORK"]) / "STOP").exists()
 
     def due(self):
-        return self.stopping() or self.last is None or time.monotonic() - self.last >= 1800
+        return self.stopping() or self.last is None or time.monotonic() - self.last >= 840
 
     def generations(self):
         return sorted((p for p in self.path.glob("g*") if re.fullmatch(r"g[0-9]{16}", p.name)),

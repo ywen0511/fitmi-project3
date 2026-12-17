@@ -40,7 +40,7 @@ class DeferredDelivery(unittest.TestCase):
         if args[:2] == ("git", "rev-parse"):
             return self.head
         if args[:2] == ("git", "branch"):
-            return "codex/project3-pilot"
+            return "codex/project3-v1"
         if args[:2] == ("git", "status"):
             return ""
         if args[:2] == ("git", "remote"):
@@ -70,7 +70,7 @@ class DeferredDelivery(unittest.TestCase):
         self.assertEqual(self.invoke("--once"), 0)
         self.assertEqual(len(self.calls), 2)
         self.assertIn("push", self.calls[0])
-        self.assertEqual(self.calls[0][-1], self.head + ":refs/heads/codex/project3-pilot")
+        self.assertEqual(self.calls[0][-1], self.head + ":refs/heads/codex/project3-v1")
         self.assertNotIn("--force", self.calls[0])
         self.assertEqual(self.calls[1][1:], ("scripts/publish.py", "trial", "--upload"))
         self.snapshot.assert_called_once()
