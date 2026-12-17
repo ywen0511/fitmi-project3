@@ -57,6 +57,8 @@ def queue(mode):
         pending=[k for k in keys if k not in running and k not in done and k not in failed]
         active=sum(1 for p,a,g in running.values() if not g)
         started=False
+        cuda_jobs=sum(int(g) for p,a,g in running.values())
+        busy=False
         for k in sorted(pending,key=lambda x:(state(x).get('status')!='complete',priority(x))):
             r=state(k)
             phase=r.get('status','planned')
@@ -72,14 +74,20 @@ def queue(mode):
                 action='resume' if phase=='paused' else 'run'
             else:continue
             gpu=jobs[k]['gpu']
-            if gpu and not free():continue
+            if gpu:
+                if busy or cuda_jobs>=7:continue
+                if not free():
+                    busy=True
+                    continue
             if not gpu and active>=4:continue
             with (folder/(k+'.log')).open('a') as log:
                 p=subprocess.Popen([sys.executable,'scripts/v2.py',action,k],stdout=log,stderr=log,cwd=ROOT)
             running[k]=p,action,gpu
             print(k,action,'launched',p.pid,flush=True)
             started=True
-            if gpu:time.sleep(17)
+            if gpu:
+                cuda_jobs+=1
+                time.sleep(17)
             else:active+=1
             if time.time()>=cutoff:break
         if not running and not pending and failed:raise SystemExit('failed cells require review')

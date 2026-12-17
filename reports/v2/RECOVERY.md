@@ -4,7 +4,7 @@ Each completed patient batch contains 48 plans with 16 simulations each. This ta
 
 | Partition | Verified UTC | Completed batches | Completed paths | Saved copies | Retired copies | Attempt |
 |---|---|---:|---:|---:|---:|---:|
-| [0](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v2-20261217a-panelpart-0-e21b55bcdeba720c) | 2026-12-17 20:07 | 7 | 5376 | 2 | 11 | 2 |
+| [0](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v2-20261217a-panelpart-0-975a7beb46ad229c) | 2026-12-17 20:44 | 9 | 6912 | 2 | 5 | 2 |
 | [1](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v2-20261217a-panelpart-1-6fa663cc611644d3) | 2026-12-17 20:02 | 7 | 5376 | 2 | 2 | 2 |
 | [2](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v2-20261217a-panelpart-2-96a1dbcc01b164e0) | 2026-12-17 20:01 | 7 | 5376 | 2 | 2 | 2 |
 | [3](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v2-20261217a-panelpart-3-8306b3e53a211e2d) | 2026-12-17 20:03 | 7 | 5376 | 2 | 2 | 2 |
@@ -12,4 +12,4 @@ Each completed patient batch contains 48 plans with 16 simulations each. This ta
 | [5](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v2-20261217a-panelpart-5-8d762a54a99565b7) | 2026-12-17 20:05 | 7 | 5376 | 2 | 2 | 2 |
 | [6](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v2-20261217a-panelpart-6-628d45d160e3c78f) | 2026-12-17 20:08 | 7 | 5376 | 2 | 3 | 2 |
 
-Across seven partitions these releases cover 49 of 51 complete patient batches and 37,632 of 39,168 paths. Partial days are excluded. The complete comparison still requires panel reassembly, all locked probes and independent numerical replay.
+Across seven partitions these releases cover 51 of 51 complete patient batches and 39,168 of 39,168 paths. Partial days are excluded. The complete comparison additionally requires the ordered panel union, all locked probes and independent numerical replay.

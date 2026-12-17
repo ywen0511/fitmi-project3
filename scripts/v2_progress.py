@@ -33,6 +33,6 @@ def report():
         total+=count
         stamp=datetime.datetime.fromtimestamp(proof['verified_unix'],datetime.timezone.utc).strftime('%Y-%m-%d %H:%M')
         rows.append(f"| [{n}](https://github.com/ywen0511/fitmi-project3/releases/tag/{proof['tag']}) | {stamp} | {count} | {count*768} | {len(proof['retained'][rec.key])} | {proof['retired']} | {r['attempt']} |")
-    rows+=['',f'Across seven partitions these releases cover {total} of 51 complete patient batches and {total*768:,} of 39,168 paths. Partial days are excluded. The complete comparison still requires panel reassembly, all locked probes and independent numerical replay.']
+    rows+=['',f'Across seven partitions these releases cover {total} of 51 complete patient batches and {total*768:,} of 39,168 paths. Partial days are excluded. The complete comparison additionally requires the ordered panel union, all locked probes and independent numerical replay.']
     (ROOT/'reports/v2/RECOVERY.md').write_text('\n'.join(rows)+'\n')
 if __name__=='__main__':report()

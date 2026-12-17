@@ -37,7 +37,7 @@ def report():
         model=jobs[key]['model']
         if phase!='excluded' and str(model) in architecture and not architecture[str(model)]['validated']:
             science='upstream or component evidence unresolved'
-        if model in (12,13,14,21) and key!='posterior' and not key.startswith('nuts-'):
+        if phase!='excluded' and model in (12,13,14,21) and key!='posterior' and not key.startswith('nuts-'):
             science='posterior unsupported for adaptive claims'
         if (REC/(key+'.verified')).exists():
             receipt=read(REC/(key+'.verified'))
@@ -101,7 +101,11 @@ def report():
     write('FEEDBACK',probe)
     status=(OUT/'STATUS.md').read_text().split('## Snapshot')[0].rstrip()
     date=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
-    write('STATUS',[status,'','## Snapshot on '+date,'',f"Of {len(jobs)} jobs including supplemental diagnostics, {totals['complete']} finished, {totals['restored']} passed encrypted restoration, {totals['replayed']} passed numerical replay, {totals['running']} running, {totals['paused']} paused and {totals['planned']} planned. {totals['failed']} currently have failed execution status. All {len(slots)} downstream slots remain pending. See [Qwen recovery](RECOVERY.md), [acceptance](ACCEPTANCE.md), [screening](SCREENING.md), [release and compute accounting](COMPUTE.md) and the [ledger](RUN_LEDGER.md)."])
+    future="All 1,514 downstream slots remain pending."
+    if (DIR/'expanded.json').exists():
+        future=f"{len(slots):,} downstream slots are assigned by the [selection report](SELECTION.md). The register records {totals['excluded']} exclusions."
+        status=status.replace('Scheduling still requires panel selection and the fold locks.','Panel selection has been committed. Test outcomes require the bilateral lock.')
+    write('STATUS',[status,'','## Snapshot on '+date,'',f"Of {len(jobs)} jobs including supplemental diagnostics, {totals['complete']} finished, {totals['restored']} passed encrypted restoration, {totals['replayed']} passed numerical replay, {totals['running']} running, {totals['paused']} paused and {totals['planned']} planned. {totals['failed']} currently have failed execution status. {future} See [Qwen recovery](RECOVERY.md), [acceptance](ACCEPTANCE.md), [screening](SCREENING.md), [release and compute accounting](COMPUTE.md) and the [ledger](RUN_LEDGER.md)."])
     print(totals)
 
 def gate():
