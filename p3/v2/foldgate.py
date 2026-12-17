@@ -20,6 +20,10 @@ def run(c):
     gate=probes(twin,d,key,c.s,c.poll,mask,seed,expected)
     c.s.update(step=len(c.s['ids']),examples=len(c.s['ids'])*64*8*2)
     evidence={}
+    if hasattr(twin,"net") and "transition_trace" not in c.s:
+        from .tracing import trace
+        c.s["transition_trace"]=trace(twin,d,int(mask[0]),seed,c.poll)
+        c.poll(milestone=True)
     if r['slot']==0 and seed==1701:
         from .fixed import simulated_truth
         import numpy as np
