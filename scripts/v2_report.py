@@ -56,7 +56,7 @@ def report():
                     probe.append(f"| [{NAMES[jobs[key]['model']-1]}]({link+key}) | {f['responsive']} | {proof['result']['repeated']} | {f['span'][2]:.6g} | {f['max_span']:.6g} | {f['rank_changes']} | {f['action_changes']} |")
         titles.append(f'| {key} | {phase} | {integrity} | {replay} | {science} | — |')
     slots=read(DIR/'expanded.json') or expand([None]*5)
-    for k in slots:titles.append(f'| {k} | planned | — | — | pending | — |')
+    for k in sorted(slots.keys()-jobs.keys()):titles.append(f'| {k} | planned | — | — | pending | — |')
     write('ACCEPTANCE',titles)
     write('COMPUTE',delivery)
     screen=['# Development panel screening','','Only authenticated restored results appear here. The primary comparison uses conditional visit predictions with observed duration as a proxy. The native controls have their own next-task target. No family has passed the full promotion procedure yet.','',
@@ -83,4 +83,36 @@ def report():
     date=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
     write('STATUS',[status,'','## Snapshot on '+date,'',f"Of {len(jobs)} jobs including supplemental diagnostics, {totals['complete']} finished, {totals['restored']} passed encrypted restoration, {totals['running']} are running and {totals['paused']} are paused and {totals['planned']} are planned. {totals['failed']} currently have failed execution status. All {len(slots)} downstream slots remain pending. See [acceptance](ACCEPTANCE.md), [screening](SCREENING.md), [release and compute accounting](COMPUTE.md) and the [ledger](RUN_LEDGER.md)."])
     print(totals)
-if __name__=='__main__':report()
+
+def gate():
+    import numpy as np
+    from p3.v2.selection import receipt
+    result=receipt('milestone')
+    s=load('milestone',True)
+    commit=read(REC/'milestone.json')['commit']
+    summary=['# Development feedback gate','',
+        f"Production revision [{commit[:12]}](https://github.com/ywen0511/fitmi-project3/commit/{commit}). [Encrypted trajectories and intervention traces]({link}milestone).",
+        '',f"Fresh-process replay matched {result['trajectories']} of 6 paths, {result['decisions']} of 144 weekly choices and both rounds of plan values through washout and the day-182 assessment. Each twin used the same three development cases. The independent LSTM environment trained on a disjoint half of the development pool.",
+        '', '| Role | Probes | Responsive | Rank changes | Allocation changes | Median contrast span | Maximum span | Maximum repeat difference | Failed checks |',
+        '|---|---:|---:|---:|---:|---:|---:|---:|---:|']
+    hashes=[]
+    for m,role in [(5,'GRU'),(14,'P4C'),(4,'Environment LSTM')]:
+        key='development-'+str(m)
+        v=s['metrics'][key]
+        proof=digest(restored(key))
+        assert v['checkpoint']==proof and v['passed']
+        rows=[r for b in s[key]['blocks'] for r in b['rows']]
+        assert len(rows)==v['probes']==384
+        difference=max(np.max(np.abs(np.subtract(r[name],r['replay_'+name]))) for r in rows for name in ('high','low'))
+        summary.append(f"| {role} | {len(rows)} | {v['responsive']} | {v['rank_changes']} | {v['action_changes']} | {v['span'][2]:.7g} | {v['max_span']:.7g} | {difference:.7g} | 0 |")
+        hashes.append(f"- [{role}]({link+key}) `{proof}`")
+    f=s['metrics']['fixtures']
+    summary+=['',f"The positive fixture reversed the preferred task with span {f['positive']['span']:.7g}. The null and the deliberately restored V1 common offset both left the allocation unchanged, with spans {f['null']['span']:.7g} and {f['shortcut']['span']:.7g}. The checker rejected the common offset. All three fixture outcomes matched their specification.",
+        '', 'Each probe varies one revealed response at weeks 2, 12 or 22. The span measures the largest change in a pairwise comparison among 64 first-round candidates. Zero checks failed on replay, withheld updates or private-input perturbations. Rank changes include small numerical differences. Responsiveness requires a span exceeding ten times the locked tolerance. Multiple probes come from each person.',
+        '', 'This passes the development loop requirement only. The primary posterior diagnostic failed convergence. These tests establish neither improved retained gain nor clinical efficacy.',
+        '', '## Restored fit SHA-256 values','',*hashes,'','## Reproduction','','```bash','"$UCB_PYTHON" scripts/v2.py verify milestone','"$UCB_PYTHON" scripts/v2_report.py','```']
+    write('GATE',summary)
+
+if __name__=='__main__':
+    report()
+    if (REC/'milestone.replayed').exists():gate()

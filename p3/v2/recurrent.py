@@ -72,7 +72,7 @@ class Recurrent:
     def values(self,state,x,week):
         # State at decision includes this week's assessment, if scheduled.
         a=self.f(x).flatten(0,1)
-        current=tuple(v.repeat_interleave(64,dim=0) for v in state)
+        current=tuple(v.repeat_interleave(x.shape[1],dim=0) for v in state)
         start=7*week
         tests=torch.full_like(a[:,0],.25)
         for day in range(start,182):
@@ -80,4 +80,4 @@ class Recurrent:
             u=a[:,day-start] if day-start<a.shape[1] else self.equal[day].expand(len(a),-1)
             current=self.event(current,u,day)[0]
         endpoint=self.event(current,tests,182,True)[1]
-        return (endpoint.double()@self.beta+float(pr.score(np.zeros(10),78))).reshape(-1,64).cpu().numpy()
+        return (endpoint.double()@self.beta+float(pr.score(np.zeros(10),78))).reshape(-1,x.shape[1]).cpu().numpy()

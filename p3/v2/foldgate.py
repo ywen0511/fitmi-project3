@@ -35,4 +35,15 @@ def run(c):
             simulator=engine(c,e,data['id'],data)
             store=c.s.setdefault(world,{})
             evidence[role]=probes(simulator,e,world,store,c.poll,mask,3101,common)
+            from .fixed import simulate,analyse
+            from .loop import pack
+            result=c.s.setdefault('world_calibration',{}).setdefault(role,dict(paths=[]))
+            for i in mask[len(result['paths']):]:
+                paths=simulate(simulator,int(i),3101,n=16,stream=2,poll=c.poll,
+                               recovery=result.setdefault('boundary',{}),chunk=4)
+                result['paths'].append(pack(dict(person=i,tests=paths,scores=analyse(paths))))
+                c.poll(milestone=True)
+            q=np.stack([v['scores'].numpy().mean(0) for v in result['paths']])
+            result['universal']=int(q.mean(0).argmax())
+            evidence[role]['distinct_winners']=int(len(np.unique(q.argmax(1))))
     c.finish(dict(feedback=gate,validation_A=len(mask),seed=seed,fold=fold,worlds=evidence))

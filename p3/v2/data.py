@@ -73,7 +73,9 @@ class Cohort:
 
 
 def split_rows(rows,axis='visits',limit=5):
-    if axis=='observations':n=min(limit,len(rows))
+    if axis=='observations':
+        seen=np.flatnonzero(rows[:,8]>=0)
+        n=0 if not limit else int(seen[limit-1])+1 if len(seen)>=limit else len(rows)
     elif axis=='weeks':n=int((rows[:,3]<limit*7).sum())
     else:n=int((rows[:,2]<=limit).sum())
     i=n
