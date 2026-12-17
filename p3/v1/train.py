@@ -13,6 +13,14 @@ def run(c):
     if kind=='environment':name=load('selection')['winner']
     d=Cohort(kind if kind in ('panel','environment') else 'study')
     s=c.s
+    if not name.startswith("p4") and not s.get("trained"):
+        import os,sys,subprocess,torch
+        if not os.environ.get("V1_FIT_CHILD"):
+            code=subprocess.call([sys.executable,*sys.argv],env=dict(os.environ,V1_FIT_CHILD="1"))
+            if code:raise SystemExit(code)
+            c.__init__(job)
+            assert c.s["trained"]
+            return run(c)
     if name.startswith('p4'):
         assert load('posterior-check')['metrics']['passed']
         def validate(model):
@@ -23,6 +31,10 @@ def run(c):
     else:
         from .neural import fit
         model=fit(c,d,name)
+        if not s.get("trained"):
+            s.update(trained=True,peak=torch.cuda.max_memory_allocated() if c.gpu_start else 0)
+            c.save()
+            return
     s['family']=name
     s['seconds']=c.elapsed()
     rows=list(predictions(model,d,d.val,draws=128))

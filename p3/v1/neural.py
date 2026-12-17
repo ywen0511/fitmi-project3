@@ -91,6 +91,7 @@ def windows(d,people,residual=None):
 
 
 def unpack(model,d,a):
+    if "_validation" in model:return model["_validation"][int(a[0,0])]
     if '_net' not in model:
         with torch.random.fork_rng(devices=[]):
             net=Response(model['name'],model['width'],model['dim']).float()
@@ -129,6 +130,7 @@ def save_net(net,name,width,dim,residual,d):
 def fit(c,d,name,small=False):
     from .dynamics import predictions,criterion
     s=c.s
+    if s.get("trained"):return s["model"]
     cfg=CFG['neural']
     if c.job['kind']=='fit' and c.seed==1701:
         winner=min((load(k) for k in c.job['dependencies']),key=lambda a:a['metrics']['criterion'])
@@ -146,7 +148,11 @@ def fit(c,d,name,small=False):
         dim=emb.size(-1)
     s['coverage']=dict(windows=len(x),observations=int(f[:,:,6].sum()),late=int(sum(f[i,:,6].sum().item() for i,k in enumerate(keys) if k[2]>=48)),
                        episodes=len(set(k[:2] for k in keys)),max_index=max(k[2] for k in keys))
+    people=d.val[:5] if small else d.val
+    prefix=[split_rows(d.rows[i])[0] for i in people]
+    vx=torch.tensor(np.stack([features(a[a[:,1]==j]) for a in prefix for j in range(20)]))
     c.cuda()
+    vx=vx.cuda();vt=torch.arange(20,device="cuda").repeat(len(people))
     with torch.random.fork_rng(devices=[0]):
         net=Response(name,width,dim).float().cuda()
     opt=torch.optim.AdamW(net.parameters(),lr=.001)
@@ -171,7 +177,13 @@ def fit(c,d,name,small=False):
             s.update(loss=float(loss.detach()),norm=float(norm),net=net.state_dict(),opt=opt.state_dict(),cursor=start+len(idx),step=s.get('step',0)+1,examples=s.get('examples',0)+int(mask.sum()))
             c.poll()
         model=save_net(net,name,width,dim,residual,d)
-        val=criterion(list(predictions(model,d,d.val[:5] if small else d.val)))
+        people=d.val[:5] if small else d.val
+        if not dim:
+            with torch.no_grad():
+                z=net(vx,vt).cpu().numpy().reshape(len(people),20,-1)
+                model["_validation"]=dict(zip(people,z))
+        val=criterion(list(predictions(model,d,people)))
+        model.pop("_validation",None)
         model.pop('_net',None)
         s.setdefault('curve',[]).append([epoch+1,s['loss'],val,s['norm']])
         better=val<s.get('best',float('inf'))

@@ -93,9 +93,9 @@ class Cell:
         size=(self.out/'state.pt').stat().st_size
         usage=shutil.disk_usage(self.out)
         provenance=dict(commit=self.rec.commit,job=self.job,signature=self.signature,
-                        host_class='RTX PRO 6000 Blackwell',device=self.device,started=datetime.fromtimestamp(self.start,timezone.utc).isoformat(),
+                        host_class='RTX PRO 6000 Blackwell',device='cuda' if self.gpu_seconds() else self.device,started=datetime.fromtimestamp(self.start,timezone.utc).isoformat(),
                         ended=now(),seconds=self.elapsed(),gpu_hours=self.gpu_seconds()/3600,
-                        gpu_peak=torch.cuda.max_memory_allocated() if self.gpu_start else None,
+                        gpu_peak=torch.cuda.max_memory_allocated() if self.gpu_start else self.s.get('peak'),
                         ram_peak_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                         free=usage.free,used=usage.used,estimated_next_write=2*size,quota=os.getenv('P3_QUOTA_BYTES','unreported'),
                         examples=self.s.get('examples',0),steps=self.s.get('step',0),validation=self.s.get('curve',[]),
