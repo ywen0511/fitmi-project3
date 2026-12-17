@@ -123,3 +123,9 @@ Elapsed time includes initialization. CUDA time measures process access only. De
 | [nuts-27102](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-nuts-27102) | 5878.88 | 0.00000 | 0 | - | - | 1178 | 3000 | 1500 | - | - | - |
 | [nuts-27103](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-nuts-27103) | 5903.02 | 0.00000 | 0 | - | - | 1178 | 3000 | 1500 | - | - | - |
 | [nuts-27104](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-nuts-27104) | 5936.17 | 0.00000 | 0 | - | - | 1179 | 3000 | 1500 | - | - | - |
+| [panelpart-1](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-panelpart-1) | 15383.60 | 4.27111 | 1190 | 55.2 | 16314 | 4972 | 7 | 5376 | - | - | - |
+| [panelpart-2](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-panelpart-2) | 15293.72 | 4.24643 | 1190 | 46.6 | 16315 | 4970 | 7 | 5376 | - | - | - |
+| [panelpart-3](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-panelpart-3) | 15344.22 | 4.26044 | 1190 | 40.6 | 16314 | 4971 | 7 | 5376 | - | - | - |
+| [panelpart-4](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-panelpart-4) | 15354.99 | 4.26340 | 1190 | 38.0 | 16314 | 4970 | 7 | 5376 | - | - | - |
+| [panelpart-5](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-panelpart-5) | 15438.26 | 4.28653 | 1191 | 28.5 | 16314 | 4970 | 7 | 5376 | - | - | - |
+| [panelpart-6](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-panelpart-6) | 15363.39 | 4.26558 | 1190 | 31.7 | 16314 | 4970 | 7 | 5376 | - | - | - |

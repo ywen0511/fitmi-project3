@@ -44,22 +44,22 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | inner-7-1 | complete | restored | replayed | upstream or component evidence unresolved | — |
 | refit-7 | complete | restored | replayed | upstream or component evidence unresolved | — |
 | screen-7 | complete | restored | replayed | upstream or component evidence unresolved | — |
-| fixed-7 | complete | restored | pending | upstream or component evidence unresolved | — |
+| fixed-7 | complete | restored | replayed | upstream or component evidence unresolved | — |
 | inner-8-0 | complete | restored | replayed | pending | — |
 | inner-8-1 | complete | restored | replayed | pending | — |
 | refit-8 | complete | restored | replayed | pending | — |
 | screen-8 | complete | restored | replayed | pending | — |
-| fixed-8 | complete | restored | pending | pending | — |
+| fixed-8 | complete | restored | replayed | pending | — |
 | inner-9-0 | complete | restored | replayed | pending | — |
 | inner-9-1 | complete | restored | replayed | pending | — |
 | refit-9 | complete | restored | replayed | pending | — |
 | screen-9 | complete | restored | replayed | pending | — |
-| fixed-9 | complete | restored | pending | pending | — |
+| fixed-9 | complete | restored | replayed | pending | — |
 | inner-10-0 | complete | restored | replayed | pending | — |
 | inner-10-1 | complete | restored | replayed | pending | — |
 | refit-10 | complete | restored | replayed | pending | — |
 | screen-10 | complete | restored | replayed | pending | — |
-| fixed-10 | complete | restored | pending | pending | — |
+| fixed-10 | complete | restored | replayed | pending | — |
 | inner-11-0 | complete | restored | replayed | pending | — |
 | inner-11-1 | complete | restored | replayed | pending | — |
 | refit-11 | complete | restored | replayed | pending | — |
@@ -87,18 +87,18 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | inner-15-1 | complete | restored | replayed | pending | — |
 | refit-15 | complete | restored | replayed | pending | — |
 | screen-15 | complete | restored | replayed | pending | — |
-| fixed-15 | complete | restored | pending | pending | — |
+| fixed-15 | complete | restored | replayed | pending | — |
 | inner-16-0 | complete | restored | replayed | upstream or component evidence unresolved | — |
 | inner-16-1 | complete | restored | replayed | upstream or component evidence unresolved | — |
 | refit-16 | complete | restored | replayed | upstream or component evidence unresolved | — |
 | screen-16 | complete | restored | replayed | upstream or component evidence unresolved | — |
-| fixed-16 | complete | restored | pending | upstream or component evidence unresolved | — |
+| fixed-16 | complete | restored | replayed | upstream or component evidence unresolved | — |
 | native-17 | complete | restored | replayed | pending | — |
 | inner-17-0 | complete | restored | replayed | pending | — |
 | inner-17-1 | complete | restored | replayed | pending | — |
 | refit-17 | complete | restored | replayed | pending | — |
 | screen-17 | complete | restored | replayed | pending | — |
-| fixed-17 | complete | restored | pending | pending | — |
+| fixed-17 | complete | restored | replayed | pending | — |
 | native-18 | complete | restored | replayed | pending | — |
 | inner-18-0 | complete | restored | replayed | pending | — |
 | inner-18-1 | complete | restored | replayed | pending | — |
@@ -109,29 +109,29 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | inner-19-1 | complete | restored | replayed | upstream or component evidence unresolved | — |
 | refit-19 | complete | restored | replayed | upstream or component evidence unresolved | — |
 | screen-19 | complete | restored | replayed | upstream or component evidence unresolved | — |
-| fixed-19 | complete | restored | pending | upstream or component evidence unresolved | — |
+| fixed-19 | complete | restored | replayed | upstream or component evidence unresolved | — |
 | inner-20-0 | complete | restored | replayed | pending | — |
 | inner-20-1 | complete | restored | replayed | pending | — |
 | refit-20 | complete | restored | replayed | pending | — |
 | screen-20 | complete | restored | replayed | pending | — |
-| fixed-20 | complete | restored | pending | pending | — |
+| fixed-20 | complete | restored | replayed | pending | — |
 | inner-21-0 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
 | inner-21-1 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
 | refit-21 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
 | screen-21 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
-| fixed-21 | complete | restored | pending | posterior unsupported for adaptive claims | — |
+| fixed-21 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
 | selection | planned | pending | pending | pending | — |
 | nuts-27101 | complete | restored | replayed | combined chains failed convergence | — |
 | nuts-27102 | complete | restored | replayed | combined chains failed convergence | — |
 | nuts-27103 | complete | restored | replayed | combined chains failed convergence | — |
 | nuts-27104 | complete | restored | replayed | combined chains failed convergence | — |
 | panelpart-0 | running | pending | pending | pending | — |
-| panelpart-1 | running | pending | pending | pending | — |
-| panelpart-2 | running | pending | pending | pending | — |
-| panelpart-3 | running | pending | pending | pending | — |
-| panelpart-4 | running | pending | pending | pending | — |
-| panelpart-5 | running | pending | pending | pending | — |
-| panelpart-6 | running | pending | pending | pending | — |
+| panelpart-1 | complete | restored | replayed | pending | — |
+| panelpart-2 | complete | restored | replayed | pending | — |
+| panelpart-3 | complete | restored | replayed | pending | — |
+| panelpart-4 | complete | restored | replayed | pending | — |
+| panelpart-5 | complete | restored | replayed | pending | — |
+| panelpart-6 | complete | restored | replayed | pending | — |
 | f1-world-primary | planned | — | — | pending | — |
 | f1-world-alternate | planned | — | — | pending | — |
 | f1-world-disjoint | planned | — | — | pending | — |
