@@ -115,7 +115,7 @@ class ResumeTests(unittest.TestCase):
         import subprocess
         import time
         # A real batch shell, dispatcher and worker, without a Slurm installation.
-        with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
+        with tempfile.TemporaryDirectory() as tmp:
             cwd = Path(tmp)
             for directory in ("scripts", "p3", "cluster"):
                 (cwd / directory).symlink_to(ROOT / directory, target_is_directory=True)
