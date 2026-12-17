@@ -173,3 +173,36 @@ def diagnostic(c,d):
 
 
 def run(c):diagnostic(c,Cohort('diagnostic'))
+
+
+def train(c,d,setting):
+    from p3.v1.dynamics import predictions,criterion,scores
+    from .runtime import load
+    name={12:'p40',13:'p4d',14:'p4c'}[c.job['model']]
+    def validation(model):return criterion(list(predictions(model,d,d.val)))
+    refit=c.job['kind']=='refit'
+    count=CFG['vi']['steps']
+    if refit:count=load(c.job['dependencies'][setting])['selected']
+    if c.job['kind']=='development':
+        starts=c.s.get('starts',[])
+        for j in range(len(starts),3):
+            p,q,model=optimize(c,d,name,count,c.seed+j,validation)
+            starts.append(dict(model=model,curve=c.s['curve'],selected=c.s['selected'],elbo=c.s['elbo'],
+                               best=c.s['best'],vi=c.s['vi'],optimizer=c.s['optimizer']))
+            c.s=dict(starts=starts,step=(j+1)*count,examples=(j+1)*count*p.n,lineage='three independent neutral starts')
+            c.poll(milestone=True)
+        setting=int(np.argmin([s['best'] for s in starts]))
+        c.s.update(starts[setting])
+    else:optimize(c,d,name,count,c.seed+setting,None if refit else validation)
+    s=c.s
+    a=s['elbo']
+    change=abs(np.mean(a[-50:])-np.mean(a[-100:-50]))/max(1e-12,abs(np.mean(a[-50:]))) if len(a)>=100 else 1.
+    if not refit:
+        rows=list(predictions(s['model'],d,d.val,draws=512))
+        table=scores(rows)
+        objective=criterion(rows);crps=float(np.mean([v['crps'] for v in table.values()]))
+        s['rows']=rows
+    else:objective=crps=None
+    s['model']['id']=c.job['model']
+    c.finish(dict(objective=objective,crps=crps,seconds=c.elapsed(),start=setting,
+                  change=float(change),converged=bool(change<.01),reference=load('posterior')['metrics']['accepted']))
