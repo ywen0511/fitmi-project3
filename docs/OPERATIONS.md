@@ -18,6 +18,10 @@ git push -u origin HEAD:refs/heads/codex/project3-gpu
 
 On the login host, set any required Slurm account and partition via the site's SBATCH_ACCOUNT and SBATCH_PARTITION variables. Override only operational options when needed. The launcher requests one GPU and one node per job and does not require multi-node DDP. If the site requires gres instead of gpus, adapt that option once and record the change. Use the scheduler for all computation. Keep the monitor on a permitted submit host.
 
+## Interruptible pilot runs
+
+Follow the [mandatory recovery procedure](../AGENTS.md#mandatory-interruption-and-restart-procedure) before submitting any pilot job. Plan at most four hours per allocation. The shared recovery store, worker save calls and persistent coordinator are all required. A fresh stage ID with the same locked job JSON and source revision finds existing checkpoints automatically. The private recovery releases supplement final results.
+
 ## Worker interface
 
 A worker is a trusted, committed Python script run as `python workers/NAME.py /path/to/job.json` from the checkout. Set `PYTHONPATH` to the checkout for package imports. It reads one JSON data record, never shell text. It gets P3_STAGE, P3_JOB_INDEX, P3_WORK and P3_EXPORT. Keep raw logs, local resume files, model downloads and scratch in P3_WORK or other ignored private storage. Write ONLY approved release artifacts to P3_EXPORT. Do not link to arbitrary files. Use paths relative to the export tree in all manifests.
@@ -42,7 +46,7 @@ Run the monitor in a persistent session and verify `gh` authentication there. Sl
 The registry generates **templates**, not completed workers. For environment selection run `python scripts/grid.py select-v1 environments`. The 24 jobs use the development panel only. After selecting one environment, retain only the winner for the five outer fits. For the two comparisons use the same planner across eligible twins and the same P4C twin across policies. Add explicit evaluation, oracle, sensitivity and bootstrap stages. Freeze each jobs.json in the source branch under plans/STAGE.json and copy it into the ignored runs tree for execution. Keep only non-sensitive configuration in job JSON. For example, once workers/twin.py exists, has passed acceptance tests, and has been committed and pushed:
 
 ```bash
-export PYTHONPATH="$PWD" P3_TIME=12:00:00 P3_CPUS=4 P3_MAX_GPU=8
+export PYTHONPATH="$PWD" P3_TIME=04:00:00 P3_CPUS=4 P3_MAX_GPU=8
 python scripts/grid.py twins-v1 twins
 mkdir -p plans
 cp runs/twins-v1/jobs.json plans/twins-v1.json
