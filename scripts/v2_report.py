@@ -54,6 +54,8 @@ def report():
             mean=round(sum(s[1] for s in samples)/len(samples),1) if samples else '-'
             peak=round(p['gpu_peak']/2**20) if p['gpu_peak'] else '-'
             delivery.append(f"| [{key}]({link+key}) | {p['seconds']:.2f} | {p['gpu_hours']:.5f} | {len(samples)} | {mean} | {peak} | {p['ram_peak_kib']//1024} | {p['steps']} | {p['examples']} | {data.get('epoch','-')} | {data.get('selected','-')} | {data.get('parameters','-')} |")
+            if key.startswith("nuts-") and (OUT/'POSTERIOR.md').exists() and 'combined diagnostic failed' in (OUT/'POSTERIOR.md').read_text():
+                science='combined chains failed convergence'
             if key=="posterior" and not v["accepted"]:science="failed convergence";replay="failed, undefined tail ESS"
             proof=read(REC/(key+'.replayed'))
             if proof.get('hash')==r['hash'] and proof.get('verifier')==code(key):

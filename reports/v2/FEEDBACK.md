@@ -12,3 +12,4 @@ Each comparison uses 786 locked probes across weeks 2, 12 and 22, with warm, col
 | [ou](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-fixed-11) | 786 | 114 | 0.0255748 | 0.204017 | 786 | 130 |
 | [p40](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-fixed-12) | 587 | 114 | 0.000529654 | 0.153895 | 647 | 87 |
 | [p4d](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-fixed-13) | 325 | 114 | 0.000204904 | 0.0817249 | 489 | 80 |
+| [p4c](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-fixed-14) | 396 | 114 | 0.000286335 | 0.0941695 | 473 | 91 |

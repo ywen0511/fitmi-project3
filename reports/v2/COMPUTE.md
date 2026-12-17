@@ -119,3 +119,7 @@ Elapsed time includes initialization. CUDA time measures process access only. De
 | [refit-21](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-refit-21) | 117.73 | 0.03205 | 48 | 0.7 | 188 | 1904 | 378 | 3442446 | 63 | 63 | 123842 |
 | [screen-21](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-screen-21) | 3.14 | 0.00054 | 0 | - | 12 | 1424 | 1 | 686 | - | - | - |
 | [fixed-21](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-fixed-21) | 554.36 | 0.15368 | 233 | 17.0 | 89 | 1988 | 51 | 39168 | - | - | - |
+| [nuts-27101](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-nuts-27101) | 5924.36 | 0.00000 | 0 | - | - | 1178 | 3000 | 1500 | - | - | - |
+| [nuts-27102](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-nuts-27102) | 5878.88 | 0.00000 | 0 | - | - | 1178 | 3000 | 1500 | - | - | - |
+| [nuts-27103](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-nuts-27103) | 5903.02 | 0.00000 | 0 | - | - | 1178 | 3000 | 1500 | - | - | - |
+| [nuts-27104](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-nuts-27104) | 5936.17 | 0.00000 | 0 | - | - | 1179 | 3000 | 1500 | - | - | - |

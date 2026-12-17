@@ -82,7 +82,7 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | inner-14-2 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
 | refit-14 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
 | screen-14 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
-| fixed-14 | complete | restored | pending | posterior unsupported for adaptive claims | — |
+| fixed-14 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
 | inner-15-0 | complete | restored | replayed | pending | — |
 | inner-15-1 | complete | restored | replayed | pending | — |
 | refit-15 | complete | restored | replayed | pending | — |
@@ -121,10 +121,10 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | screen-21 | complete | restored | replayed | posterior unsupported for adaptive claims | — |
 | fixed-21 | complete | restored | pending | posterior unsupported for adaptive claims | — |
 | selection | planned | pending | pending | pending | — |
-| nuts-27101 | running | pending | pending | pending | — |
-| nuts-27102 | running | pending | pending | pending | — |
-| nuts-27103 | running | pending | pending | pending | — |
-| nuts-27104 | running | pending | pending | pending | — |
+| nuts-27101 | complete | restored | replayed | combined chains failed convergence | — |
+| nuts-27102 | complete | restored | replayed | combined chains failed convergence | — |
+| nuts-27103 | complete | restored | replayed | combined chains failed convergence | — |
+| nuts-27104 | complete | restored | replayed | combined chains failed convergence | — |
 | panelpart-0 | running | pending | pending | pending | — |
 | panelpart-1 | running | pending | pending | pending | — |
 | panelpart-2 | running | pending | pending | pending | — |
