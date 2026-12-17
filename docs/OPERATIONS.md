@@ -4,9 +4,9 @@ Read [the scientific assignment](../AGENTS.md) first. The cluster worker impleme
 
 ## Bootstrap and preflight
 
-1. Activate an isolated Python 3.11 reference environment and run the setup commands in the handoff. The second private release supplies an independent assessment cohort. The input loader verifies SHA-256 before use. On re-entry a modified local file fails the check. Quarantine it under restricted scratch, then fetch fresh data. Do not commit data.
+1. Follow the [single uv environment instructions](../AGENTS.md#one-mandatory-uv-environment-for-the-entire-pilot). Set UCB_PROJ_ENV to the same absolute shared path ending in /ucb_proj on the coordinator and all nodes. Run `source scripts/ucb_env.sh --require` in every new shell after initial setup. Use the Slurm job name `ucb_proj` for all CPU and GPU jobs. The second private release supplies an independent assessment cohort. The input loader verifies SHA-256 before use. On re-entry a modified local file fails the check. Quarantine it under restricted scratch, then fetch fresh data. Do not commit data.
 2. Inspect scheduler resources with site-provided commands such as `sinfo`, `scontrol show partition` and, inside an allocation, `nvidia-smi`. Confirm whether the two nodes share a filesystem. Request the approved partition/account and wall time only. Limit concurrent allocations across **all** arrays to eight A100 GPUs total. Use one shared read-only code revision with private scratch for each run. If there is no shared filesystem, stage inputs via approved internal cluster storage and return outputs to the login host before publishing. No third-party transit or inference.
-3. Pre-cache permitted model weights with pinned hashes in a restricted directory outside Git. Install cluster-compatible PyTorch and tested variants of each method in separate environments as needed. Save exact runtime locks, binary versions and environment hashes without secrets. Set `report_to=[]`, `push_to_hub=False`, disable remote logging and use local-only model loading. Source `cluster/offline.sh` for execution. The environment flags are additional precautions, not a network firewall. Use cluster controls to deny worker egress where available. Never use external LLM APIs or log patient histories.
+3. Pre-cache permitted model weights with pinned hashes in a restricted directory outside Git. Install a single compatible package set in `ucb_proj` with `uv pip install --python "$UCB_PYTHON"` before starting jobs. Save exact runtime locks, binary versions and environment hashes without secrets. Set `report_to=[]`, `push_to_hub=False`, disable remote logging and use local-only model loading. Source `cluster/offline.sh` for execution. The environment flags are additional precautions, not a network firewall. Use cluster controls to deny worker egress where available. Never use external LLM APIs or log patient histories.
 4. Commit experiment plans, source and configuration before dispatch. Push explicitly to the approved repository only. Use a dedicated worktree or clone per active source revision. Do not switch commits or edit a working tree underneath running jobs. Use one coordinator per stage.
 
 ```bash
@@ -24,7 +24,7 @@ Follow the [mandatory recovery procedure](../AGENTS.md#mandatory-interruption-an
 
 ## Worker interface
 
-A worker is a trusted, committed Python script run as `python workers/NAME.py /path/to/job.json` from the checkout. Set `PYTHONPATH` to the checkout for package imports. It reads one JSON data record, never shell text. It gets P3_STAGE, P3_JOB_INDEX, P3_WORK and P3_EXPORT. Keep raw logs, local resume files, model downloads and scratch in P3_WORK or other ignored private storage. Write ONLY approved release artifacts to P3_EXPORT. Do not link to arbitrary files. Use paths relative to the export tree in all manifests.
+A worker is a trusted, committed Python script run as `"$UCB_PYTHON" workers/NAME.py /path/to/job.json` from the checkout. Set `PYTHONPATH` to the checkout for package imports. It reads one JSON data record, never shell text. It gets P3_STAGE, P3_JOB_INDEX, P3_WORK and P3_EXPORT. Keep raw logs, local resume files, model downloads and scratch in P3_WORK or other ignored private storage. Write ONLY approved release artifacts to P3_EXPORT. Do not link to arbitrary files. Use paths relative to the export tree in all manifests.
 
 Every worker must produce metrics.json and provenance.json as JSON objects. For jobs with checkpoint=true include checkpoint.json identifying the relative artifact paths and hashes, a trained checkpoint or adapter, normalizers, optimizer/scheduler and RNG state if needed for resumption, and the exact command to load and evaluate. Use a nonempty `files` object mapping each export-relative path to its SHA-256 hex string and a `reload_command` string. Include pinned model metadata as a file for zero-shot experiments. The dispatcher and finalizer both check the listed hashes. The finalizer also checks the metrics, provenance and manifest hashes against the worker exit record. Use nonempty JSON objects. Verify loadability in the worker before returning zero. A zero-shot model can reference the immutable public base revision with local adapter or prompt state. Never bundle third-party base weights, private prompts or API credentials.
 
@@ -37,17 +37,17 @@ Always start with an infrastructure-only test. The smoke worker contains no pati
 ```bash
 export PYTHONPATH="$PWD"
 export P3_TIME=00:10:00 P3_CPUS=2 P3_MAX_GPU=2
-python scripts/grid.py cluster-smoke-v1 smoke
+"$UCB_PYTHON" scripts/grid.py cluster-smoke-v1 smoke
 bash cluster/submit.sh cluster-smoke-v1 tests/smoke_worker.py
 ```
 
 Run the monitor in a persistent session and verify `gh` authentication there. Slurm stdout/stderr stays under runs/STAGE/logs and is excluded from upload. The submitter waits for the array, aggregates every expected task including missing and failed ones, calls scripts/finish.py with --upload and verifies the private GitHub release. A partial stage is published with failed indices, then exits nonzero. Correct and resubmit the failed cells under a new stage ID. After a submit-host disconnect run `bash cluster/monitor.sh STAGE` using the same checkout. Inspect `sacct` first if queue visibility is restricted. For clusters without Slurm, implement an equivalent local scheduler adapter with exclusive device assignments. Run the same dispatcher and invoke the finalizer as an automatic after-any dependency on the publishing host.
 
-The registry generates **templates**, not completed workers. For environment selection run `python scripts/grid.py select-v1 environments`. The 24 jobs use the development panel only. After selecting one environment, retain only the winner for the five outer fits. For the two comparisons use the same planner across eligible twins and the same P4C twin across policies. Add explicit evaluation, oracle, sensitivity and bootstrap stages. Freeze each jobs.json in the source branch under plans/STAGE.json and copy it into the ignored runs tree for execution. Keep only non-sensitive configuration in job JSON. For example, once workers/twin.py exists, has passed acceptance tests, and has been committed and pushed:
+The registry generates **templates**, not completed workers. For environment selection run `"$UCB_PYTHON" scripts/grid.py select-v1 environments`. The 24 jobs use the development panel only. After selecting one environment, retain only the winner for the five outer fits. For the two comparisons use the same planner across eligible twins and the same P4C twin across policies. Add explicit evaluation, oracle, sensitivity and bootstrap stages. Freeze each jobs.json in the source branch under plans/STAGE.json and copy it into the ignored runs tree for execution. Keep only non-sensitive configuration in job JSON. For example, once workers/twin.py exists, has passed acceptance tests, and has been committed and pushed:
 
 ```bash
 export PYTHONPATH="$PWD" P3_TIME=04:00:00 P3_CPUS=4 P3_MAX_GPU=8
-python scripts/grid.py twins-v1 twins
+"$UCB_PYTHON" scripts/grid.py twins-v1 twins
 mkdir -p plans
 cp runs/twins-v1/jobs.json plans/twins-v1.json
 git add plans/twins-v1.json
@@ -63,8 +63,8 @@ Split heterogeneous jobs into resource classes. Keep the sum of simultaneous GPU
 For a manually assembled analysis stage use runs/STAGE/export/status.json with fields state, commit (full pushed Git SHA), purpose and any failed cells. Valid states are pilot, complete, partial, blocked and failed. Clean the export at the producer, including provenance paths and error messages. Only allowlisted export formats are packaged. The publisher is not a clinical redaction tool. Run the following in a dedicated checkout:
 
 ```bash
-python scripts/publish.py STAGE
-python scripts/publish.py STAGE --upload
+"$UCB_PYTHON" scripts/publish.py STAGE
+"$UCB_PYTHON" scripts/publish.py STAGE --upload
 ```
 
 The default is a local dry run. The automated submitter passes --upload. Publication is locked to the repository name, numeric ID, private visibility and pushed source commit. It uses draft releases, deterministic tar parts of at most 1 GiB, a file-level and part-level SHA-256 manifest, retries and remote GitHub digest verification. It does not clobber conflicting assets. Reserve about two additional export sizes on scratch for packaging. Split exports larger than 89 GiB into multiple uniquely named stages before submission. If a draft has a damaged or conflicting asset, preserve it for diagnosis and use a new ID. Do not delete old evidence or change visibility.
@@ -77,7 +77,7 @@ source scripts/private.sh
 umask 077
 mkdir -p "runs/retrieved-$stage"
 gh release download "results-$stage" --repo "$GH_REPO" -D "runs/retrieved-$stage"
-python scripts/restore.py "runs/retrieved-$stage" "runs/restored-$stage"
+"$UCB_PYTHON" scripts/restore.py "runs/retrieved-$stage" "runs/restored-$stage"
 ```
 
 The restore script checks the tar and member hashes. Verify the release ID and pushed revision before loading any model. Retain inputs, manifests, source and artifacts until a successful restore and a separately authorized cleanup. Update the main experiment ledger with exact release URLs, missing cells and retry lineage. Publish final manuscript-ready tables and the run index to this same private repository.

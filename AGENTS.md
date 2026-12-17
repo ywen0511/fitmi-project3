@@ -1,6 +1,6 @@
 # FitMi Project 3 | 48–72 hour pilot
 
-When assigned this file for execution, **implement, test, run, monitor and deliver the pilot** on the authorized two-node cluster. Use up to eight A100s total in interruptible allocations of four hours or less. Read the [mandatory interruption and restart procedure](#mandatory-interruption-and-restart-procedure) before implementing workers. Start with the access checks below. No second prompt, local Mac files, proposal slides or previous chat are needed. Use English for code, records and reports.
+When assigned this file for execution, **implement, test, run, monitor and deliver the pilot** on the authorized two-node cluster. Use up to eight A100s total in interruptible allocations of four hours or less. Read the [mandatory interruption and restart procedure](#mandatory-interruption-and-restart-procedure) before implementing workers. Use the single shared uv environment `ucb_proj` for all project execution. Start with the access checks below. No second prompt, local Mac files, proposal slides or previous chat are needed. Use English for code, records and reports.
 
 **Question.** Does a twin that forecasts better also choose better schedules? Compare four distinct capabilities and realized scheduling outcomes under one frozen patient environment. Keep the single-state practice/time P4C without a performance ceiling as the anchor. Report disagreement between rankings, including negative findings.
 
@@ -24,7 +24,7 @@ If everything verifies earlier, deliver immediately. If the deadline is at risk,
 
 Use only [ywen0511/fitmi-project3](https://github.com/ywen0511/fitmi-project3) on GitHub, repository ID `1499827552`. Keep the repository private. Never change visibility or access, fork it or bypass the repository checks. If visibility is public or the identity check fails, stop transfers and notify the owner. Keep the GitHub credential on the authorized coordinator. No patient data, prompts, logs, results or weights may go to third-party APIs, model hubs, trackers, file shares or other repositories. No GitHub-hosted compute. Inbound package and permitted pretrained-weight downloads are allowed. Use local-only inference and disable telemetry.
 
-For a fresh start on the authorized submit host with Git, GitHub CLI and Python 3.11, run the following in Bash. Skip cloning if already in the correct checkout. Use the same shell for the setup blocks.
+For a fresh start on the authorized submit host with Git, GitHub CLI, uv and Python 3.11, run the following in Bash. Skip cloning if already in the correct checkout. Use the same shell for the setup blocks.
 
 ```bash
 set -euo pipefail
@@ -46,13 +46,23 @@ fi
 
 On restart check the ledger, branch, existing plans, running allocations, stage IDs and releases first. Resume the original deadline. Never overwrite ongoing work or resubmit a running cell. Use a dedicated immutable checkout per active revision. Check the push URL against the approved repository before pushing.
 
+## One mandatory uv environment for the entire pilot
+
+Use exactly one shared, uv-managed Python 3.11 environment named **`ucb_proj`** for every project run. This includes data checks, CPU fits, GPU training, LLM inference, evaluation, tests, subprocesses, monitoring, checkpointing, uploads, restores and retries. Use it on both nodes and the coordinator. Never run research code in base Python, a second virtual environment, a per-model environment or a temporary `uv run` environment. System tools such as Bash, Git, GitHub CLI, Slurm, uv and the GPU driver remain host tools.
+
+1. Reuse the project's existing `ucb_proj` if available. Set `UCB_PROJ_ENV` to its absolute shared path on every host and checkout. Otherwise create it once on the coordinator with the setup block below. The default is `$PWD/ucb_proj` in the initial shared checkout. Keep that path fixed across restarts and source revisions. Verify that the base interpreter, libraries and environment are accessible at the same paths on both nodes. Never recreate an environment under running jobs.
+2. Use `source scripts/ucb_env.sh --require` at the repository root in every new Bash shell or custom launcher. Use `"$UCB_PYTHON"` for every Python command and `sys.executable` for Python children. Source the same environment for CPU-only jobs, interactive allocations and recovery commands. Launch any distributed tools as modules of that interpreter. The supplied batch scripts enforce the same environment and fail if the check fails.
+3. Install all required packages into that one environment with `uv pip install --python "$UCB_PYTHON"`. Resolve a compatible CUDA/PyTorch and model dependency set before dispatch. Run `uv pip check --python "$UCB_PYTHON"`, record a sanitized version lock with `uv pip freeze --python "$UCB_PYTHON"` and check CUDA availability inside an allocation on each node. Freeze dependencies while jobs run. If a model cannot run in the shared environment, record the conflict and continue compatible cells. Never silently create an alternative environment.
+4. Use the real Slurm job name `ucb_proj` for every CPU and GPU allocation, including manual `sbatch`, `salloc` and `srun` submissions. Preserve Slurm IDs, array indices, stage names, commands, interpreter paths and resource use in the restricted ledger. Verify `sys.prefix`, `sys.executable`, the Slurm job name and GPU allocation in a smoke test on each node. Check placement in Slurm because an array can place both tasks on the same node. Keep exact paths in restricted local logs only. The scheduler label identifies the project. System process and GPU monitors may still display Python, native libraries, threads, account names and command lines. Keep these accurate and respect cluster accounting.
+
 ## 2. Activate the pilot on the GPU branch
 
 The repository's original `config/experiment.json` drives `scripts/grid.py`. Run this block **on the pilot branch before generating any jobs**. It creates the smaller configuration and checks all three grids. Keep the main branch unchanged. The stage IDs below refer to the first run. Reuse identical plans on resume and use a new ID for a changed run.
 
 ```bash
 test "$(git branch --show-current)" = codex/project3-pilot
-python3.11 - <<'PY'
+source scripts/ucb_env.sh --create
+"$UCB_PYTHON" - <<'PY'
 import json, subprocess, sys
 from pathlib import Path
 
@@ -94,12 +104,12 @@ for kind, count in [("environments", 4), ("twins", 9), ("policies", 5)]:
     print("Verified", stage, count)
 PY
 bash scripts/bootstrap.sh
-source .venv-ref/bin/activate
+source scripts/ucb_env.sh --require
 ```
 
 Bootstrap retrieves the four arrays from this repository's `inputs-v1` and `assessment-v1` releases and checks integrity, replay, cold starts, checkpoint resume and packaging. It may print all five fold sizes as a data check. Only fold 0 is assigned. It does not train scientific models or launch the benchmark. If the site separates staging and computation, fetch on the approved coordinator and run the offline checks inside a permitted CPU allocation.
 
-Read [DATA.md](docs/DATA.md), [OPERATIONS.md](docs/OPERATIONS.md), [reward v3](config/REWARD_SPEC_v3.json), [test noise](config/test_noise.json) and [the P4C bridge](config/TWIN_P2_BRIDGE.json) yourself. Use the runbook for worker interfaces, privacy, monitoring and restoration. Use the scope, branch and grids in this file for the pilot. Record the environment lock, GPU memory, CUDA and package versions. Pre-cache the exact approved model revisions. Use a separate compatible GPU environment and source `cluster/offline.sh` inside compute jobs.
+Read [DATA.md](docs/DATA.md), [OPERATIONS.md](docs/OPERATIONS.md), [reward v3](config/REWARD_SPEC_v3.json), [test noise](config/test_noise.json) and [the P4C bridge](config/TWIN_P2_BRIDGE.json) yourself. Use the runbook for worker interfaces, privacy, monitoring and restoration. Use the scope, branch and grids in this file for the pilot. Record the environment lock, GPU memory, CUDA and package versions. Pre-cache the exact approved model revisions. Use the same shared `ucb_proj` for GPU work and source `cluster/offline.sh` inside compute jobs.
 
 ## Mandatory interruption and restart procedure
 
@@ -144,21 +154,22 @@ The writer receives an empty temporary directory. Write a nonempty `state.pt`, `
 
 ### Recover without repeating completed work
 
-The supplied launcher requests a Slurm warning five minutes before timeout. Its batch shell creates `P3_WORK/STOP` on USR1 or TERM. Implement an independent wall-clock cutoff too. Keep one persistent monitor per stage on a permitted coordinator separate from GPU nodes. Checkpoint timers and the two-hour backup must keep working if the interactive agent disconnects. If the monitor dies, restart `bash cluster/monitor.sh STAGE` in the original checkout. If GitHub is temporarily unavailable retain shared generations and retry `python scripts/snapshot.py STAGE --flush --upload`. Keep the private-repository check enabled.
+The supplied launcher requests a Slurm warning five minutes before timeout. Its batch shell creates `P3_WORK/STOP` on USR1 or TERM. Implement an independent wall-clock cutoff too. Keep one persistent monitor per stage on a permitted coordinator separate from GPU nodes. Checkpoint timers and the two-hour backup must keep working if the interactive agent disconnects. If the monitor dies, restart `bash cluster/monitor.sh STAGE` in the original checkout. If GitHub is temporarily unavailable retain shared generations and retry `"$UCB_PYTHON" scripts/snapshot.py STAGE --flush --upload`. Keep the private-repository check enabled.
 
 On exit 75, preemption, node failure or timeout, inspect `sacct` and the partial index. Confirm the prior job is no longer running. **Automatically resubmit only unfinished cells** within the remaining budget using a new stage ID, copying the exact original job objects to its `jobs.json`. Keep the same source commit, shared `runs/recovery-store/` and job parameters. The lookup key uses the commit and canonical job JSON, independent of stage ID, array position, node and device. Do not change the active checkout to update the ledger. Keep ledger changes in a separate coordinator checkout. Prevent concurrent writers for a job. Diagnose repeated failures instead of looping indefinitely.
 
 If shared state is lost, restore the latest verified recovery release for each affected cell. Match the pushed source commit, reconstruct the stage job list from the locked plan and run the following on the authorized coordinator with `STAGE` and `TAG` set to the matching stage ID and recovery tag. Use an earlier verified release if the newest lacks the cell. Quarantine a damaged local generation before importing its replacement. Never load an incompatible checkpoint silently.
 
 ```bash
+source scripts/ucb_env.sh --require
 source scripts/private.sh
 umask 077
 : "${STAGE:?set the stage ID}" "${TAG:?set the verified recovery tag}"
 [[ "$TAG" == recovery-* ]]
 restore_dir=$(mktemp -d "runs/restore-XXXXXXXX")
 gh release download "$TAG" --repo "$GH_REPO" -D "$restore_dir/parts"
-python scripts/restore.py "$restore_dir/parts" "$restore_dir/restored"
-python scripts/snapshot.py "$STAGE" --import-from "$restore_dir/restored"
+"$UCB_PYTHON" scripts/restore.py "$restore_dir/parts" "$restore_dir/restored"
+"$UCB_PYTHON" scripts/snapshot.py "$STAGE" --import-from "$restore_dir/restored"
 ```
 
 Before large runs, exercise the synthetic Slurm smoke test below, verify its recovery release and test one deliberate interruption and restart per worker family on small development inputs. Confirm no lost or duplicate scored rows and that the next update agrees within numerical tolerance. A recovery snapshot is always partial. Continue to publish final stage results and deployable checkpoints separately.
@@ -217,19 +228,20 @@ Use the [worker and release contract](docs/OPERATIONS.md). Confirm site-specific
 Commit only non-sensitive plans, code and documentation. The following example is for a fresh pilot branch. Commit the tested worker code and any additional stage plans explicitly before their corresponding launch. Never use a blanket add. Push the exact revision before submission.
 
 ```bash
+source scripts/ucb_env.sh --require
 source scripts/private.sh
 git add config/experiment.json plans/pilot-{environments,twins,policies}-v1.json
 git commit -m "Lock one-fold Project 3 pilot grids"
 git push -u origin HEAD:refs/heads/codex/project3-pilot
 export PYTHONPATH="$PWD" P3_TIME=00:10:00 P3_CPUS=2 P3_MAX_GPU=2
-python scripts/grid.py pilot-smoke-v1 smoke
+"$UCB_PYTHON" scripts/grid.py pilot-smoke-v1 smoke
 bash cluster/submit.sh pilot-smoke-v1 tests/smoke_worker.py
 ```
 
-For each ready stage, activate the correct environment and set resources from measured needs. For example, after committing and pushing the environment worker, use `P3_TIME=04:00:00 P3_MAX_GPU=4 bash cluster/submit.sh pilot-environments-v1 workers/environment.py` if all four use GPUs. Otherwise split the locked plan by resource class, preserve all cell keys and use separate stage IDs. The analogous mappings are `pilot-twins-v1` to `workers/twin.py` and `pilot-policies-v1` to `workers/policy.py`. Add and run the evaluation and analysis jobs explicitly. After disconnection resume with `bash cluster/monitor.sh STAGE` and the original checkout.
+For each ready stage, revalidate `ucb_proj` and set resources from measured needs. For example, after committing and pushing the environment worker, use `P3_TIME=04:00:00 P3_MAX_GPU=4 bash cluster/submit.sh pilot-environments-v1 workers/environment.py` if all four use GPUs. Otherwise split the locked plan by resource class, preserve all cell keys and use separate stage IDs. The analogous mappings are `pilot-twins-v1` to `workers/twin.py` and `pilot-policies-v1` to `workers/policy.py`. Add and run the evaluation and analysis jobs explicitly. After disconnection resume with `bash cluster/monitor.sh STAGE` and the original checkout.
 
 The submitter runs `scripts/finish.py STAGE --upload` automatically. Every worker must write nonempty `metrics.json` and `provenance.json`. Where required, include `checkpoint.json` with relative file paths, SHA-256 digests and a tested reload command. Include model or adapter, preprocessing, calibration, RNG and resume state as needed. For frozen bases retain revision, hashes, tokenizer, adapter and sanitized template only. Do not redistribute base weights or private prompts.
 
-Use `workers/robustness.py` and `workers/report.py` or equivalent tested modules. Save paired predictions, actions, intervals, failures, cost, tables, figures, data dictionary, environment selection record, exact source SHA and a machine-readable comparison index. Publish the final analysis export with `python scripts/publish.py STAGE --upload` after writing its status per the runbook. Keep raw logs, input files and credentials out of exports. Use only private GitHub Releases in this repository.
+Use `workers/robustness.py` and `workers/report.py` or equivalent tested modules. Save paired predictions, actions, intervals, failures, cost, tables, figures, data dictionary, environment selection record, exact source SHA and a machine-readable comparison index. Publish the final analysis export with `"$UCB_PYTHON" scripts/publish.py STAGE --upload` after writing its status per the runbook. Keep raw logs, input files and credentials out of exports. Use only private GitHub Releases in this repository.
 
 Restore every release into a fresh directory, verify hashes, test checkpoint reloads and recompute the headline tables from archived outputs. Reconcile all planned keys against verified results. Record missing, failed or unsupported cells and retry lineage. Report **complete** only when all required cells and deliveries verify. Otherwise report **partial** or **blocked** with precise reasons, release links and the next resumable command. Deliver an English summary answering the research question, including limitations and any disagreement between prediction and schedule rankings.

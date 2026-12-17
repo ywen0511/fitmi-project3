@@ -2,13 +2,14 @@
 set -euo pipefail
 umask 077
 cd "$(dirname "$0")/.."
+source scripts/ucb_env.sh --require
 stage=${1:?}
 [[ $stage =~ ^[a-z][a-z0-9-]{1,60}$ ]]
 id=$(cat "runs/$stage/array.id")
 [[ $id =~ ^[0-9]+$ ]]
 # The submit host alone handles GitHub credentials. Keep monitoring through network outages.
 while true; do
-    if ! python scripts/snapshot.py "$stage" --upload; then
+    if ! "$UCB_PYTHON" scripts/snapshot.py "$stage" --upload; then
         echo "Recovery upload failed for $stage. Retaining shared state and retrying." >&2
     fi
     if queue=$(squeue --noheader --jobs="$id" --format="%A"); then
@@ -20,7 +21,7 @@ while true; do
     sleep 60
 done
 snapshot_exit=0
-python scripts/snapshot.py "$stage" --flush --upload || snapshot_exit=$?
-python scripts/finish.py "$stage" --upload
+"$UCB_PYTHON" scripts/snapshot.py "$stage" --flush --upload || snapshot_exit=$?
+"$UCB_PYTHON" scripts/finish.py "$stage" --upload
 exit "$snapshot_exit"
 

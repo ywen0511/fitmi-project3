@@ -113,6 +113,8 @@ class ResumeTests(unittest.TestCase):
 import json, os, sys, time
 from pathlib import Path
 from p3.recovery import Recovery
+assert Path(sys.prefix).name == "ucb_proj"
+assert sys.executable == os.environ["UCB_PYTHON"]
 job = json.loads(Path(sys.argv[1]).read_text())
 r = Recovery(job, store=Path("shared"))
 prev = r.latest()
