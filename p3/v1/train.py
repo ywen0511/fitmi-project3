@@ -27,6 +27,8 @@ def run(c):
     s['seconds']=c.elapsed()
     rows=list(predictions(model,d,d.val,draws=128))
     s['validation_rows']=rows
+    model.pop('_net',None)
     info=dict(family=name,criterion=criterion(rows),validation=scores(rows),selected=s['selected'],converged=s.get('converged'))
     if kind=='panel':info['gate']=gate(model,d)
+    model.pop('_net',None)
     c.finish(info)
