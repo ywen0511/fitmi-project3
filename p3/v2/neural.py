@@ -32,6 +32,9 @@ class Patient(nn.Module):
         else:
             from .sequence import backbone
             self.transition=backbone(m,w,context)
+        if m==21:
+            self.register_buffer('reference',torch.zeros(20,12))
+            self.register_buffer('centering',torch.zeros(2,2))
         if m==19:self.missing=nn.Linear(2,1)
 
     def zero(self,task):
@@ -39,6 +42,7 @@ class Patient(nn.Module):
         h=torch.zeros((*sz,self.width),device=task.device,dtype=self.means.dtype)
         if self.m in (6,16):z=h.new_zeros((*sz,self.context,self.width+1))
         elif self.m not in (4,5,17,18,19,21):z=self.transition.zero(h)
+        elif self.m==21:z=self.reference[task][:,10:12].clone()
         else:z=h.clone()
         return h,z,self.means[task],torch.zeros_like(task,dtype=h.dtype),torch.zeros_like(task,dtype=h.dtype)
 
@@ -55,7 +59,11 @@ class Patient(nn.Module):
         inputs=torch.cat([self.task(task),torch.stack([action,dt.log1p()/4,clock.log1p()/6,prior.log1p()/6,
             weekday/6,cross,lag,age.log1p()/4,seen,rest.to(h.dtype)],-1)],-1)
         pred=self.query(torch.cat([inputs,h0*(1+action[...,None])],-1))
-        mean=F.softplus(pred[...,0]+torch.log(torch.expm1(self.means[task].clamp_min(.01))))
+        if self.m==21:
+            from .hybrid import prior as joint
+            offset,filtered=joint(self,z,task,dt,clock,prior,minutes,value,observe)
+        else:offset=self.means[task]
+        mean=F.softplus(pred[...,0]+torch.log(torch.expm1(offset.clamp_min(.01))))
         sd=.005+F.softplus(pred[...,1]-1.6)
         recorded=torch.where(observe,value,mean)
         y=torch.where(rest,torch.zeros_like(mean),recorded)
@@ -64,7 +72,7 @@ class Patient(nn.Module):
         if self.m==4:
             h1,z1=self.transition(x,(h0,z*torch.exp(-dt[...,None]*F.softplus(self.decay))))
         elif self.m in (5,19,21):
-            h1=self.transition(x,h0);z1=z
+            h1=self.transition(x,h0);z1=filtered if self.m==21 else z
         elif self.m in (17,18):
             h1=self.transition(x,h0,backbone,observe);z1=z
         elif self.m in (6,16):
@@ -173,6 +181,9 @@ def train(c,d,setting,drill=False):
         return d.bank.x[lookup[ix]] if m in (17,18) else None
     with torch.random.fork_rng(devices=[0]):
         net=Patient(m,w,context,means).float().cuda()
+    if m==21:
+        from .hybrid import initialize
+        s['prior_source']=initialize(net,d)
     data,ids=data.cuda(),ids.cuda()
     if validation:v,vi=v.cuda(),vi.cuda()
     opt=torch.optim.AdamW(net.parameters(),lr=.001)
