@@ -198,6 +198,8 @@ if __name__=='__main__':
         for k in keys:
             if state(k)['status']!='complete':raise SystemExit('missing cell '+k)
             verify(k)
-            from p3.v2.verify import run as replay
+            if JOBS[k]["kind"] in ("selection","partition","fold"):
+                from p3.v2.lateverify import run as replay
+            else:from p3.v2.verify import run as replay
             replay(k)
         status(keys)

@@ -3,7 +3,7 @@ import json,os
 from pathlib import Path
 import numpy as np
 from scipy.stats import rankdata
-from .grid import CFG,DIR,NEURAL,expand,registered,sha
+from .grid import RUN,CFG,DIR,NEURAL,expand,registered,sha
 from .rescore import score,expand as membership,check
 from .data import Cohort
 from .runtime import load,digest
@@ -15,7 +15,8 @@ def receipt(k):
     check(file.is_file(),'missing reconstruction '+k)
     r=json.loads(file.read_text())
     check(r['hash']==digest(restored(k)) and r['result'],'stale reconstruction')
-    check(r['verifier']==digest(Path(__file__).with_name('verify.py')),'verifier revision changed')
+    from .lateverify import code
+    check(r['verifier']==code(k) and r['run']==RUN,'verifier revision changed')
     return r['result']
 
 def ranks(table):

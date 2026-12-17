@@ -37,7 +37,7 @@ def mechanistic(model,d,i,plans,seed,stream,process):
     return np.stack(out)
 
 @torch.no_grad()
-def learned(twin,d,i,plans,seed,stream,process,eta,poll):
+def learned(twin,d,i,plans,seed,stream,process,eta,poll,recovery):
     # Persistent patient-task random intercept in predictive SD units. Independent
     # event innovations are fed into each model's actual history update.
     latent=twin.initial([i])
@@ -49,7 +49,11 @@ def learned(twin,d,i,plans,seed,stream,process,eta,poll):
     event=twin.f(np.sqrt(1-eta))
     actions=twin.f(np.tile(plans,(128,1,1)))
     result=[]
-    for day in range(183):
+    if recovery:
+        check(recovery['key']==[i,seed,stream,process],'different diversity stream')
+        current=tuple(v.to(actions.device) for v in recovery['state'])
+        result=[v.to(actions.device) for v in recovery['tests']]
+    for day in range(recovery.get('day',0),183):
         for test in ([True] if day%14==0 else [])+([False] if day<182 else []):
             a=torch.full_like(actions[:,0],.25) if test else actions[:,day]
             _,mu,sd,_=twin.event(current,a,day,test)
@@ -59,7 +63,9 @@ def learned(twin,d,i,plans,seed,stream,process,eta,poll):
                 y=(15*(level+twin.f(pr.NOISE)*noise[:,day,0]*process)).round().clamp_min(0)/15
             else:y=torch.where(a>0,(level+sd*noise[:,day,1]*event*process).clamp_min(0),0.)
             current=twin.event(current,a,day,test,y)[0]
+        recovery.update(key=[i,seed,stream,process],day=day+1,state=current,tests=result)
         poll()
+    recovery.clear()
     return torch.stack(result,1).reshape(128,len(plans),14,10).cpu().numpy()
 
 def paths(c,twin,model,d,i,stream,name):
@@ -68,7 +74,7 @@ def paths(c,twin,model,d,i,stream,name):
         def make(process):return mechanistic(model,d,i,plans,c.seed,stream,process)
     else:
         if not hasattr(d,'eta'):d.eta=variation(d)
-        def make(process):return learned(twin,d,i,plans,c.seed,stream,process,d.eta,c.poll)
+        def make(process):return learned(twin,d,i,plans,c.seed,stream,process,d.eta,c.poll,c.s.setdefault('path_boundary',{}))
     draws=c.s.setdefault('pending',{}).setdefault(name,{})
     for key in ('persistent','process'):
         if key not in draws:

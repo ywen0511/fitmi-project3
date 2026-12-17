@@ -13,6 +13,7 @@ def read(p):return json.loads(p.read_text()) if p.exists() else {}
 def write(name,rows):(OUT/(name+'.md')).write_text('\n'.join(rows)+'\n')
 def report():
     jobs=registered()
+    from p3.v2.lateverify import code
     state={k:read(REC/(k+'.json')) for k in jobs}
     totals=collections.Counter()
     titles=['# Acceptance register','','Execution, integrity, implementation validity and benefit are independent. A dash means an assessment has not been made. Unassigned slots stay visible until the signed selection is available.','',
@@ -49,7 +50,7 @@ def report():
             delivery.append(f"| [{key}]({link+key}) | {p['seconds']:.2f} | {p['gpu_hours']:.5f} | {len(samples)} | {mean} | {peak} | {p['ram_peak_kib']//1024} | {p['steps']} | {p['examples']} | {data.get('epoch','-')} | {data.get('selected','-')} | {data.get('parameters','-')} |")
             if key=="posterior" and not v["accepted"]:science="failed convergence";replay="failed, undefined tail ESS"
             proof=read(REC/(key+'.replayed'))
-            if proof.get('hash')==r['hash'] and proof.get('verifier')==digest(ROOT/'p3/v2/verify.py'):
+            if proof.get('hash')==r['hash'] and proof.get('verifier')==code(key):
                 replay='replayed'
                 if key.startswith('fixed-') and proof['result'].get('stable'):
                     f=v['feedback']

@@ -57,7 +57,8 @@ def next_visit(twin,i,mode,visit):
             z.scale=z.f(d.scale[z.d.ids])
         state=z.initial([i],axis='observations',k=10**9)
         if not isinstance(z,Statistical):
-            state=(*state[:-1],state[-1]+row[3]-t)
+            idx=-2 if hasattr(z,"fresh") else -1
+            state=list(state);state[idx]=state[idx]+row[3]-t;state=tuple(state)
         minutes=z.f(np.array([[row[6]/60]+[0.]*9]))
         out.append(float(z.event(state,minutes,row[3]-t)[1][0,0]))
     return np.array(out)
