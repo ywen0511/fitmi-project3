@@ -102,10 +102,10 @@ def draw(model,d,i,rng=None,update=True):
     return r[d.ids].copy(),float(total),float(t)
 
 
-def context(patient,twin,i,rep,d,e,update=True):
+def context(patient,twin,i,rep,d,e,update=True,population=False):
     rng=np.random.default_rng([5101,int(i),rep])
     p,total,t=draw(patient,e,i,rng)
-    b,bt,_=draw(twin,d,i,update=update)
+    b,bt,_=draw(twin,d,i,update=not population)
     return dict(p=p,b=b,total=total,bt=bt,t=t,noise=rng.standard_normal((183,3,10)),
         actions=np.zeros((182,10)),tests=[],measured=[],caps=0,week=0,elapsed=0.,hidden=None)
 
@@ -171,14 +171,14 @@ def summarize(x,i,rep):
         **{v:float(gain+pr.retained_gain(delta,v)-pr.retained_gain(delta)) for v in ['S1','S2']})
 
 
-def simulate(c,patient,twin,d,e,method,restricted=False,update=True,policy=None,small=False):
+def simulate(c,patient,twin,d,e,method,restricted=False,update=True,policy=None,small=False,population=False):
     s=c.s
     rows=s.setdefault('rows',[])
     for n in range(len(rows),1 if small else 8*len(d.cases)):
         i,rep=d.cases[n//8],n%8
         if 'active' in s:
             x={k:(v.numpy() if isinstance(v,torch.Tensor) and k!='hidden' else v) for k,v in s['active'].items()}
-        else:x=context(patient,twin,i,rep,d,e,update)
+        else:x=context(patient,twin,i,rep,d,e,update,population)
         while x['week']<26:
             week(x,d,e,i,rep,method,restricted,update,policy)
             s['active']={k:(torch.from_numpy(v) if isinstance(v,np.ndarray) else v) for k,v in x.items()}
