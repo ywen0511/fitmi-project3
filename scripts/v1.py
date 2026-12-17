@@ -142,7 +142,7 @@ def execute(k,gpu):
 
 
 def compute(keys,watch):
-    ticket=lock('compute')
+    ticket=lock('compute-' + keys[0])
     assert ROOT==BASE/'revisions'/HEAD and not run('git','status','--porcelain','--untracked-files=no')
     while time.time()<END-300:
         ready=[k for k in keys if state(k)['status'] in ('planned','paused') and all(state(x)['status']=='complete' for x in JOBS[k]['dependencies'])]
@@ -154,7 +154,8 @@ def compute(keys,watch):
                 candidates=free()
                 if not candidates:continue
                 gpu=candidates[0]
-            execute(k,gpu)
+            try:execute(k,gpu)
+            except BlockingIOError:continue
             progress=True
             break
         if not progress:
