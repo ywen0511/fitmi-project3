@@ -1,6 +1,6 @@
-# V1 progress at 2026-12-17 06:23 UTC
+# V1 progress at 2026-12-17 06:40 UTC
 
-116 of 250 cells finished computation. 47 have downloaded, decrypted and reloaded result packages. 69 finished cells await delivery verification. Recorded GPU time for completed cells totals 0.119 hours.
+250 of 250 cells finished computation. 47 have downloaded, decrypted and reloaded result packages. 203 finished cells await delivery verification. Recorded GPU time for completed cells totals 0.162 hours.
 
 | Family | Expected | Planned | Running | Paused | Failed | Blocked | Computed | Verified | Rechecked |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -10,19 +10,19 @@
 | select | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1 |
 | environment | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1 |
 | native | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 2 | 2 |
-| fit | 27 | 5 | 7 | 0 | 0 | 0 | 15 | 5 | 5 |
-| forecast | 27 | 15 | 0 | 0 | 0 | 0 | 12 | 5 | 5 |
-| explain | 27 | 16 | 2 | 0 | 0 | 0 | 9 | 5 | 5 |
-| intervene | 27 | 16 | 2 | 0 | 0 | 0 | 9 | 5 | 5 |
-| learn | 27 | 16 | 2 | 0 | 0 | 0 | 9 | 5 | 5 |
-| diverse | 27 | 16 | 2 | 0 | 0 | 0 | 9 | 4 | 4 |
-| cem | 27 | 16 | 2 | 0 | 0 | 0 | 9 | 4 | 4 |
+| fit | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 5 | 5 |
+| forecast | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 5 | 5 |
+| explain | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 5 | 5 |
+| intervene | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 5 | 5 |
+| learn | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 5 | 5 |
+| diverse | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 4 | 4 |
+| cem | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 4 | 4 |
 | tune | 12 | 0 | 0 | 0 | 0 | 0 | 12 | 4 | 4 |
-| policy | 19 | 8 | 0 | 0 | 0 | 0 | 11 | 0 | 0 |
-| ppo | 12 | 8 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
+| policy | 19 | 0 | 0 | 0 | 0 | 0 | 19 | 0 | 0 |
+| ppo | 12 | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 0 |
 | control | 6 | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
-| analysis | 2 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| Total | 250 | 117 | 17 | 0 | 0 | 0 | 116 | 47 | 47 |
+| analysis | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| Total | 250 | 0 | 0 | 0 | 0 | 0 | 250 | 47 | 47 |
 
 Verification here includes source identity, checksums, decryption, checkpoint reload and recovery round trip. Scientific replay and final acceptance are assessed separately. The study remains open until all mandatory checks pass. See [operating instructions](RUNBOOK.md) and [aggregate results](RESULTS.md).
 

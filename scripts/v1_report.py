@@ -45,8 +45,19 @@ if __name__=='__main__':
     people=set(Cohort().cases)
     with (out/'RESULTS.md').open('w') as dest:
         line(panel)
-        line('\n## Scheduling evidence\n')
-        line(f"Run {CFG['run']} covers fold zero and {len(seeds)} training seed(s). The independent evaluator reports the change from baseline to day 182 in the unclipped expected ArmCAM-scale index. Each patient contributes eight paired simulation replicates. Each interval resamples the 30 patients as clusters 2,000 times after averaging replicates and available training seeds. The largest mean among the nine primary scheduling comparisons belongs to {data['winner']}. Selection by sample mean does not establish superiority.")
+        line("\n## Scheduling evidence\n")
+        comparisons=[data["ranks"][f"forecast{h}-eligible-all"] for h in [1,5,14,30]]
+        if all(direction(x["ci"])=="uncertain" for x in comparisons):
+            line("Across nine twins, the matched comparisons do not establish that better forecasting leads to greater retained simulated gain. All four patient-bootstrap intervals for forecast and gain rank agreement include zero.")
+        w=data["winner"]
+        diff=summary[w]["main"]
+        line(f"\nThe largest average CEM gain was {summary[w]['gain']['mean']:.4f} for {w}. Its difference from P4C was {diff['mean']:+.4f} with a 95% patient-bootstrap interval of {ci(diff['ci'])}. This interval conditions on the fitted seeds. It does not cover model-selection uncertainty.")
+        policy=max((k for k in summary if k.startswith('policy-') and k!='policy-random'),key=lambda k:summary[k]['gain']['mean'])
+        if summary[policy]['gain']['mean']>summary['p4c']['gain']['mean']:
+            line(f"\nWith P4C held fixed, {policy} had the largest mean in the primary scheduler comparison at {summary[policy]['gain']['mean']:.4f}. Interpret restricted-library policies separately.")
+        line("\nSee [methods and limitations](METHODS.md) and [delivery status](STATUS.md).\n")
+
+        line(f"Run {CFG['run']} covers fold zero and {len(seeds)} training seeds. The independent evaluator reports the change from baseline to day 182 in the unclipped expected ArmCAM-scale index. Each patient contributes eight paired simulation replicates. Each interval resamples the 30 patients as clusters 2,000 times after averaging replicates and available training seeds. The largest mean among the nine primary scheduling comparisons belongs to {data['winner']}. Selection by sample mean does not establish superiority.")
         line('\n![Paired simulated gain intervals](paired.svg)')
         chart(summary)
         tab(['Method','Gain','Difference from P4C-CEM','95% interval','Interval vs zero','Seed SD','S1 difference','S2 difference'])
@@ -85,7 +96,7 @@ if __name__=='__main__':
         line('Spearman correlations use descending quality and gain with midranks. Forecast and explanation errors, intervention regret and diversity CRPS are negated. Learning uses the reduction in regret from updating. Each bootstrap reranks both quantities on the same sampled patients. Common masks intersect all forecast horizons. Excluded rows omit the evaluator family. A reversal lists a method ranked higher on quality followed by one ranked higher on gain. These small-model comparisons are exploratory.')
         tab(['Comparison','Patients','Spearman','95% interval','Example reversal'])
         for name,r in data['ranks'].items():
-            row(name,r['n'],r['rho'] if r['rho'] is not None else 'undefined',ci(r['ci']),' / '.join(r['reversals'][0]) if r['reversals'] else '—')
+            row(name,r['n'],r['rho'] if r['rho'] is not None else 'undefined',ci(r['ci']) if r['valid'] else 'undefined',' / '.join(r['reversals'][0]) if r['reversals'] else '—')
         line('\n## Policy budgets\n')
         tab(['Action space','Model','Seed','Decisions','Validations','Best validation gain','Equal','Random','Violations'])
         for p in ['library','policy']:
