@@ -56,6 +56,7 @@ def fit(s,d,m,setting,session):
     close(np.mean([table[h]['rmse'] for h in ('1','5')]),s['metrics']['objective'],'tuning metric')
     return dict(targets=len(rows))
 
+@torch.no_grad()
 def feedback(s,d,key,seed,session,expected,result,world=False):
     from .tracing import trace,fingerprint
     mask=d.val[masks()['in_a'][d.val]]

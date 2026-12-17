@@ -13,3 +13,7 @@ Each completed patient batch contains 48 plans with 16 simulations each. This ta
 | [6](https://github.com/ywen0511/fitmi-project3/releases/tag/recovery-v2-20261217a-panelpart-6-628d45d160e3c78f) | 2026-12-17 20:08 | 7 | 5376 | 2 | 3 | 2 |
 
 Across seven partitions these releases cover 51 of 51 complete patient batches and 39,168 of 39,168 paths. Partial days are excluded. The complete comparison additionally requires the ordered panel union, all locked probes and independent numerical replay.
+
+## Fold feedback replay on 17 December
+
+The first fold 1 Transformer replay at seed 1701 failed the state comparison. History construction had gradient tracking enabled in the verifier while production probes ran entirely with gradient tracking off. The diagnostic isolated the difference to the latent state. Both planning rounds chose matching actions. Running the same verification in production inference mode reproduced all 105 sampled histories and the locked checker accepted all 2,601 probes. This diagnostic wrote no acceptance receipt. The corrected verifier runs the entire feedback comparison with gradients off and requires fresh fold receipts. Training gradient checks, stored traces, scores and tolerances are unchanged.
