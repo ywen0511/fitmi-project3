@@ -6,7 +6,7 @@ This project compares a one-state practice–time P4C twin without a performance
 
 ## Private inputs
 
-Use an authorized environment with uv, Python 3.11, Git and an authenticated GitHub CLI. All pilot tasks use one shared uv environment named `ucb_proj`. Run the CPU preflight from the repository root.
+Use an authorized environment with uv, Python 3.11, Git and GitHub CLI. Public inputs can be downloaded without signing in. Training can start with read access and encrypted publication waits for coordinator write permission. All pilot tasks use one shared uv environment named `ucb_proj`. Run the CPU preflight from the repository root.
 
 ```bash
 bash scripts/bootstrap.sh

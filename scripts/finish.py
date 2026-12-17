@@ -5,7 +5,9 @@ from publish import ROOT,run
 from evidence import check_export,read_object
 parser=argparse.ArgumentParser()
 parser.add_argument('stage')
-parser.add_argument('--upload',action='store_true')
+mode=parser.add_mutually_exclusive_group()
+mode.add_argument('--upload',action='store_true')
+mode.add_argument('--index-only',action='store_true')
 a=parser.parse_args()
 if not re.fullmatch('[a-z][a-z0-9-]{1,60}',a.stage):parser.error('invalid stage')
 folder=ROOT/'runs'/a.stage
@@ -28,6 +30,6 @@ for i,j in enumerate(jobs):
             jobs=len(jobs),failed_or_missing=bad,stage=a.stage),indent=2))
 cmd=[sys.executable,str(ROOT/'scripts/publish.py'),a.stage]
 if a.upload:cmd.append('--upload')
-subprocess.run(cmd,check=True)
+if not a.index_only:subprocess.run(cmd,check=True)
 if bad:raise SystemExit('Partial stage. Repair failed indices with a new stage ID: '+str(bad))
 

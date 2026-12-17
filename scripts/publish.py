@@ -25,7 +25,7 @@ def guard():
     if ((repo["full_name"], repo["id"], repo["fork"]) != (REPO, REPO_ID, False)
             or (repo["private"], repo["visibility"]) not in ((True, "private"), (False, "public"))):
         raise RuntimeError("Unexpected repository or visibility")
-    if not repo["permissions"]["push"]:raise PermissionError("No push permission")
+    if not repo.get("permissions",{}).get("push"):raise PermissionError("No push permission")
 
 def release(*a):
     run("gh","release",*a,"--repo","github.com/"+REPO)

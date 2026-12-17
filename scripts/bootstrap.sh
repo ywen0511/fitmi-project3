@@ -3,8 +3,8 @@
 set -euo pipefail
 umask 077
 cd "$(dirname "$0")/.."
-source scripts/private.sh
 source scripts/ucb_env.sh --create
+source scripts/read_access.sh
 uv pip install --python "$UCB_PYTHON" --only-binary :all: -r requirements-reference.txt
 uv pip check --python "$UCB_PYTHON"
 "$UCB_PYTHON" scripts/seal.py

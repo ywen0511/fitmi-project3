@@ -14,7 +14,7 @@ Start the elapsed-time clock at first execution. Record UTC start, deadlines and
 |---|---|
 | 0–4 h | Check access, bootstrap, inspect existing jobs, lock the pilot plan, profile one short batch and one planning step. Identify missing packages or weights early. |
 | 4–24 h | Implement and test the shared interface, run reference checks, compare four generators on the panel and freeze one fold-specific environment. Start independent twin fits in parallel. |
-| 24–48 h | Finish the nine twin baselines and four capability tables. Train PPO variants once the environment is frozen. Publish a 48-hour status and the first verified tables. |
+| 24–48 h | Finish the nine twin baselines and four capability tables. Train PPO variants once the environment is frozen. Prepare a 48-hour status and the first verified tables. Queue them if write access is pending. |
 | 48–66 h | Finish the two matched scheduling comparisons and targeted sensitivity checks. Retry recoverable failures within budget. |
 | 66–72 h | Reserve time for restoring artifacts, recomputing tables and releasing the report. Stop new work that cannot finish within the window. |
 
@@ -24,7 +24,11 @@ If everything verifies earlier, deliver immediately. If the deadline is at risk,
 
 **The owner authorizes the assigned research agent to push source, plans and sanitized reports directly to `codex/project3-pilot` and to create and upload encrypted result and checkpoint Releases in this repository.** Do this automatically throughout the pilot. No separate approval is needed for each push or upload. Keep the existing identity, encryption, verification and data protections. This instruction grants task authorization. GitHub enforces the credentials on the remote host.
 
-Use the coordinator's existing authorized GitHub CLI session or repository-scoped secret automatically. If no credential is configured, the owner can sign in once on their trusted coordinator using the GitHub CLI browser flow below. Use this option only in the owner's own approved login session with secure credential storage. The owner must personally approve the sign-in. Never request credentials in messages, copy local credentials to another machine or put device codes in logs. If an existing credential lacks write access, report the missing GitHub Contents write permission and preserve the pending uploads.
+**Start with read access. Do not wait for a collaborator invitation, GitHub login or write permission to begin.** On a public checkout, clone and download the original inputs anonymously if necessary. Run the CPU checks, implement workers, commit reviewed source locally on `codex/project3-pilot` and execute the pilot. On a private checkout the coordinator must already have read access. Never ask for a token in chat. Use the approved coordinator login or secret for uploads only.
+
+**Defer publication automatically when write access is pending.** Keep cumulative results and all unverified recovery generations on restricted persistent storage. The active coordinator checks every five minutes. Once the signed-in account has GitHub Contents write access, it can fast-forward the pilot branch to the exact reviewed local commit and publish the latest recoverable state and accumulated results. The owner may accept the invitation during the run. A browser login elsewhere does not authenticate the coordinator. If the coordinator is anonymous, establish a GitHub CLI session there before expecting uploads. If a token is replaced in the environment, restart the monitor or uploader with the updated environment. Never copy credentials into a job, message, log or repository.
+
+Use a persistent submit host. Keep each pending checkout clean and pinned to its original revision. Use a separate checkout per active or pending revision with a single linear source history. Do not rewrite history, push unrelated changes or use force. A result can be complete locally while publication is pending. For completed stages check `runs/STAGE/delivery.json`. The automatic watcher retries every five minutes for up to 72 hours after queueing without consuming a GPU. If interrupted or expired, restart it in the original checkout with `"$UCB_PYTHON" scripts/delivery.py STAGE --watch`. Use `--once` for a single retry. If the site disallows background processes, use its persistent coordinator service for the same command. Never claim remote delivery until the receipt says `uploaded` and the required restore tests pass. Do not rerun completed experiments to resolve upload permissions.
 
 Use only [ywen0511/fitmi-project3](https://github.com/ywen0511/fitmi-project3) on GitHub, repository ID `1499827552`. Both public and private visibility are supported. Never change visibility or access, fork the repository or bypass its identity and permission checks. If those checks fail, stop transfers and notify the owner. Keep the GitHub credential on the authorized coordinator. No patient data, prompts, logs, results or weights may go to third-party APIs, model hubs, trackers, file shares or other repositories. No GitHub-hosted compute. Inbound package and permitted pretrained-weight downloads are allowed. Use local-only inference and disable telemetry.
 
@@ -34,15 +38,15 @@ For a fresh start on the authorized submit host with Git, GitHub CLI, uv and Pyt
 set -euo pipefail
 umask 077
 repo=ywen0511/fitmi-project3
-if [[ -z ${GH_TOKEN:-} && -z ${GITHUB_TOKEN:-} ]] && ! gh auth status --hostname github.com --active >/dev/null 2>&1; then
-  gh auth login --hostname github.com --git-protocol https --web
-fi
-test "$(gh api --hostname github.com "repos/$repo" --jq '[.id,.fork,.permissions.push] | @tsv')" = $'1499827552\tfalse\ttrue'
-if [[ ! -f scripts/private.sh ]]; then
+export GIT_TERMINAL_PROMPT=0
+if [[ ! -d .git && ! -f .git ]]; then
   git -c credential.helper= -c 'credential.helper=!gh auth git-credential' clone "https://github.com/$repo.git"
   cd fitmi-project3
 fi
-source scripts/private.sh
+source scripts/ucb_env.sh --create
+source scripts/read_access.sh
+git config user.name >/dev/null || git config --local user.name "Project 3 Research Agent"
+git config user.email >/dev/null || git config --local user.email "project3-agent@example.invalid"
 case "$(git remote get-url --push origin)" in
   "https://github.com/$repo.git"|"https://github.com/$repo")
     git config --local --replace-all credential.https://github.com.helper ""
@@ -133,7 +137,7 @@ Read [DATA.md](docs/DATA.md), [OPERATIONS.md](docs/OPERATIONS.md), [reward v3](c
 
 ## Storage, release keys and disk limits
 
-**Upload on schedule whether this repository is public or private.** The owner controls visibility. Never toggle it. The GitHub CLI must be authenticated with Contents write access to this exact non-fork repository. Use the supplied publisher for all recovery and final artifacts. It encrypts every part and the manifest before upload in either visibility mode. Only non-sensitive code, configuration and a sanitized progress ledger belong in Git. Release names, commit messages, file sizes and tags are visible when public. Keep them free of patient information. Older input releases are unencrypted. Inform the owner if they are publicly accessible and continue encrypted result uploads. Never re-upload inputs.
+**Upload on schedule whether this repository is public or private.** The owner controls visibility. Never toggle it. Publishing requires an authenticated GitHub CLI with Contents write access to this exact non-fork repository. Training and local saves can proceed before that permission arrives. Use the supplied publisher for all recovery and final artifacts. It encrypts every part and the manifest before upload in either visibility mode. Only non-sensitive code, configuration and a sanitized progress ledger belong in Git. Release names, commit messages, file sizes and tags are visible when public. Keep them free of patient information. Older input releases are unencrypted. Inform the owner if they are publicly accessible and continue encrypted result uploads. Never re-upload inputs.
 
 - On the trusted coordinator, bootstrap initializes a private AES-SIV key file automatically. Prefer a durable absolute `P3_RELEASE_KEY_FILE` outside every checkout in a dedicated owner-only directory (0700, key 0600). By default it lives beside the checkout at `../.fitmi-release-<uid>/ucb_proj.key`. Reuse the same file for all monitors, retries, checkouts and restores. Back it up in the approved restricted cluster secret store before long runs. Never commit, upload, print or send the key to a compute job. If moving hosts, recover the original key first. A replacement cannot decrypt previous releases. The standard restore script recognizes encrypted releases automatically.
 - Use one shared `P3_MODEL_CACHE` on both nodes, with the default next to the shared uv environment. Pre-cache each frozen base revision once. Point model loaders to those local files. For Qwen3-8B save only the adapter or prompt configuration, trainable optimizer state, calibration and base hashes. Never serialize the full frozen model. Keep checkpoints cumulative and compact. Avoid replicating predictions in many formats.
@@ -150,7 +154,7 @@ Assume either node can disappear without warning. **Run in short, independent se
 | Before launch | Verify the checkout's ignored `runs/` directory is on restricted persistent storage shared by the submit host and compute nodes. Test a write on one node and a read from the other. Node-local scratch alone is insufficient. If necessary, mount or stage to approved persistent cluster storage before training. |
 | Each allocation | Request at most four hours, or less if required by the site. Plan useful work in segments of at most 3 h 45 min, reserving at least 15 minutes for a checkpoint and clean exit. Check the real allocation end time. Never assume a warning will arrive. |
 | First safe step and every 30 minutes | Write an atomic recovery generation containing both cumulative partial results and a loadable state. Check the clock at least once a minute and break long batches into safe chunks. Save at milestones, before a voluntary pause and at the end of each job too. Flush completed evaluation rows after each patient or shard. |
-| First available generation and every two hours | The persistent coordinator in `cluster/monitor.sh` publishes changed state to a separate encrypted `recovery-*` Release and verifies restoration. It checks every minute and flushes at array exit. Each uploaded snapshot includes the latest valid state of each available job in that stage. Never wait until the whole study finishes. |
+| First available generation and every two hours | The persistent coordinator in `cluster/monitor.sh` publishes changed state to a separate encrypted `recovery-*` Release and verifies restoration. It checks for write access every five minutes and queues delivery at array exit. Until access arrives, keep saving locally. Each uploaded snapshot includes the latest valid state of each available job in that stage. Never wait until the whole study finishes. |
 | Warning, outage or time limit | Stop scheduling new batches, checkpoint at the next safe boundary, then exit with code 75 if unfinished. A sudden kill can skip this step. Recover the last valid generation. Keep earlier verified copies until a replacement has been restored successfully. |
 | After each segment | Check the receipt in `runs/STAGE/last-recovery.json`, stage status and scheduler accounting. Record the UTC time, job key, next step, processed counts, interim metrics, release link, remaining cells and next command. Flag stale or missing backups and retry immediately. |
 
@@ -185,15 +189,15 @@ The writer receives an empty temporary directory. Write a nonempty `state.pt`, `
 
 ### Recover without repeating completed work
 
-The supplied launcher requests a Slurm warning five minutes before timeout. Its batch shell creates `P3_WORK/STOP` on USR1 or TERM. Implement an independent wall-clock cutoff too. Keep one persistent monitor per stage on a permitted coordinator separate from GPU nodes. Checkpoint timers and the two-hour backup must keep working if the interactive agent disconnects. If the monitor dies, restart `bash cluster/monitor.sh STAGE` in the original checkout. If GitHub is temporarily unavailable retain shared generations and retry `"$UCB_PYTHON" scripts/snapshot.py STAGE --flush --upload`. Keep the repository identity and write-access checks enabled.
+The supplied launcher requests a Slurm warning five minutes before timeout. Its batch shell creates `P3_WORK/STOP` on USR1 or TERM. Implement an independent wall-clock cutoff too. Keep one persistent monitor per stage on a permitted coordinator separate from GPU nodes. Checkpoint timers and the two-hour backup must keep working if the interactive agent disconnects. If the monitor dies, restart `bash cluster/monitor.sh STAGE` in the original checkout. If GitHub is temporarily unavailable retain shared generations and let the monitor retry. A delayed delivery does not block computation. Keep the repository identity and write-access checks enabled.
 
-On exit 75, preemption, node failure or timeout, inspect `sacct` and the partial index. Confirm the prior job is no longer running. **Automatically resubmit only unfinished cells** within the remaining budget using a new stage ID, copying the exact original job objects to its `jobs.json`. Keep the same source commit, shared `runs/recovery-store/` and job parameters. The lookup key uses the commit and canonical job JSON, independent of stage ID, array position, node and device. Do not change the active checkout to update the ledger. Keep ledger changes in a separate coordinator checkout. Prevent concurrent writers for a job. Diagnose repeated failures instead of looping indefinitely.
+Exit 75 from the delivery helper means publication is pending and never triggers a compute retry. On worker exit 75, preemption, node failure or timeout, inspect `sacct` and the partial index. Confirm the prior job is no longer running. **Automatically resubmit only unfinished cells** within the remaining budget using a new stage ID, copying the exact original job objects to its `jobs.json`. Keep the same source commit, shared `runs/recovery-store/` and job parameters. The lookup key uses the commit and canonical job JSON, independent of stage ID, array position, node and device. Do not change the active checkout to update the ledger. Keep ledger changes in a separate coordinator checkout. Prevent concurrent writers for a job. Diagnose repeated failures instead of looping indefinitely.
 
-If shared state is lost, restore the latest verified recovery release for each affected cell. Match the pushed source commit, reconstruct the stage job list from the locked plan and run the following on the authorized coordinator with `STAGE` and `TAG` set to the matching stage ID and recovery tag. Use an earlier verified release if the newest lacks the cell. Quarantine a damaged local generation before importing its replacement. Never load an incompatible checkpoint silently.
+If write access is pending, check shared-storage headroom frequently because automatic retirement waits for a verified upload. If shared state is lost, restore the latest verified recovery release for each affected cell. Match the pushed source commit, reconstruct the stage job list from the locked plan and run the following on the authorized coordinator with `STAGE` and `TAG` set to the matching stage ID and recovery tag. Use an earlier verified release if the newest lacks the cell. Quarantine a damaged local generation before importing its replacement. Never load an incompatible checkpoint silently.
 
 ```bash
 source scripts/ucb_env.sh --require
-source scripts/private.sh
+source scripts/read_access.sh
 umask 077
 : "${STAGE:?set the stage ID}" "${TAG:?set the verified recovery tag}"
 [[ "$TAG" == recovery-* ]]
@@ -203,7 +207,7 @@ gh release download "$TAG" --repo "$GH_REPO" -D "$restore_dir/parts"
 "$UCB_PYTHON" scripts/snapshot.py "$STAGE" --import-from "$restore_dir/restored"
 ```
 
-Before large runs, exercise the synthetic Slurm smoke test below, verify its recovery release and test one deliberate interruption and restart per worker family on small development inputs. Confirm no lost or duplicate scored rows and that the next update agrees within numerical tolerance. A recovery snapshot is always partial. Continue to publish final stage results and deployable checkpoints separately.
+Before large runs, exercise the synthetic Slurm smoke test below and test one deliberate interruption and restart per worker family on small development inputs. If write access is pending, verify the local recovery state and continue. Verify its release after delivery. Confirm no lost or duplicate scored rows and that the next update agrees within numerical tolerance. A recovery snapshot is always partial. Continue to publish final stage results and deployable checkpoints separately.
 
 ## 3. Lock the data and simulator contract
 
@@ -256,23 +260,22 @@ Limit robustness work to two checks. Re-score the P4C bridge under S1 and S2 whe
 
 Use the [worker and release contract](docs/OPERATIONS.md). Confirm site-specific Slurm account, partition, runtime, shared storage and available GPU memory. Prefer independent one-GPU tasks across both nodes. Keep the total concurrent limit across arrays at eight. Schedule CPU-only fits separately. If Slurm is unavailable, implement the equivalent scheduler adapter with the same dispatcher and finalizer. Keep the coordinator alive on a permitted host. Run the synthetic cluster smoke test before scientific dispatch.
 
-Commit only non-sensitive plans, code and documentation. The following example is for a fresh pilot branch. Commit the tested worker code and any additional stage plans explicitly before their corresponding launch. Never use a blanket add. Push the exact revision before submission.
+Commit only non-sensitive plans, code and documentation. The following example is for a fresh pilot branch. Commit the tested worker code and any additional stage plans explicitly before their corresponding launch. Never use a blanket add. The monitor pushes the reviewed pilot revision once write permission is available.
 
 ```bash
 source scripts/ucb_env.sh --require
-source scripts/private.sh
+source scripts/read_access.sh
 git add config/experiment.json plans/pilot-{environments,twins,policies}-v1.json
 git commit -m "Lock one-fold Project 3 pilot grids"
-git push -u origin HEAD:refs/heads/codex/project3-pilot
 export PYTHONPATH="$PWD" P3_TIME=00:10:00 P3_CPUS=2 P3_MAX_GPU=2
 "$UCB_PYTHON" scripts/grid.py pilot-smoke-v1 smoke
 bash cluster/submit.sh pilot-smoke-v1 tests/smoke_worker.py
 ```
 
-For each ready stage, revalidate `ucb_proj` and set resources from measured needs. For example, after committing and pushing the environment worker, use `P3_TIME=04:00:00 P3_MAX_GPU=4 bash cluster/submit.sh pilot-environments-v1 workers/environment.py` if all four use GPUs. Otherwise split the locked plan by resource class, preserve all cell keys and use separate stage IDs. The analogous mappings are `pilot-twins-v1` to `workers/twin.py` and `pilot-policies-v1` to `workers/policy.py`. Add and run the evaluation and analysis jobs explicitly. After disconnection resume with `bash cluster/monitor.sh STAGE` and the original checkout.
+For each ready stage, revalidate `ucb_proj` and set resources from measured needs. For example, after committing the reviewed environment worker locally, use `P3_TIME=04:00:00 P3_MAX_GPU=4 bash cluster/submit.sh pilot-environments-v1 workers/environment.py` if all four use GPUs. Otherwise split the locked plan by resource class, preserve all cell keys and use separate stage IDs. The analogous mappings are `pilot-twins-v1` to `workers/twin.py` and `pilot-policies-v1` to `workers/policy.py`. Add and run the evaluation and analysis jobs explicitly. After disconnection resume with `bash cluster/monitor.sh STAGE` and the original checkout.
 
-The submitter runs `scripts/finish.py STAGE --upload` automatically. Every worker must write nonempty `metrics.json` and `provenance.json`. Where required, include `checkpoint.json` with relative file paths, SHA-256 digests and a tested reload command. Include model or adapter, preprocessing, calibration, RNG and resume state as needed. For frozen bases retain revision, hashes, tokenizer, adapter and sanitized template only. Do not redistribute base weights or private prompts.
+The submitter finalizes the local index and runs `bash cluster/deliver.sh STAGE` automatically. A pending delivery is independent of the scientific job status. Every worker must write nonempty `metrics.json` and `provenance.json`. Where required, include `checkpoint.json` with relative file paths, SHA-256 digests and a tested reload command. Include model or adapter, preprocessing, calibration, RNG and resume state as needed. For frozen bases retain revision, hashes, tokenizer, adapter and sanitized template only. Do not redistribute base weights or private prompts.
 
-Use `workers/robustness.py` and `workers/report.py` or equivalent tested modules. Save paired predictions, actions, intervals, failures, cost, tables, figures, data dictionary, environment selection record, exact source SHA and a machine-readable comparison index. Publish the final analysis export with `"$UCB_PYTHON" scripts/publish.py STAGE --upload` after writing its status per the runbook. Keep raw logs, input files and credentials out of exports. Use only encrypted GitHub Releases in this repository.
+Use `workers/robustness.py` and `workers/report.py` or equivalent tested modules. Save paired predictions, actions, intervals, failures, cost, tables, figures, data dictionary, environment selection record, exact source SHA and a machine-readable comparison index. Publish the final analysis export with `bash cluster/deliver.sh STAGE` after writing its status per the runbook. Keep raw logs, input files and credentials out of exports. Use only encrypted GitHub Releases in this repository.
 
 Restore every release into a fresh directory, verify hashes, test checkpoint reloads and recompute the headline tables from archived outputs. Reconcile all planned keys against verified results. Record missing, failed or unsupported cells and retry lineage. Report **complete** only when all required cells and deliveries verify. Otherwise report **partial** or **blocked** with precise reasons, release links and the next resumable command. Deliver an English summary answering the research question, including limitations and any disagreement between prediction and schedule rankings.
