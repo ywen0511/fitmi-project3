@@ -188,7 +188,7 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | f0-s1701-t0-diverse | planned | pending | pending | posterior unsupported for adaptive claims | — |
 | f0-s1701-t0-explain | planned | pending | pending | posterior unsupported for adaptive claims | — |
 | f0-s1701-t0-feedback | planned | pending | pending | posterior unsupported for adaptive claims | — |
-| f0-s1701-t0-fit | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t0-fit | running | pending | pending | posterior unsupported for adaptive claims | — |
 | f0-s1701-t0-fixed | planned | pending | pending | posterior unsupported for adaptive claims | — |
 | f0-s1701-t0-fork | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
 | f0-s1701-t0-frozen | planned | pending | pending | posterior unsupported for adaptive claims | — |
@@ -208,7 +208,7 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | f0-s1701-t1-diverse | planned | pending | pending | posterior unsupported for adaptive claims | — |
 | f0-s1701-t1-explain | planned | pending | pending | posterior unsupported for adaptive claims | — |
 | f0-s1701-t1-feedback | planned | pending | pending | posterior unsupported for adaptive claims | — |
-| f0-s1701-t1-fit | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t1-fit | complete | pending | pending | posterior unsupported for adaptive claims | — |
 | f0-s1701-t1-fixed | planned | pending | pending | posterior unsupported for adaptive claims | — |
 | f0-s1701-t1-fork | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
 | f0-s1701-t1-frozen | planned | pending | pending | posterior unsupported for adaptive claims | — |
@@ -227,7 +227,7 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | f0-s1701-t2-diverse | planned | pending | pending | posterior unsupported for adaptive claims | — |
 | f0-s1701-t2-explain | planned | pending | pending | posterior unsupported for adaptive claims | — |
 | f0-s1701-t2-feedback | planned | pending | pending | posterior unsupported for adaptive claims | — |
-| f0-s1701-t2-fit | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f0-s1701-t2-fit | complete | pending | pending | posterior unsupported for adaptive claims | — |
 | f0-s1701-t2-fixed | planned | pending | pending | posterior unsupported for adaptive claims | — |
 | f0-s1701-t2-fork | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
 | f0-s1701-t2-frozen | planned | pending | pending | posterior unsupported for adaptive claims | — |
@@ -246,7 +246,7 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | f0-s1701-t3-diverse | planned | pending | pending | pending | — |
 | f0-s1701-t3-explain | planned | pending | pending | pending | — |
 | f0-s1701-t3-feedback | planned | pending | pending | pending | — |
-| f0-s1701-t3-fit | planned | pending | pending | pending | — |
+| f0-s1701-t3-fit | complete | pending | pending | pending | — |
 | f0-s1701-t3-fixed | planned | pending | pending | pending | — |
 | f0-s1701-t3-fork | planned | pending | pending | pending | — |
 | f0-s1701-t3-frozen | planned | pending | pending | pending | — |
@@ -271,7 +271,7 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | f0-s1701-t4-diverse | planned | pending | pending | pending | — |
 | f0-s1701-t4-explain | planned | pending | pending | pending | — |
 | f0-s1701-t4-feedback | planned | pending | pending | pending | — |
-| f0-s1701-t4-fit | planned | pending | pending | pending | — |
+| f0-s1701-t4-fit | complete | restored | pending | pending | — |
 | f0-s1701-t4-fixed | planned | pending | pending | pending | — |
 | f0-s1701-t4-fork | planned | pending | pending | pending | — |
 | f0-s1701-t4-frozen | planned | pending | pending | pending | — |
@@ -886,9 +886,9 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | f0-s1703-t9-state-only | planned | pending | pending | pending | — |
 | f0-s1703-t9-universal | planned | pending | pending | pending | — |
 | f0-s1703-t9-updated | planned | pending | pending | pending | — |
-| f0-world-alternate | planned | pending | pending | pending | — |
-| f0-world-disjoint | planned | pending | pending | pending | — |
-| f0-world-primary | planned | pending | pending | pending | — |
+| f0-world-alternate | complete | restored | replayed | pending | — |
+| f0-world-disjoint | complete | restored | pending | pending | — |
+| f0-world-primary | complete | restored | replayed | pending | — |
 | f1-analysis | planned | pending | pending | pending | — |
 | f1-s1701-free-cem-evaluate | planned | pending | pending | pending | — |
 | f1-s1701-free-equal-evaluate | planned | pending | pending | pending | — |
@@ -945,7 +945,7 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | f1-s1701-t0-diverse | planned | pending | pending | posterior unsupported for adaptive claims | — |
 | f1-s1701-t0-explain | planned | pending | pending | posterior unsupported for adaptive claims | — |
 | f1-s1701-t0-feedback | planned | pending | pending | posterior unsupported for adaptive claims | — |
-| f1-s1701-t0-fit | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t0-fit | complete | restored | replayed | posterior unsupported for adaptive claims | — |
 | f1-s1701-t0-fixed | planned | pending | pending | posterior unsupported for adaptive claims | — |
 | f1-s1701-t0-fork | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
 | f1-s1701-t0-frozen | planned | pending | pending | posterior unsupported for adaptive claims | — |
@@ -965,7 +965,7 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | f1-s1701-t1-diverse | planned | pending | pending | posterior unsupported for adaptive claims | — |
 | f1-s1701-t1-explain | planned | pending | pending | posterior unsupported for adaptive claims | — |
 | f1-s1701-t1-feedback | planned | pending | pending | posterior unsupported for adaptive claims | — |
-| f1-s1701-t1-fit | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t1-fit | complete | restored | replayed | posterior unsupported for adaptive claims | — |
 | f1-s1701-t1-fixed | planned | pending | pending | posterior unsupported for adaptive claims | — |
 | f1-s1701-t1-fork | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
 | f1-s1701-t1-frozen | planned | pending | pending | posterior unsupported for adaptive claims | — |
@@ -983,8 +983,8 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | f1-s1701-t2-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
 | f1-s1701-t2-diverse | planned | pending | pending | posterior unsupported for adaptive claims | — |
 | f1-s1701-t2-explain | planned | pending | pending | posterior unsupported for adaptive claims | — |
-| f1-s1701-t2-feedback | planned | pending | pending | posterior unsupported for adaptive claims | — |
-| f1-s1701-t2-fit | planned | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t2-feedback | running | pending | pending | posterior unsupported for adaptive claims | — |
+| f1-s1701-t2-fit | complete | restored | replayed | posterior unsupported for adaptive claims | — |
 | f1-s1701-t2-fixed | planned | pending | pending | posterior unsupported for adaptive claims | — |
 | f1-s1701-t2-fork | excluded | pending | pending | unsupported adaptive anchor, retain controls only | — |
 | f1-s1701-t2-frozen | planned | pending | pending | posterior unsupported for adaptive claims | — |
@@ -1002,8 +1002,8 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | f1-s1701-t3-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
 | f1-s1701-t3-diverse | planned | pending | pending | pending | — |
 | f1-s1701-t3-explain | planned | pending | pending | pending | — |
-| f1-s1701-t3-feedback | planned | pending | pending | pending | — |
-| f1-s1701-t3-fit | planned | pending | pending | pending | — |
+| f1-s1701-t3-feedback | running | pending | pending | pending | — |
+| f1-s1701-t3-fit | complete | restored | replayed | pending | — |
 | f1-s1701-t3-fixed | planned | pending | pending | pending | — |
 | f1-s1701-t3-fork | planned | pending | pending | pending | — |
 | f1-s1701-t3-frozen | planned | pending | pending | pending | — |
@@ -1027,8 +1027,8 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | f1-s1701-t4-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
 | f1-s1701-t4-diverse | planned | pending | pending | pending | — |
 | f1-s1701-t4-explain | planned | pending | pending | pending | — |
-| f1-s1701-t4-feedback | planned | pending | pending | pending | — |
-| f1-s1701-t4-fit | planned | pending | pending | pending | — |
+| f1-s1701-t4-feedback | running | pending | pending | pending | — |
+| f1-s1701-t4-fit | complete | restored | replayed | pending | — |
 | f1-s1701-t4-fixed | planned | pending | pending | pending | — |
 | f1-s1701-t4-fork | planned | pending | pending | pending | — |
 | f1-s1701-t4-frozen | planned | pending | pending | pending | — |
@@ -1053,7 +1053,7 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | f1-s1701-t5-diverse | planned | pending | pending | pending | — |
 | f1-s1701-t5-explain | planned | pending | pending | pending | — |
 | f1-s1701-t5-feedback | planned | pending | pending | pending | — |
-| f1-s1701-t5-fit | planned | pending | pending | pending | — |
+| f1-s1701-t5-fit | complete | restored | replayed | pending | — |
 | f1-s1701-t5-fixed | planned | pending | pending | pending | — |
 | f1-s1701-t5-fork | planned | pending | pending | pending | — |
 | f1-s1701-t5-frozen | planned | pending | pending | pending | — |
@@ -1071,10 +1071,10 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | f1-s1701-t6-disjoint | planned | pending | pending | pending | — |
 | f1-s1701-t6-diverse | planned | pending | pending | pending | — |
 | f1-s1701-t6-explain | planned | pending | pending | pending | — |
-| f1-s1701-t6-feedback | planned | pending | pending | pending | — |
-| f1-s1701-t6-fit | planned | pending | pending | pending | — |
+| f1-s1701-t6-feedback | complete | restored | replayed | pending | — |
+| f1-s1701-t6-fit | complete | restored | replayed | pending | — |
 | f1-s1701-t6-fixed | planned | pending | pending | pending | — |
-| f1-s1701-t6-fork | planned | pending | pending | pending | — |
+| f1-s1701-t6-fork | running | pending | pending | pending | — |
 | f1-s1701-t6-frozen | planned | pending | pending | pending | — |
 | f1-s1701-t6-history | planned | pending | pending | pending | — |
 | f1-s1701-t6-intervene | planned | pending | pending | pending | — |
@@ -1090,8 +1090,8 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | f1-s1701-t7-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
 | f1-s1701-t7-diverse | planned | pending | pending | pending | — |
 | f1-s1701-t7-explain | planned | pending | pending | pending | — |
-| f1-s1701-t7-feedback | planned | pending | pending | pending | — |
-| f1-s1701-t7-fit | planned | pending | pending | pending | — |
+| f1-s1701-t7-feedback | running | pending | pending | pending | — |
+| f1-s1701-t7-fit | complete | restored | replayed | pending | — |
 | f1-s1701-t7-fixed | planned | pending | pending | pending | — |
 | f1-s1701-t7-fork | planned | pending | pending | pending | — |
 | f1-s1701-t7-frozen | planned | pending | pending | pending | — |
@@ -1109,8 +1109,8 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | f1-s1701-t8-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
 | f1-s1701-t8-diverse | planned | pending | pending | pending | — |
 | f1-s1701-t8-explain | planned | pending | pending | pending | — |
-| f1-s1701-t8-feedback | planned | pending | pending | pending | — |
-| f1-s1701-t8-fit | planned | pending | pending | pending | — |
+| f1-s1701-t8-feedback | running | pending | pending | pending | — |
+| f1-s1701-t8-fit | complete | restored | replayed | pending | — |
 | f1-s1701-t8-fixed | planned | pending | pending | pending | — |
 | f1-s1701-t8-fork | planned | pending | pending | pending | — |
 | f1-s1701-t8-frozen | planned | pending | pending | pending | — |
@@ -1128,8 +1128,8 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | f1-s1701-t9-disjoint | excluded | pending | pending | disjoint sensitivity restricted to P4C and strongest supported rival | — |
 | f1-s1701-t9-diverse | planned | pending | pending | pending | — |
 | f1-s1701-t9-explain | planned | pending | pending | pending | — |
-| f1-s1701-t9-feedback | planned | pending | pending | pending | — |
-| f1-s1701-t9-fit | planned | pending | pending | pending | — |
+| f1-s1701-t9-feedback | running | pending | pending | pending | — |
+| f1-s1701-t9-fit | complete | restored | replayed | pending | — |
 | f1-s1701-t9-fixed | planned | pending | pending | pending | — |
 | f1-s1701-t9-fork | planned | pending | pending | pending | — |
 | f1-s1701-t9-frozen | planned | pending | pending | pending | — |
@@ -1643,6 +1643,6 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | f1-s1703-t9-state-only | planned | pending | pending | pending | — |
 | f1-s1703-t9-universal | planned | pending | pending | pending | — |
 | f1-s1703-t9-updated | planned | pending | pending | pending | — |
-| f1-world-alternate | running | pending | pending | pending | — |
-| f1-world-disjoint | planned | pending | pending | pending | — |
-| f1-world-primary | planned | pending | pending | pending | — |
+| f1-world-alternate | complete | restored | replayed | pending | — |
+| f1-world-disjoint | complete | restored | replayed | pending | — |
+| f1-world-primary | complete | restored | replayed | pending | — |
