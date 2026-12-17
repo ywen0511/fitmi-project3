@@ -181,6 +181,8 @@ def simulate(c,patient,twin,d,e,method,restricted=False,update=True,policy=None,
         else:x=context(patient,twin,i,rep,d,e,update,population)
         while x['week']<26:
             week(x,d,e,i,rep,method,restricted,update,policy)
+            if 'bank' in s:
+                for entry in s['bank'].values():entry['model'].pop('_net',None)
             s['active']={k:(torch.from_numpy(v) if isinstance(v,np.ndarray) else v) for k,v in x.items()}
             c.poll()
         advance(x,d,e,182,0,update)

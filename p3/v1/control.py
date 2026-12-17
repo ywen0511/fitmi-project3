@@ -42,6 +42,7 @@ def disjoint(c):
         bank=c.s['bank']
         saved=c.finish
         def keep(metrics):
+            for entry in bank.values():entry['model'].pop('_net',None)
             comparisons=c.s.setdefault('comparisons',{})
             comparisons[role]=dict(rows=c.s['rows'],metrics=metrics)
             c.s=dict(bank=bank,comparisons=comparisons,peak=c.s['peak'])
