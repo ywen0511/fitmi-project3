@@ -1,0 +1,30 @@
+[
+  {
+    "kind": "environments",
+    "model": "P4C",
+    "split": "development_panel_only",
+    "seed": 1701,
+    "checkpoint": true
+  },
+  {
+    "kind": "environments",
+    "model": "GRU-SSM",
+    "split": "development_panel_only",
+    "seed": 1701,
+    "checkpoint": true
+  },
+  {
+    "kind": "environments",
+    "model": "Transformer",
+    "split": "development_panel_only",
+    "seed": 1701,
+    "checkpoint": true
+  },
+  {
+    "kind": "environments",
+    "model": "P4C-GRU-residual",
+    "split": "development_panel_only",
+    "seed": 1701,
+    "checkpoint": true
+  }
+]

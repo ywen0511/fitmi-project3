@@ -1,0 +1,65 @@
+[
+  {
+    "kind": "twins",
+    "model": "P4C",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": true
+  },
+  {
+    "kind": "twins",
+    "model": "P40",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": true
+  },
+  {
+    "kind": "twins",
+    "model": "P4D",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": true
+  },
+  {
+    "kind": "twins",
+    "model": "GRU",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": true
+  },
+  {
+    "kind": "twins",
+    "model": "Transformer",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": true
+  },
+  {
+    "kind": "twins",
+    "model": "Mamba-3",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": true
+  },
+  {
+    "kind": "twins",
+    "model": "PatchTST",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": true
+  },
+  {
+    "kind": "twins",
+    "model": "Chronos-2",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": true
+  },
+  {
+    "kind": "twins",
+    "model": "Qwen3-8B",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": true
+  }
+]

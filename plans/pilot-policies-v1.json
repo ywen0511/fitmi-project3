@@ -1,0 +1,37 @@
+[
+  {
+    "kind": "policies",
+    "model": "equal",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": false
+  },
+  {
+    "kind": "policies",
+    "model": "greedy",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": false
+  },
+  {
+    "kind": "policies",
+    "model": "CEM-MPC",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": false
+  },
+  {
+    "kind": "policies",
+    "model": "masked-PPO",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": true
+  },
+  {
+    "kind": "policies",
+    "model": "recurrent-PPO",
+    "fold": 0,
+    "seed": 1701,
+    "checkpoint": true
+  }
+]
