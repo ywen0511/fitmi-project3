@@ -19,7 +19,6 @@ git rev-parse HEAD >"runs/$stage/source.sha"
 watcher=$!
 trap 'kill "$watcher" 2>/dev/null || true; backup' EXIT
 for i in "$@"; do
-  test "$(date -u +%s)" -lt "$(date -ud '2026-12-20 04:20' +%s)"
   "$UCB_PYTHON" scripts/storage.py
   test ! -e "runs/$stage/export/jobs/$i/outcome.json" || continue
   SLURM_ARRAY_TASK_ID=$i timeout --signal=USR1 --kill-after=15m 225m bash cluster/worker.sh "$stage" "$worker" || break

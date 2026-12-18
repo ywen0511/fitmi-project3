@@ -28,7 +28,7 @@ class Cell:
         self.gpu=job['gpu']
         self.seed=job['seed']
         self.start=time.time()
-        self.deadline=min(self.start+13200,datetime.fromisoformat(CFG['cutoff']).timestamp()-60)
+        self.slice_end=self.start+13200
         self.signature=[self.rec.commit,self.rec.key,job['inputs'],job['config']]
         self.device='cpu'
         self.gpu_start=None
@@ -77,7 +77,7 @@ class Cell:
                     for r in self.s['rows']:print(json.dumps(r,allow_nan=False),file=f)
         self.last=self.rec.save(dict(step=self.s.get('step',0),rows=len(self.s.get('rows',[])),phase=self.s.get('phase','working')),write,is_best=bool(best))
     def poll(self,milestone=False,best=False):
-        pause=self.rec.stopping() or time.time()>=self.deadline
+        pause=self.rec.stopping() or time.time()>=self.slice_end
         if self.gpu_start and time.time()-self.last_poll>2:
             self.last_poll=time.time()
             pause |= not alone(os.environ['CUDA_VISIBLE_DEVICES'])

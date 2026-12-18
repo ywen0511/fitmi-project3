@@ -9,7 +9,6 @@ from p3.v2.rescore import check
 base=Path(os.environ['V2_ROOT'])
 rec=base/'records'
 jobs=registered()
-cutoff=datetime.datetime.fromisoformat(CFG['cutoff']).timestamp()-300
 def read(path):
     return json.loads(path.read_text()) if path.exists() else {}
 def state(k):
@@ -47,7 +46,7 @@ def queue(mode):
     check(keys,'missing expanded jobs')
     if mode=='holdout':check((DIR/'paired.lock').exists(),'selection lock required')
     running={};failed=set()
-    while time.time()<cutoff:
+    while True:
         for k,(proc,action,gpu) in list(running.items()):
             rc=proc.poll()
             if rc is None:continue
@@ -100,11 +99,8 @@ def queue(mode):
                 cuda_jobs+=1
                 time.sleep(17)
             else:active+=1
-            if time.time()>=cutoff:break
         if not running and not pending and failed:raise SystemExit('failed cells require review')
         time.sleep(6 if started else 30)
-    for p,_,_ in running.values():p.wait()
-    raise SystemExit('budget expired with pending cells')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()

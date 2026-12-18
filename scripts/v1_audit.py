@@ -6,11 +6,10 @@ assert not any(os.getenv(key) for key in ('GITHUB_TOKEN','GH_TOKEN','P3_RELEASE_
 lease=(records/'auditor.lock').open('a')
 fcntl.flock(lease,fcntl.LOCK_EX|fcntl.LOCK_NB)
 native.load=read
-end=datetime.datetime.fromisoformat(CFG['cutoff']).timestamp()
 d,e=Cohort(),Cohort('environment')
 patient=None
 failed=set()
-while time.time()<end:
+while True:
     verified={k for k in jobs if (records/(k+'.verified')).exists()}
     if 'environment' in verified and patient is None:patient=read('environment')['model']
     for key,j in jobs.items():

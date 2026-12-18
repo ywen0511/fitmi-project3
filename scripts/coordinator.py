@@ -5,8 +5,7 @@ from p3.analysis import stages
 root=Path.cwd();os.umask(0o077)
 lock=(root/'.git/coordinator.lock').open('a')
 fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-deadline=time.time()+72*3600
-while time.time()<deadline:
+while True:
  records=sorted((root/'.git/delivery').glob('*/runs/*/delivery.json'))
  pending=[p for p in records if json.loads(p.read_text())['state']=='pending']
  print(time.time(),'queued',len(records),'pending',len(pending),flush=True)

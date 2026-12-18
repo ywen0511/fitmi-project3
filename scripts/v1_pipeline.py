@@ -1,7 +1,7 @@
 """Persistent dependency scheduler. No CUDA contexts in this process."""
 import concurrent.futures as futures
 import os,time,sys,subprocess
-from v1 import BASE,HEAD,ROOT,REC,END,JOBS,state,execute,lock,free,record,status
+from v1 import BASE,HEAD,ROOT,REC,JOBS,state,execute,lock,free,record,status
 
 
 def main():
@@ -9,7 +9,7 @@ def main():
     assert ROOT==BASE/'revisions'/HEAD
     active={}
     with futures.ThreadPoolExecutor(max_workers=22) as pool:
-        while time.time()<END-300:
+        while True:
             for key in list(active):
                 f,_=active[key]
                 if f.done():

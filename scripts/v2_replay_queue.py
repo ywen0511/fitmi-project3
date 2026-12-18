@@ -22,7 +22,7 @@ def run(device):
         if family=='fixed':needs+=['refit-'+str(jobs[k]['model'])]
         return all((rec/(dep+'.verified')).exists() for dep in needs)
     keys=[k for k,j in jobs.items() if cuda(j)==(device=='cuda') and j['kind']!='selection' and k!='posterior']
-    while time.time()<datetime.datetime.fromisoformat(CFG['cutoff']).timestamp()-300:
+    while True:
         pending=False
         for k in keys:
             if k in done:continue

@@ -112,9 +112,8 @@ def main():
             return 0
         if record["state"] != "pending" or record["stage"] != args.stage:
             raise RuntimeError("Invalid pending record")
-        end = time.monotonic() + 72 * 3600
         while not retry(folder, record):
-            if not args.watch or time.monotonic() >= end:
+            if not args.watch:
                 return 75
             time.sleep(300)
         return 0

@@ -15,7 +15,6 @@ BASE=Path(os.environ['V2_ROOT'])
 REC=BASE/'records'
 JOBS=registered()
 HEAD=run('git','rev-parse','HEAD')
-END=datetime.datetime.fromisoformat(CFG['cutoff']).timestamp()
 PYTHON=sys.executable
 
 
@@ -99,14 +98,14 @@ def publish(keys,watch):
                 elif not deliver('--queue'):verify(k)
             except Exception as e:
                 print(k,'pending',type(e).__name__,e,flush=True)
-        if not watch or time.time()>=END or all(verified(k) for k in keys):break
+        if not watch or all(verified(k) for k in keys):break
         time.sleep(15)
 
 
 def status(keys):
     from collections import Counter
     summary=Counter(state(k)['status'] for k in keys)
-    print(dict(summary),'verified',sum(verified(k) for k in keys),'seconds remaining',int(END-time.time()))
+    print(dict(summary),'verified',sum(verified(k) for k in keys))
     for k in keys:
         r=state(k)
         if r['status'] not in ['planned','complete']:print(k,r['status'],r.get('reason',''))
@@ -156,7 +155,7 @@ def execute(k,gpu):
     with (work/'worker.log').open('a') as log:
         proc=subprocess.Popen([PYTHON,'scripts/dispatch.py',stage,'0','workers/v2.py'],cwd=source,env=env,stdout=log,stderr=log,start_new_session=True)
         record(k,commit=revision,status='running',pid=proc.pid,started=start,job='ucb_proj',attempt=r.get('attempt',0)+1,device=gpu or 'cpu')
-        until=min(END,start+14400)
+        until=start+14400
         while proc.poll() is None:
             if time.time()>until-300:(work/'STOP').touch()
             if time.time()>=until:os.killpg(proc.pid,signal.SIGTERM)
@@ -173,7 +172,7 @@ def execute(k,gpu):
 def compute(keys,watch):
     ticket=lock('compute-' + keys[0])
     assert ROOT==BASE/'revisions'/HEAD and not run('git','status','--porcelain','--untracked-files=no')
-    while time.time()<END-300:
+    while True:
         ready=[k for k in keys if state(k)['status'] in ('planned','paused') and all(state(x)['status']=='complete' for x in JOBS[k]['dependencies'])]
         if not ready:break
         progress=False

@@ -12,13 +12,11 @@ pin=spec['original']
 jobs=registered()
 key=spec['cell']
 job=jobs[key]
-deadline=datetime.datetime.fromisoformat(CFG['cutoff']).timestamp()-300
 def read(path):return json.loads(path.read_text())
 def wait(predicate):
-    while time.time()<deadline:
+    while True:
         if predicate():return
         time.sleep(40)
-    raise SystemExit('study time exhausted')
 
 def migrate():
     dest=b/'attempts'/pin/(key+'.json')

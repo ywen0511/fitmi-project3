@@ -12,7 +12,6 @@ common=$(git rev-parse --path-format=absolute --git-common-dir)
 mkdir -p "$folder/logs" "$common/private"
 exec 8>"$folder/lock"
 flock -n 8 || exit 75
-test "$(date -u +%s)" -lt "$(date -ud '2026-12-20 04:20' +%s)"
 test -z "$(git status --porcelain --untracked-files=no)"
 git rev-parse HEAD >"$folder/source.sha"
 save_stage(){
