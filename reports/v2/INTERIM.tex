@@ -1,0 +1,195 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.7in]{geometry}
+\begin{document}
+\section*{FitMi V2.1 --- interim development evidence}
+Snapshot 18 December 2026, 21:11 UTC. Source revision \texttt{8db3e62}.
+No held-out outcomes are included. Simulated gains cannot establish clinical efficacy.
+The development panel informed selection. Family labels denote project implementations.
+Architectural validation and posterior limitations are detailed in SCREENING.md and POSTERIOR.md.
+\subsection*{Conditional prediction}
+Patient-balanced RMSE using observed duration as a proxy. Lower is better.
+Columns include 40, 41, 37 and 32 eligible panel patients respectively.
+The day columns refer to first complete visits in the locked calendar windows.
+\begin{center}
+\begin{tabular}{lrrrr}
+Model & Visit $+1$ & Visit $+5$ & Days 14--21 & Days 30--37\\ \hline
+last & 0.36507 & 0.38237 & 0.41939 & 0.48586\\
+mixed-ar & 0.33921 & 0.35302 & 0.41977 & 0.46769\\
+boosting & 0.32961 & 0.33704 & 0.38676 & 0.43477\\
+lstm & 0.33979 & 0.34734 & 0.39647 & 0.48224\\
+gru & 0.34448 & 0.33191 & 0.38508 & 0.45413\\
+transformer & 0.40958 & 0.41343 & 0.41879 & 0.46012\\
+s4 & 0.3655 & 0.34131 & 0.37747 & 0.44573\\
+s5 & 0.36553 & 0.33718 & 0.38559 & 0.48686\\
+mamba2 & 0.3444 & 0.35786 & 0.38131 & 0.42474\\
+ode-rnn & 0.34586 & 0.34176 & 0.3904 & 0.46666\\
+ou & 0.36022 & 0.35477 & 0.41066 & 0.40229\\
+p40 & 0.42002 & 0.48272 & 0.51163 & 0.51913\\
+p4d & 0.40876 & 0.45865 & 0.46355 & 0.5221\\
+p4c & 0.41074 & 0.46014 & 0.46351 & 0.51392\\
+mamba3 & 0.37692 & 0.37636 & 0.4226 & 0.54446\\
+patchtst & 0.35753 & 0.3784 & 0.40608 & 0.47916\\
+chronos2 & 0.35562 & 0.34137 & 0.38141 & 0.40071\\
+qwen3-8b & 0.35871 & 0.34242 & 0.38093 & 0.40525\\
+gru-d & 0.33767 & 0.32448 & 0.38416 & 0.49361\\
+neural-cde & 0.36296 & 0.34138 & 0.39793 & 0.45686\\
+p4c-gru & 0.3755 & 0.38399 & 0.43279 & 0.51137\\
+\end{tabular}\end{center}
+\clearpage\section*{Paired continuations --- validation warm}
+Development only. Each row is one fold and training seed. Effects are updated minus frozen and updated minus shuffled simulated day-182 gain. The 95\% intervals use 2,000 patient-cluster bootstrap samples. Each person contributes three probes. Switches count probes with a change in delivered minutes at any subsequent week between the high and low branches. Missing fits have no replayed estimate in this snapshot.
+\begin{center}\scriptsize\begin{tabular}{rrlrrll}
+Fold & Seed & Model & People & Switches & Versus frozen & Versus shuffled\\ \hline
+0 & 1701 & Qwen3-8B & 29 & 57 & 0.22514 [0.06648, 0.38153] & -0.058792 [-0.20848, 0.074314]\\
+0 & 1701 & Chronos-2 & 29 & 47 & 1.169 [0.91305, 1.4223] & 0.038065 [-0.24244, 0.32315]\\
+0 & 1701 & Boosting & 29 & 68 & 0.36022 [0.14528, 0.59434] & -0.15039 [-0.35181, 0.045229]\\
+0 & 1701 & GRU & 29 & 43 & -0.17422 [-0.3031, -0.04308] & 0.050763 [-0.025188, 0.13385]\\
+0 & 1701 & Transformer & 29 & 62 & 0.31285 [0.19452, 0.43119] & -0.12009 [-0.36803, 0.098854]\\
+0 & 1701 & ODE-RNN & 29 & 81 & -0.12985 [-0.4831, 0.18038] & 0.04366 [-0.17554, 0.27138]\\
+0 & 1702 & Chronos-2 & 29 & 12 & 0.1864 [0.13877, 0.23345] & 0.0078142 [-0.054005, 0.073244]\\
+0 & 1702 & Boosting & 29 & 74 & 0.38675 [0.17912, 0.6033] & 0.10069 [-0.070373, 0.26604]\\
+0 & 1702 & GRU & 29 & 16 & 0.13783 [0.015123, 0.28791] & 0.11806 [-0.00767, 0.26267]\\
+1 & 1701 & Qwen3-8B & 29 & 15 & -0.073636 [-0.12095, -0.032368] & -0.034801 [-0.073381, -0.00035277]\\
+1 & 1701 & Chronos-2 & 29 & 57 & -0.76819 [-0.91613, -0.63555] & 0.22983 [0.12812, 0.35911]\\
+1 & 1701 & Boosting & 29 & 68 & -0.055091 [-0.10568, -0.0066154] & -0.0015866 [-0.043852, 0.042667]\\
+1 & 1701 & GRU & 29 & 7 & 0.084506 [0.053959, 0.11293] & 0.014987 [-0.0044687, 0.03428]\\
+1 & 1701 & Transformer & 29 & 78 & -0.069764 [-0.11601, -0.019769] & 0.11612 [0.058886, 0.17368]\\
+1 & 1701 & ODE-RNN & 29 & 7 & -0.0076113 [-0.029793, 0.016031] & 0.043037 [0.0065496, 0.084344]\\
+1 & 1702 & Chronos-2 & 29 & 18 & -0.28728 [-0.35497, -0.21672] & -0.037243 [-0.079198, 0.0039108]\\
+1 & 1702 & Boosting & 29 & 66 & -0.024681 [-0.073078, 0.021238] & 0.020453 [-0.020017, 0.06448]\\
+1 & 1702 & GRU & 29 & 6 & 0.037857 [0.013952, 0.062722] & 0.0016786 [-0.015554, 0.019923]\\
+1 & 1702 & Transformer & 29 & 55 & 0.42101 [0.33816, 0.50247] & -0.0098116 [-0.073581, 0.060892]\\
+1 & 1702 & ODE-RNN & 29 & 13 & -0.0072275 [-0.027529, 0.011725] & 0.024434 [-0.0015888, 0.052745]\\
+\end{tabular}\end{center}
+\clearpage\section*{Paired continuations --- validation cold}
+Development only. Each row is one fold and training seed. Effects are updated minus frozen and updated minus shuffled simulated day-182 gain. The 95\% intervals use 2,000 patient-cluster bootstrap samples. Each person contributes three probes. Switches count probes with a change in delivered minutes at any subsequent week between the high and low branches. Missing fits have no replayed estimate in this snapshot.
+\begin{center}\scriptsize\begin{tabular}{rrlrrll}
+Fold & Seed & Model & People & Switches & Versus frozen & Versus shuffled\\ \hline
+0 & 1701 & Qwen3-8B & 29 & 57 & 0.23828 [0.098905, 0.36917] & -0.081931 [-0.19756, 0.030487]\\
+0 & 1701 & Chronos-2 & 29 & 54 & 0.87491 [0.69532, 1.0531] & 0.10185 [-0.13383, 0.35896]\\
+0 & 1701 & Boosting & 29 & 70 & 0.28886 [0.092167, 0.50337] & -0.1205 [-0.29968, 0.078713]\\
+0 & 1701 & GRU & 29 & 47 & -0.14196 [-0.25673, -0.032679] & 0.0082746 [-0.05935, 0.067889]\\
+0 & 1701 & Transformer & 29 & 75 & 0.29561 [0.16997, 0.40347] & -0.14337 [-0.3536, 0.048384]\\
+0 & 1701 & ODE-RNN & 29 & 82 & -0.032669 [-0.2301, 0.18377] & 0.2151 [-0.012906, 0.46099]\\
+0 & 1702 & Chronos-2 & 29 & 22 & 0.17412 [0.13374, 0.21471] & 0.061807 [-0.0041708, 0.12857]\\
+0 & 1702 & Boosting & 29 & 71 & 0.22166 [0.020971, 0.43619] & 0.049956 [-0.13113, 0.23089]\\
+0 & 1702 & GRU & 29 & 17 & 0.058198 [-0.0053994, 0.12969] & 0.045528 [-0.021836, 0.10955]\\
+1 & 1701 & Qwen3-8B & 29 & 12 & -0.086247 [-0.12696, -0.048392] & -0.022288 [-0.068691, 0.021079]\\
+1 & 1701 & Chronos-2 & 29 & 54 & -0.87207 [-0.99367, -0.75617] & 0.25192 [0.15427, 0.3682]\\
+1 & 1701 & Boosting & 29 & 66 & -0.034328 [-0.097188, 0.033285] & 0.014592 [-0.032183, 0.059894]\\
+1 & 1701 & GRU & 29 & 5 & 0.099886 [0.056683, 0.1455] & 0.022038 [-0.0037813, 0.044664]\\
+1 & 1701 & Transformer & 29 & 78 & -0.13183 [-0.20643, -0.065367] & 0.091923 [0.027163, 0.1651]\\
+1 & 1701 & ODE-RNN & 29 & 5 & -0.016594 [-0.046309, 0.01311] & 0.04388 [0.012799, 0.076441]\\
+1 & 1702 & Chronos-2 & 29 & 16 & -0.33061 [-0.39864, -0.26296] & -0.044391 [-0.11511, 0.022298]\\
+1 & 1702 & Boosting & 29 & 68 & -0.043116 [-0.1038, 0.011485] & 0.035933 [-0.028704, 0.10203]\\
+1 & 1702 & GRU & 29 & 3 & 0.032772 [0.014004, 0.052496] & -0.0055693 [-0.021704, 0.012842]\\
+1 & 1702 & Transformer & 29 & 49 & 0.48864 [0.42019, 0.56265] & -0.018342 [-0.058481, 0.025743]\\
+1 & 1702 & ODE-RNN & 29 & 6 & 0.0072928 [-0.022307, 0.037561] & 0.038386 [0.0024331, 0.080138]\\
+\end{tabular}\end{center}
+\clearpage\section*{Paired continuations --- training support}
+Development only. Each row is one fold and training seed. Effects are updated minus frozen and updated minus shuffled simulated day-182 gain. The 95\% intervals use 2,000 patient-cluster bootstrap samples. Each person contributes three probes. Switches count probes with a change in delivered minutes at any subsequent week between the high and low branches. Missing fits have no replayed estimate in this snapshot.
+\begin{center}\scriptsize\begin{tabular}{rrlrrll}
+Fold & Seed & Model & People & Switches & Versus frozen & Versus shuffled\\ \hline
+0 & 1701 & Qwen3-8B & 808 & 1550 & 0.28639 [0.25375, 0.32059] & -0.033741 [-0.071656, 0.0041257]\\
+0 & 1701 & Chronos-2 & 808 & 1402 & 1.0255 [0.97074, 1.079] & 0.17281 [0.12158, 0.22521]\\
+0 & 1701 & Boosting & 808 & 1892 & 0.40948 [0.36387, 0.45626] & 0.0099325 [-0.031639, 0.051382]\\
+0 & 1701 & GRU & 808 & 1261 & -0.13605 [-0.16143, -0.11313] & 0.025989 [0.010751, 0.041591]\\
+0 & 1701 & Transformer & 808 & 1828 & 0.31645 [0.29241, 0.34168] & -0.082024 [-0.11721, -0.04898]\\
+0 & 1701 & ODE-RNN & 808 & 2260 & -0.039511 [-0.09109, 0.011483] & 0.047122 [0.00048227, 0.091706]\\
+0 & 1702 & Chronos-2 & 808 & 300 & 0.20646 [0.19282, 0.22099] & 0.038677 [0.025113, 0.053329]\\
+0 & 1702 & Boosting & 808 & 1885 & 0.43452 [0.38934, 0.4807] & 0.029771 [-0.010113, 0.0684]\\
+0 & 1702 & GRU & 808 & 448 & 0.077711 [0.057991, 0.09809] & 0.06366 [0.041392, 0.086842]\\
+1 & 1701 & Qwen3-8B & 809 & 432 & -0.084071 [-0.094934, -0.073857] & 0.013431 [0.00090234, 0.026193]\\
+1 & 1701 & Chronos-2 & 809 & 1578 & -0.95007 [-0.9801, -0.92138] & 0.26354 [0.24382, 0.28554]\\
+1 & 1701 & Boosting & 809 & 1886 & -0.080833 [-0.095544, -0.067389] & -0.02445 [-0.036226, -0.013149]\\
+1 & 1701 & GRU & 809 & 164 & 0.10589 [0.096833, 0.11546] & 0.015993 [0.0091672, 0.023125]\\
+1 & 1701 & Transformer & 809 & 2016 & -0.073129 [-0.086156, -0.059724] & 0.10587 [0.09206, 0.12094]\\
+1 & 1701 & ODE-RNN & 809 & 209 & 0.00032397 [-0.0061658, 0.0068308] & 0.02649 [0.019017, 0.034105]\\
+1 & 1702 & Chronos-2 & 809 & 484 & -0.32536 [-0.34748, -0.30431] & -0.039341 [-0.056773, -0.022376]\\
+1 & 1702 & Boosting & 809 & 1867 & -0.074092 [-0.090174, -0.060081] & -0.018412 [-0.030488, -0.0067383]\\
+1 & 1702 & GRU & 809 & 93 & 0.033253 [0.028316, 0.038428] & 0.0095004 [0.0044816, 0.014096]\\
+1 & 1702 & Transformer & 809 & 1458 & 0.46474 [0.44611, 0.48405] & -0.018227 [-0.031493, -0.0043599]\\
+1 & 1702 & ODE-RNN & 809 & 226 & 0.011279 [0.0021343, 0.020425] & 0.024343 [0.014815, 0.034268]\\
+\end{tabular}\end{center}
+\clearpage\section*{Validation policies --- fold 1}
+Original fits and validation-only prior and credit diagnostics. D and S denote deterministic and sampled gain. R is the matched random baseline. Modal is the fraction of deterministic weeks using the most frequent template. Checkpoint selection used validation performance. Compare within action space only.
+\begin{center}\scriptsize\begin{tabular}{lrrrrrr}
+Cell & Decisions & Selected batch & D & S & R & Modal\\ \hline
+f1-s1701-free-ppo-credit & 417792 & 120 & 3.08079 & 0.229867 & -1.32409 & 0.121\\
+f1-s1701-free-ppo-fit & 491520 & 144 & 1.09543 & 0.140011 & -1.32409 & 0.184\\
+f1-s1701-free-ppo-prior & 368640 & 104 & -1.21207 & -1.31449 & -1.32409 & 0.4856\\
+f1-s1701-free-rppo-credit & 423936 & 122 & 2.8356 & 0.230196 & -1.32409 & 0.03748\\
+f1-s1701-free-rppo-fit & 940032 & 290 & 3.20124 & 0.830752 & -1.32409 & 0.02094\\
+f1-s1701-free-rppo-prior & 301056 & 82 & -1.31221 & -1.31253 & -1.32409 & 0.7023\\
+f1-s1701-library-ppo-credit & 301056 & 82 & 1.56769 & 1.33912 & 1.21721 & 1\\
+f1-s1701-library-ppo-fit & 307200 & 84 & 1.56773 & 1.31312 & 1.21721 & 0.9998\\
+f1-s1701-library-ppo-prior & 307200 & 84 & 1.56773 & 1.31312 & 1.21721 & 0.9998\\
+f1-s1701-library-rppo-credit & 301056 & 82 & 1.56769 & 1.46356 & 1.21721 & 1\\
+f1-s1701-library-rppo-fit & 301056 & 82 & 1.56769 & 1.29025 & 1.21721 & 1\\
+f1-s1701-library-rppo-prior & 301056 & 82 & 1.56769 & 1.29025 & 1.21721 & 1\\
+f1-s1701-matched-ppo-credit & 466944 & 136 & 2.10816 & 0.263316 & -1.19315 & 0.05842\\
+f1-s1701-matched-ppo-fit & 657408 & 198 & 1.6619 & 0.328941 & -1.19315 & 0.06847\\
+f1-s1701-matched-ppo-prior & 344064 & 96 & -1.03532 & -1.16667 & -1.19315 & 0.3231\\
+f1-s1701-matched-rppo-credit & 491520 & 144 & 2.09434 & 0.291474 & -1.19315 & 0.02198\\
+f1-s1701-matched-rppo-fit & 989184 & 306 & 2.69368 & 0.754256 & -1.19315 & 0.01131\\
+f1-s1701-matched-rppo-prior & 301056 & 82 & -0.988787 & -1.15272 & -1.19315 & 0.532\\
+f1-s1702-free-ppo-credit & 479232 & 140 & 2.70673 & 0.235826 & -1.31204 & 0.1723\\
+f1-s1702-free-ppo-fit & 497664 & 146 & 2.32696 & 0.0606949 & -1.31204 & 0.1095\\
+f1-s1702-free-ppo-prior & 301056 & 82 & -1.32072 & -1.30759 & -1.31204 & 0.943\\
+f1-s1702-free-rppo-credit & 497664 & 146 & 2.61545 & 0.25391 & -1.31204 & 0.08941\\
+f1-s1702-free-rppo-fit & 638976 & 192 & 3.02392 & 0.400003 & -1.31204 & 0.0335\\
+f1-s1702-free-rppo-prior & 301056 & 82 & -1.22341 & -1.29501 & -1.31204 & 0.9014\\
+f1-s1702-library-ppo-credit & 301056 & 82 & 1.62333 & 1.30197 & 1.11367 & 1\\
+f1-s1702-library-ppo-fit & 301056 & 82 & 1.62319 & 1.1647 & 1.11367 & 0.9998\\
+f1-s1702-library-ppo-prior & 301056 & 82 & 1.62319 & 1.1647 & 1.11367 & 0.9998\\
+f1-s1702-library-rppo-credit & 301056 & 82 & 1.43659 & 1.39607 & 1.11367 & 1\\
+f1-s1702-library-rppo-fit & 368640 & 104 & 1.62333 & 1.36768 & 1.11367 & 1\\
+f1-s1702-library-rppo-prior & 368640 & 104 & 1.62333 & 1.36768 & 1.11367 & 1\\
+f1-s1702-matched-ppo-credit & 368640 & 104 & 1.42448 & 0.0436033 & -1.17059 & 0.07559\\
+f1-s1702-matched-ppo-fit & 466944 & 136 & 1.08114 & 0.0519275 & -1.17059 & 0.08689\\
+f1-s1702-matched-ppo-prior & 307200 & 84 & -1.18565 & -1.17167 & -1.17059 & 0.1625\\
+f1-s1702-matched-rppo-credit & 509952 & 150 & 1.98412 & 0.235804 & -1.17059 & 0.06679\\
+f1-s1702-matched-rppo-fit & 405504 & 116 & 1.13483 & 0.0947473 & -1.17059 & 0.02973\\
+f1-s1702-matched-rppo-prior & 356352 & 100 & -0.732029 & -1.14614 & -1.17059 & 0.376\\
+\end{tabular}\end{center}
+\clearpage\section*{Validation policies --- fold 0}
+Original fits and validation-only prior and credit diagnostics. D and S denote deterministic and sampled gain. R is the matched random baseline. Modal is the fraction of deterministic weeks using the most frequent template. Checkpoint selection used validation performance. Compare within action space only.
+\begin{center}\scriptsize\begin{tabular}{lrrrrrr}
+Cell & Decisions & Selected batch & D & S & R & Modal\\ \hline
+f0-s1701-free-ppo-credit & 368640 & 104 & 2.32946 & 6.08755 & 2.2265 & 0.2577\\
+f0-s1701-free-ppo-fit & 331776 & 92 & 1.3732 & 5.92819 & 2.2265 & 0.2446\\
+f0-s1701-free-ppo-prior & 528384 & 156 & 6.39109 & 4.64151 & 2.2265 & 0.7963\\
+f0-s1701-free-rppo-credit & 546816 & 162 & 4.53109 & 7.68373 & 2.2265 & 0.1018\\
+f0-s1701-free-rppo-fit & 411648 & 118 & 2.18668 & 6.53105 & 2.2265 & 0.06198\\
+f0-s1701-free-rppo-prior & 436224 & 126 & 6.96902 & 4.46081 & 2.2265 & 0.531\\
+f0-s1701-library-ppo-credit & 301056 & 82 & 4.12656 & 4.26235 & 2.37374 & 1\\
+f0-s1701-library-ppo-fit & 301056 & 82 & 4.12656 & 4.09994 & 2.37374 & 1\\
+f0-s1701-library-ppo-prior & 301056 & 82 & 4.12656 & 4.09994 & 2.37374 & 1\\
+f0-s1701-library-rppo-credit & 540672 & 160 & 4.72994 & 4.68423 & 2.37374 & 0.8658\\
+f0-s1701-library-rppo-fit & 301056 & 82 & 4.12656 & 4.09018 & 2.37374 & 1\\
+f0-s1701-library-rppo-prior & 301056 & 82 & 4.12656 & 4.09018 & 2.37374 & 1\\
+f0-s1701-matched-ppo-credit & 307200 & 84 & 2.87852 & 5.98602 & 5.1169 & 0.2881\\
+f0-s1701-matched-ppo-fit & 847872 & 260 & 9.0303 & 8.26272 & 5.1169 & 0.1552\\
+f0-s1701-matched-ppo-prior & 301056 & 82 & 7.00962 & 5.9312 & 5.1169 & 0.3139\\
+f0-s1701-matched-rppo-credit & 325632 & 90 & 2.95685 & 6.29224 & 5.1169 & 0.1887\\
+f0-s1701-matched-rppo-fit & 356352 & 100 & 2.88099 & 6.32997 & 5.1169 & 0.1974\\
+f0-s1701-matched-rppo-prior & 325632 & 90 & 6.88113 & 5.828 & 5.1169 & 0.5741\\
+f0-s1702-free-ppo-credit & 344064 & 96 & 1.6501 & 5.99343 & 2.36713 & 0.2289\\
+f0-s1702-free-ppo-fit & 405504 & 116 & 1.75994 & 6.54428 & 2.36713 & 0.1734\\
+f0-s1702-free-ppo-prior & 503808 & 148 & 7.48626 & 4.27946 & 2.36713 & 0.6196\\
+f0-s1702-free-rppo-credit & 301056 & 82 & 1.99037 & 6.25526 & 2.36713 & 0.1493\\
+f0-s1702-free-rppo-fit & 362496 & 102 & 2.14531 & 6.43143 & 2.36713 & 0.09694\\
+f0-s1702-free-rppo-prior & 319488 & 88 & 6.0049 & 3.37578 & 2.36713 & 0.3557\\
+f0-s1702-library-ppo-credit & 657408 & 198 & 4.79795 & 4.6065 & 2.26039 & 0.8844\\
+f0-s1702-library-ppo-fit & 356352 & 100 & 4.11474 & 4.08978 & 2.26039 & 0.9998\\
+f0-s1702-library-ppo-prior & 356352 & 100 & 4.11474 & 4.08978 & 2.26039 & 0.9998\\
+f0-s1702-library-rppo-credit & 829440 & 254 & 4.8079 & 4.70931 & 2.26039 & 0.6683\\
+f0-s1702-library-rppo-fit & 301056 & 82 & 4.11469 & 4.09656 & 2.26039 & 1\\
+f0-s1702-library-rppo-prior & 301056 & 82 & 4.11469 & 4.09656 & 2.26039 & 1\\
+f0-s1702-matched-ppo-credit & 503808 & 148 & 2.87739 & 7.12332 & 5.54796 & 0.1405\\
+f0-s1702-matched-ppo-fit & 479232 & 140 & 6.87126 & 7.25832 & 5.54796 & 0.1233\\
+f0-s1702-matched-ppo-prior & 307200 & 84 & 6.11074 & 6.14381 & 5.54796 & 0.8562\\
+f0-s1702-matched-rppo-credit & 387072 & 110 & 2.59568 & 6.69044 & 5.54796 & 0.1876\\
+f0-s1702-matched-rppo-fit & 423936 & 122 & 4.28817 & 7.02005 & 5.54796 & 0.1725\\
+f0-s1702-matched-rppo-prior & 307200 & 84 & 7.4963 & 6.47435 & 5.54796 & 0.3685\\
+\end{tabular}\end{center}
+\end{document}
