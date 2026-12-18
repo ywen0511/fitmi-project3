@@ -63,7 +63,10 @@ class Statistical:
                 np.log1p(clock),((dow[:,None]+day)%7)/6,between,within,self.pop,lag-within,within-self.pop,
                 duration*(lag-self.pop),loggap*(lag-self.pop),duration*between),2)
             x=np.concatenate([features,np.broadcast_to(self.design,(b,10,20))],2)
-            raw=predict(m,x.reshape(-1,36)).reshape(b,10)
+            if m["id"]==3 and b>=64:
+                from .tree_inference import evaluate
+                raw=evaluate(x.reshape(-1,36),m).reshape(b,10)
+            else:raw=predict(m,x.reshape(-1,36)).reshape(b,10)
             if m['id']!=2:return raw,raw
             a,c,d,e,f=stats.T
             det=a*d-c*c
