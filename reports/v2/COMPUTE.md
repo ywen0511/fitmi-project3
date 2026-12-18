@@ -179,6 +179,7 @@ Elapsed time includes initialization. CUDA time measures process access only. De
 | [f0-s1701-t7-fork](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f0-s1701-t7-fork) | 8602.63 | 2.38880 | 3816 | 21.9 | 265 | 8780 | 327 | 187056 | - | - | - |
 | [f0-s1701-t8-feedback](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f0-s1701-t8-feedback) | 6500.35 | 1.80514 | 2026 | 54.8 | 3193 | 2558 | 2598 | 2660352 | - | - | - |
 | [f0-s1701-t8-fit](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f0-s1701-t8-fit) | 563.44 | 0.15603 | 258 | 27.3 | 8675 | 2368 | 1886 | 22602603 | 41 | 31 | 142158 |
+| [f0-s1701-t8-fork](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f0-s1701-t8-fork) | 48911.01 | 13.57024 | 16200 | 42.2 | 3193 | 17757 | 327 | 187056 | - | - | - |
 | [f0-s1701-t9-feedback](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f0-s1701-t9-feedback) | 1632.50 | 0.45296 | 678 | 13.2 | 34 | 2316 | 2598 | 2660352 | - | - | - |
 | [f0-s1701-t9-fit](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f0-s1701-t9-fit) | 649.24 | 0.17984 | 315 | 11.8 | 114 | 2165 | 7154 | 27012867 | 49 | 39 | 41730 |
 | [f0-s1701-t9-fork](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f0-s1701-t9-fork) | 10679.56 | 2.96577 | 4740 | 12.9 | 34 | 7582 | 327 | 187056 | - | - | - |
@@ -230,6 +231,7 @@ Elapsed time includes initialization. CUDA time measures process access only. De
 | [f0-s1702-t8-fit](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f0-s1702-t8-fit) | 642.73 | 0.17807 | 297 | 19.7 | 8675 | 2327 | 2162 | 25910301 | 47 | 37 | 142158 |
 | [f0-s1702-t9-feedback](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f0-s1702-t9-feedback) | 1642.42 | 0.45570 | 684 | 19.1 | 34 | 2316 | 2598 | 2660352 | - | - | - |
 | [f0-s1702-t9-fit](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f0-s1702-t9-fit) | 376.12 | 0.10360 | 181 | 14.9 | 114 | 2164 | 4088 | 15435924 | 28 | 18 | 41730 |
+| [f0-s1702-t9-fork](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f0-s1702-t9-fork) | 11757.96 | 3.26529 | 5125 | 10.3 | 34 | 7581 | 327 | 187056 | - | - | - |
 | [f0-s1703-t0-fit](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f0-s1703-t0-fit) | 833.17 | 0.00000 | 0 | - | - | 1568 | 3600 | 1984618800 | - | 750 | - |
 | [f0-s1703-t1-feedback](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f0-s1703-t1-feedback) | 5818.06 | 0.00000 | 0 | - | - | 1356 | 2598 | 2660352 | - | - | - |
 | [f0-s1703-t1-fit](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f0-s1703-t1-fit) | 772.77 | 0.00000 | 0 | - | - | 1555 | 3600 | 1984618800 | - | 650 | - |
@@ -285,7 +287,6 @@ Elapsed time includes initialization. CUDA time measures process access only. De
 | [f1-s1701-t7-feedback](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1701-t7-feedback) | 1206.16 | 0.33450 | 544 | 18.1 | 265 | 2356 | 2601 | 2663424 | - | - | - |
 | [f1-s1701-t7-fit](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1701-t7-fit) | 135.49 | 0.03714 | 65 | 5.6 | 453 | 2208 | 2310 | 8705250 | 15 | 5 | 76418 |
 | [f1-s1701-t7-fork](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1701-t7-fork) | 8518.38 | 2.36540 | 3817 | 37.3 | 265 | 8852 | 330 | 187272 | - | - | - |
-| [f1-s1701-t8-feedback](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1701-t8-feedback) | 6550.18 | 1.81896 | 2031 | 42.9 | 3193 | 2566 | 2601 | 2663424 | - | - | - |
 | [f1-s1701-t8-fit](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1701-t8-fit) | 546.12 | 0.15120 | 248 | 17.9 | 8675 | 2380 | 1645 | 20312250 | 35 | 25 | 142158 |
 | [f1-s1701-t9-feedback](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1701-t9-feedback) | 1585.94 | 0.44000 | 657 | 14.2 | 34 | 2325 | 2601 | 2663424 | - | - | - |
 | [f1-s1701-t9-fit](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1701-t9-fit) | 187.93 | 0.05168 | 90 | 9.7 | 116 | 2173 | 1848 | 6964200 | 12 | 2 | 41730 |
@@ -335,7 +336,6 @@ Elapsed time includes initialization. CUDA time measures process access only. De
 | [f1-s1702-t7-feedback](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1702-t7-feedback) | 1211.80 | 0.33607 | 550 | 31.8 | 265 | 2357 | 2601 | 2663424 | - | - | - |
 | [f1-s1702-t7-fit](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1702-t7-fit) | 148.51 | 0.04077 | 72 | 13.8 | 453 | 2208 | 2772 | 10446300 | 18 | 8 | 76418 |
 | [f1-s1702-t7-fork](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1702-t7-fork) | 8730.02 | 2.42417 | 3880 | 29.4 | 265 | 8853 | 330 | 187272 | - | - | - |
-| [f1-s1702-t8-feedback](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1702-t8-feedback) | 6565.88 | 1.82334 | 2032 | 32.8 | 3193 | 2566 | 2601 | 2663424 | - | - | - |
 | [f1-s1702-t8-fit](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1702-t8-fit) | 648.29 | 0.17960 | 299 | 17.6 | 8675 | 2337 | 2162 | 26696100 | 46 | 36 | 142158 |
 | [f1-s1702-t9-feedback](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1702-t9-feedback) | 1573.48 | 0.43657 | 649 | 16.5 | 34 | 2325 | 2601 | 2663424 | - | - | - |
 | [f1-s1702-t9-fit](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1702-t9-fit) | 179.72 | 0.04938 | 86 | 11.7 | 116 | 2172 | 1848 | 6964200 | 12 | 2 | 41730 |
@@ -345,11 +345,17 @@ Elapsed time includes initialization. CUDA time measures process access only. De
 | [f1-s1703-t1-fit](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1703-t1-fit) | 781.33 | 0.00000 | 0 | - | - | 1591 | 3600 | 2089260000 | - | 50 | - |
 | [f1-s1703-t2-feedback](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1703-t2-feedback) | 4840.29 | 0.00000 | 0 | - | - | 1360 | 2601 | 2663424 | - | - | - |
 | [f1-s1703-t2-fit](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1703-t2-fit) | 701.36 | 0.00000 | 0 | - | - | 1550 | 3600 | 2089260000 | - | 50 | - |
+| [f1-s1703-t3-fit](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1703-t3-fit) | 1053.35 | 0.29088 | 473 | 31.6 | 16274 | 5461 | 4466 | 16830150 | 29 | 19 | 58626 |
+| [f1-s1703-t4-feedback](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1703-t4-feedback) | 1022.73 | 0.28278 | 416 | 12.5 | 497 | 2644 | 2601 | 2663424 | - | - | - |
 | [f1-s1703-t4-fit](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1703-t4-fit) | 165.15 | 0.04479 | 78 | 11.9 | 590 | 2888 | 4466 | 16830150 | 29 | 19 | 58626 |
 | [f1-s1703-t5-feedback](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1703-t5-feedback) | 5987.76 | 0.00000 | 0 | - | - | 1363 | 2601 | 2663424 | - | - | - |
 | [f1-s1703-t5-fit](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1703-t5-fit) | 716.71 | 0.00000 | 0 | - | - | 2220 | 300 | 580350 | - | - | - |
+| [f1-s1703-t6-feedback](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1703-t6-feedback) | 528.12 | 0.14591 | 248 | 19.0 | 31 | 2291 | 2601 | 2663424 | - | - | - |
 | [f1-s1703-t6-fit](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1703-t6-fit) | 109.81 | 0.03002 | 53 | 14.0 | 67 | 2148 | 4466 | 16830150 | 29 | 19 | 33410 |
+| [f1-s1703-t7-feedback](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1703-t7-feedback) | 1190.54 | 0.33019 | 526 | 43.9 | 265 | 2357 | 2601 | 2663424 | - | - | - |
 | [f1-s1703-t7-fit](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1703-t7-fit) | 138.58 | 0.03801 | 67 | 12.8 | 453 | 2208 | 2618 | 9865950 | 17 | 7 | 76418 |
+| [f1-s1703-t8-fit](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1703-t8-fit) | 599.54 | 0.16606 | 279 | 16.9 | 8675 | 2337 | 2021 | 24955050 | 43 | 33 | 142158 |
+| [f1-s1703-t9-fit](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1703-t9-fit) | 392.09 | 0.10840 | 191 | 15.5 | 116 | 2173 | 4466 | 16830150 | 29 | 19 | 41730 |
 | [f1-world-alternate](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-world-alternate) | 139.49 | 0.03805 | 67 | 15.2 | 453 | 2287 | 2422 | 9237480 | 14 | 4 | 76418 |
 | [f1-world-disjoint](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-world-disjoint) | 1181.76 | 0.03925 | 69 | 15.3 | 57 | 2345 | 11752 | 2106454824 | - | - | - |
 | [f1-world-primary](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-world-primary) | 91.89 | 0.02483 | 44 | 7.0 | 69 | 2225 | 3114 | 11876760 | 18 | 8 | 33410 |
