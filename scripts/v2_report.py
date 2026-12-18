@@ -39,7 +39,7 @@ def report():
             science='upstream or component evidence unresolved'
         if phase!='excluded' and model in (12,13,14,21) and key!='posterior' and not key.startswith('nuts-'):
             science='posterior unsupported for adaptive claims'
-        if (REC/(key+'.verified')).exists():
+        if phase=='complete' and (REC/(key+'.verified')).exists():
             receipt=read(REC/(key+'.verified'))
             assert r['commit']==receipt['commit'] and r['hash']==digest(restored(key))
             integrity='restored'
