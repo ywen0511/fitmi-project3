@@ -99,3 +99,11 @@ def registered():
         from .folds import jobs_for
         jobs.update(jobs_for(json.loads((DIR/'expanded.json').read_text()),jobs['selection']))
     return jobs
+
+
+# Immutable releases from a rejected replay remain addressable at their original tags.
+def release_key(key):
+    return key+'-det2' if key=='f1-s1702-t8-feedback' else key
+
+def stage_name(key):
+    return RUN+'-'+release_key(key)

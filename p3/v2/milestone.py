@@ -3,7 +3,7 @@ import json,os,sys,subprocess,tempfile,time,copy
 from pathlib import Path
 import torch
 import numpy as np
-from .grid import CFG,ROOT,DIR,RUN,sha
+from .grid import stage_name,CFG,ROOT,DIR,RUN,sha
 from .runtime import load,digest
 from .data import Cohort
 from .recurrent import Recurrent
@@ -13,7 +13,7 @@ from .loop import Tracker,trajectory,pack,EQUAL
 from .planner import fixtures
 
 def restored(key):
-    return Path(os.environ['V2_ROOT'])/'restored'/(RUN+'-'+key)/'jobs/0/state.pt'
+    return Path(os.environ['V2_ROOT'])/'restored'/(stage_name(key))/'jobs/0/state.pt'
 
 def checker(expected,trace,path,locked):
     assert locked==dict(count=len(expected),digest=sha(expected))

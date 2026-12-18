@@ -33,6 +33,8 @@ def priority(k):
     elif stage in ('conditional','updated','frozen','history'):cost=1
     elif stage=='fork':cost=7
     else:cost=6
+    if r.get('slot')==8 and stage in ('fit','feedback','fork'):
+        return 1700,-r.get('fold',1),cost,k
     return r.get('seed',1701),-r.get('fold',1),cost,k
 
 def queue(mode):

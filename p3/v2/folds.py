@@ -1,5 +1,5 @@
 """Expand the locked slots after verified selection, and guard all holdout transitions."""
-from .grid import DIR,CFG,NEURAL,RUN,expand,sha
+from .grid import stage_name,DIR,CFG,NEURAL,RUN,expand,sha
 from .rescore import check
 from .data import Cohort
 from .runtime import load,digest
@@ -61,7 +61,7 @@ def jobs_for(grid,base):
         if diagnostic and r.get('slot')==0:
             gpu=True
             deps.append(f'f{fold}-world-alternate')
-        out[key]=dict(base,id=key,stage=RUN+'-'+key,kind='fold',seed=seed,model=m or 0,
+        out[key]=dict(base,id=key,stage=stage_name(key),kind='fold',seed=seed,model=m or 0,
                        dependencies=deps,settings=r,gpu=gpu,access=access,config=sha([base['config'],r]),
                        status='excluded' if r['exclusion'] else 'planned')
     check(all(set(v['dependencies'])<=set(grid)|{'selection'} for v in out.values()),'unregistered prerequisite')
@@ -69,6 +69,11 @@ def jobs_for(grid,base):
 
 def authorize(job):
     """Read only paired lock digests. Neither trainer browses the other fold's scores."""
+    if job['model']==9 and ((job['id'].startswith('f1-s1702-') or '-s1703-' in job['id']) and job['settings']['stage'] in ('feedback','fork') or job['access']=='holdout'):
+        # Configure upstream Mamba before the first lazy import, for both execution and replay.
+        os.environ.update(MAMBA_DETERMINISTIC='1',TRITON_CACHE_AUTOTUNING='0')
+        for suffix in ('M','N','K','DSTATE'):
+            os.environ.pop('TRITON_AUTOTUNE_BLOCK_SIZE_'+suffix,None)
     specs=json.loads((DIR/'expanded.json').read_text())
     check(specs[job['id']]==job['settings'] and not job['settings']['exclusion'],'unassigned slot')
     from .selection import receipt

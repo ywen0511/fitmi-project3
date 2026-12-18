@@ -1,7 +1,7 @@
 """Generate public aggregate-only progress from records and authenticated restorations."""
 from pathlib import Path
 import os,json,collections,time,datetime
-from p3.v2.grid import ROOT,DIR,CFG,NAMES,RUN,registered,expand
+from p3.v2.grid import release_key,ROOT,DIR,CFG,NAMES,RUN,registered,expand
 from p3.v2.runtime import load,digest
 from p3.v2.milestone import restored
 
@@ -53,7 +53,7 @@ def report():
             samples=data.get('telemetry',[])
             mean=round(sum(s[1] for s in samples)/len(samples),1) if samples else '-'
             peak=round(p['gpu_peak']/2**20) if p['gpu_peak'] else '-'
-            delivery.append(f"| [{key}]({link+key}) | {p['seconds']:.2f} | {p['gpu_hours']:.5f} | {len(samples)} | {mean} | {peak} | {p['ram_peak_kib']//1024} | {p['steps']} | {p['examples']} | {data.get('epoch','-')} | {data.get('selected','-')} | {data.get('parameters','-')} |")
+            delivery.append(f"| [{key}]({link+release_key(key)}) | {p['seconds']:.2f} | {p['gpu_hours']:.5f} | {len(samples)} | {mean} | {peak} | {p['ram_peak_kib']//1024} | {p['steps']} | {p['examples']} | {data.get('epoch','-')} | {data.get('selected','-')} | {data.get('parameters','-')} |")
             if key.startswith("nuts-") and (OUT/'POSTERIOR.md').exists() and 'combined diagnostic failed' in (OUT/'POSTERIOR.md').read_text():
                 science='combined chains failed convergence'
             if key=="posterior" and not v["accepted"]:science="failed convergence";replay="failed, undefined tail ESS"
@@ -66,7 +66,7 @@ def report():
                 elif key.startswith('fixed-') and not proof['result']['feedback']['passed']:science='nonresponsive on locked probes'
                 if key.startswith('fixed-') and proof['result'].get('stable'):
                     f=v['feedback']
-                    probe.append(f"| [{NAMES[jobs[key]['model']-1]}]({link+key}) | {f['responsive']} | {proof['result']['repeated']} | {f['span'][2]:.6g} | {f['max_span']:.6g} | {f['rank_changes']} | {f['action_changes']} |")
+                    probe.append(f"| [{NAMES[jobs[key]['model']-1]}]({link+release_key(key)}) | {f['responsive']} | {proof['result']['repeated']} | {f['span'][2]:.6g} | {f['max_span']:.6g} | {f['rank_changes']} | {f['action_changes']} |")
         titles.append(f'| {key} | {phase} | {integrity} | {replay} | {science} | — |')
     slots=read(DIR/'expanded.json') or expand([None]*5)
     for k in (k for k in slots if k not in jobs):titles.append(f'| {k} | planned | — | — | pending | — |')
@@ -129,7 +129,7 @@ def gate():
         assert len(rows)==v['probes']==384
         difference=max(np.max(np.abs(np.subtract(r[name],r['replay_'+name]))) for r in rows for name in ('high','low'))
         summary.append(f"| {role} | {len(rows)} | {v['responsive']} | {v['rank_changes']} | {v['action_changes']} | {v['span'][2]:.7g} | {v['max_span']:.7g} | {difference:.7g} | 0 |")
-        hashes.append(f"- [{role}]({link+key}) `{proof}`")
+        hashes.append(f"- [{role}]({link+release_key(key)}) `{proof}`")
     f=s['metrics']['fixtures']
     summary+=['',f"The positive fixture reversed the preferred task with span {f['positive']['span']:.7g}. The null and the deliberately restored V1 common offset both left the allocation unchanged, with spans {f['null']['span']:.7g} and {f['shortcut']['span']:.7g}. The checker rejected the common offset. All three fixture outcomes matched their specification.",
         '', 'Each probe varies one revealed response at weeks 2, 12 or 22. The span measures the largest change in a pairwise comparison among 64 first-round candidates. Zero checks failed on replay, withheld updates or private-input perturbations. Rank changes include small numerical differences. Responsiveness requires a span exceeding ten times the locked tolerance. Multiple probes come from each person.',

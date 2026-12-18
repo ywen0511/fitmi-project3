@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from p3.recovery import Recovery,digest
-from .grid import CFG,ROOT,RUN
+from .grid import stage_name,CFG,ROOT,RUN
 from .devices import alone
 
 
@@ -124,7 +124,7 @@ def load(key,restored=False):
     base=Path(os.environ['V2_ROOT'])
     r=json.loads((base/'records'/(key+'.json')).read_text())
     assert r['status']=='complete'
-    stage=RUN+'-'+key
+    stage=stage_name(key)
     src=base/'restored'/stage if restored else base/'revisions'/r['commit']/'runs'/stage/'export'
     p=src/'jobs/0/state.pt'
     assert digest(p)==r['hash']
