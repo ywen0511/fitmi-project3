@@ -21,3 +21,9 @@ The first fold 1 Transformer replay at seed 1701 failed the state comparison. Hi
 ## Parallel tree inference on 18 December
 
 The tree planner evaluates many independent rows. Subsequent worker revisions distribute blocks of 128 rows over up to 12 CPU threads. Within each prediction, every split, threshold, float conversion and tree accumulation retains the serial order. Training and the original verifier reference remain available. The command `"$UCB_PYTHON" scripts/v2_tree_check.py` compared the serial and parallel predictions from the two restored boosting fits at seed 1701. All 17,920 predictions matched bit for bit on generated feature matrices. A 5,120-row batch took about 2.4 milliseconds in parallel and 24 to 25 milliseconds serially on this host. This measures tree inference alone. Existing workers retain their pinned revision.
+
+## Mamba-2 repeatability, 18 December
+
+Fold 0 seed 1701 and fold 1 seed 1702 each had an exact module fingerprint mismatch during independent feedback replay. Two subsequent full verification runs for fold 0 seed 1701 passed unchanged. A passing repeat does not resolve intermittent drift. Treat cross-process repeatability as unresolved and withhold adaptive acceptance for affected fits.
+
+Fold 1 seed 1701 also stopped on attempt four of its day-182 continuation. One of 512 objective comparisons in a branch exceeded the preset tolerance. The maximum absolute error was 0.000027164 and maximum relative error was 0.0000010324. We retained the failure under the original revision and authenticated generation 52 with 151 groups complete. A fresh-process retry uses the original checkpoint, ordered probes, worker and thresholds. A planned retry carries no scientific or verification credit. No test outcomes were accessed.
