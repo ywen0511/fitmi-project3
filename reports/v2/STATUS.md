@@ -4,6 +4,6 @@ The assignment and the dated study clock are recorded in [the run ledger](RUN_LE
 
 The input audit matched 1,207 people, 9,703 episodes, 840,274 measured rows and 987,978 visit-task rows. Fold 1 has 809 training, 199 validation, 199 test and 29 paired A cases. Fold 0 has 808 training, 199 validation, 200 test and 30 paired A cases. The reference suite passed after environment provisioning. The embedded feedback checker matched its assignment digest. Only a genuinely responsive fixture passed the paired check. A constant offset, missing probe, swapped fit and private-state leak were rejected. These are mechanical fixture results only.
 
-## Snapshot on 2026-12-19 05:42 UTC
+## Snapshot on 2026-12-19 07:50 UTC
 
-Of 1642 jobs including supplemental diagnostics, 389 finished, 389 passed encrypted restoration, 388 passed numerical replay, 7 running, 0 paused and 1126 planned. 0 currently have failed execution status. 1,514 downstream slots are assigned by the [selection report](SELECTION.md). The register records 120 exclusions. See [fold development](DEVELOPMENT.md), [Qwen recovery](RECOVERY.md), [acceptance](ACCEPTANCE.md), [screening](SCREENING.md), [release and compute accounting](COMPUTE.md) and the [ledger](RUN_LEDGER.md).
+Of 1642 jobs including supplemental diagnostics, 390 finished, 390 passed encrypted restoration, 388 passed numerical replay, 7 running, 0 paused and 1125 planned. 0 currently have failed execution status. 1,514 downstream slots are assigned by the [selection report](SELECTION.md). The register records 120 exclusions. See [fold development](DEVELOPMENT.md), [Qwen recovery](RECOVERY.md), [acceptance](ACCEPTANCE.md), [screening](SCREENING.md), [release and compute accounting](COMPUTE.md) and the [ledger](RUN_LEDGER.md).

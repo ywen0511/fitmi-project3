@@ -1557,7 +1557,7 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | f1-s1703-t5-feedback | complete | restored | replayed | pending | — |
 | f1-s1703-t5-fit | complete | restored | replayed | pending | — |
 | f1-s1703-t5-fixed | planned | pending | pending | pending | — |
-| f1-s1703-t5-fork | running | pending | pending | pending | — |
+| f1-s1703-t5-fork | complete | restored | pending | pending | — |
 | f1-s1703-t5-frozen | planned | pending | pending | pending | — |
 | f1-s1703-t5-history | planned | pending | pending | pending | — |
 | f1-s1703-t5-intervene | planned | pending | pending | pending | — |
@@ -1576,7 +1576,7 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | f1-s1703-t6-feedback | complete | restored | replayed | pending | — |
 | f1-s1703-t6-fit | complete | restored | replayed | pending | — |
 | f1-s1703-t6-fixed | planned | pending | pending | pending | — |
-| f1-s1703-t6-fork | planned | pending | pending | pending | — |
+| f1-s1703-t6-fork | running | pending | pending | pending | — |
 | f1-s1703-t6-frozen | planned | pending | pending | pending | — |
 | f1-s1703-t6-history | planned | pending | pending | pending | — |
 | f1-s1703-t6-intervene | planned | pending | pending | pending | — |
