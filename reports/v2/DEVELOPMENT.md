@@ -28,6 +28,7 @@ Each row is an authenticated restoration followed by numerical replay. Each fold
 | f0-s1703-t1-fit | p4d | 3600 | 650 | 772.770 | ELBO passed, posterior unsupported |
 | f0-s1703-t2-fit | p40 | 3600 | 200 | 672.246 | ELBO passed, posterior unsupported |
 | f0-s1703-t5-fit | boosting | 300 | — | 689.858 | validation reconstructed |
+| f0-s1703-t8-fit | mamba2 | 828 | 8 | 289.457 | small-batch check passed |
 | f0-world-alternate | transformer | 5244 | 28 | 315.217 | small-batch check passed |
 | f0-world-disjoint | P4C and primary rival | 10398 | — | 1102.189 | two training halves |
 | f0-world-primary | gru | 4830 | 25 | 132.528 | small-batch check passed |
@@ -102,6 +103,7 @@ The comparisons cover weeks 2, 12 and 22. They include warm and cold validation 
 | f1-s1701-t5-feedback | 2601 | 2584 | 0.00746927 | 2570 | 1255 | 105 | True |
 | f1-s1701-t6-feedback | 2601 | 2601 | 0.00802614 | 2601 | 7 | 105 | True |
 | f1-s1701-t7-feedback | 2601 | 2601 | 0.0122287 | 2601 | 1721 | 105 | True |
+| f1-s1701-t8-feedback | 2601 | 2601 | 0.0118717 | 2601 | 577 | 105 | True |
 | f1-s1701-t9-feedback | 2601 | 2601 | 0.0145295 | 2601 | 67 | 105 | True |
 | f1-s1702-t0-feedback | 2601 | 1482 | 0.000525173 | 1767 | 473 | 105 | True |
 | f1-s1702-t1-feedback | 2601 | 1123 | 0.000189039 | 1737 | 263 | 105 | True |
@@ -111,13 +113,18 @@ The comparisons cover weeks 2, 12 and 22. They include warm and cold validation 
 | f1-s1702-t5-feedback | 2601 | 2588 | 0.00746927 | 2564 | 1273 | 105 | True |
 | f1-s1702-t6-feedback | 2601 | 2601 | 0.0178172 | 2601 | 4 | 105 | True |
 | f1-s1702-t7-feedback | 2601 | 2601 | 0.00431919 | 2601 | 1012 | 105 | True |
+| f1-s1702-t8-feedback | 2601 | 2601 | 0.0156537 | 2601 | 121 | 105 | True |
 | f1-s1702-t9-feedback | 2601 | 2601 | 0.0267398 | 2601 | 110 | 105 | True |
+| f1-s1703-t0-feedback | 2601 | 1412 | 0.000362411 | 1801 | 462 | 105 | True |
 | f1-s1703-t1-feedback | 2601 | 1126 | 0.000193708 | 1725 | 270 | 105 | True |
 | f1-s1703-t2-feedback | 2601 | 1221 | 0.000185553 | 1532 | 159 | 105 | True |
+| f1-s1703-t3-feedback | 2601 | 2601 | 0.00842786 | 2601 | 1242 | 105 | True |
 | f1-s1703-t4-feedback | 2601 | 2601 | 0.240963 | 2601 | 1781 | 105 | True |
 | f1-s1703-t5-feedback | 2601 | 2589 | 0.00746927 | 2571 | 1259 | 105 | True |
 | f1-s1703-t6-feedback | 2601 | 2601 | 0.021876 | 2601 | 1969 | 105 | True |
 | f1-s1703-t7-feedback | 2601 | 2601 | 0.0177824 | 2601 | 1383 | 105 | True |
+| f1-s1703-t8-feedback | 2601 | 2601 | 0.0212285 | 2601 | 521 | 105 | True |
+| f1-s1703-t9-feedback | 2601 | 2601 | 0.0242749 | 2601 | 1803 | 105 | True |
 
 ## Paired development continuations
 
@@ -276,6 +283,10 @@ Validation results are limited to training diagnostics. The primary posterior fa
 | f1-s1702-matched-rppo-credit | 166 | 509952 | 1992 | 150 | 1.98412 | 0.235804 | -1.17059 | 0 | 0.06679 | False |
 | f1-s1702-matched-rppo-fit | 132 | 405504 | 1584 | 116 | 1.13483 | 0.0947473 | -1.17059 | 0 | 0.02973 | False |
 | f1-s1702-matched-rppo-prior | 116 | 356352 | 1392 | 100 | -0.732029 | -1.14614 | -1.17059 | 0 | 0.376 | False |
+| f1-s1703-free-ppo-fit | 170 | 522240 | 2040 | 154 | 2.89952 | 0.229765 | -1.32382 | 0 | 0.06595 | False |
+| f1-s1703-free-rppo-fit | 216 | 663552 | 2592 | 200 | 3.23373 | 0.522164 | -1.32382 | 0 | 0.02052 | False |
+| f1-s1703-library-ppo-fit | 104 | 319488 | 1248 | 88 | 1.7224 | 1.25195 | 1.18803 | 0 | 1 | False |
+| f1-s1703-library-rppo-fit | 110 | 337920 | 1320 | 94 | 1.32982 | 1.25221 | 1.18803 | 0 | 0.9294 | False |
 
 ## Optimization diagnostics
 
@@ -355,6 +366,10 @@ The statistics average all minibatch updates. The final column flags a modal wee
 | f1-s1702-matched-rppo-credit | duration | potential | 496117 | 0.007862 | 135.84 | 0.10842 | 0.33296 | False |
 | f1-s1702-matched-rppo-fit | duration | terminal | 496117 | 0.0089629 | 135.33 | 0.12539 | 0.36606 | False |
 | f1-s1702-matched-rppo-prior | uniform | terminal | 496117 | 0.0044921 | 39.776 | 0.051592 | 0.23996 | False |
+| f1-s1703-free-ppo-fit | duration | terminal | 440245 | 0.0065853 | 135.27 | 0.090957 | 0.56105 | False |
+| f1-s1703-free-rppo-fit | duration | terminal | 496117 | 0.010086 | 134.29 | 0.14075 | 0.34678 | False |
+| f1-s1703-library-ppo-fit | duration | terminal | 20041 | 0.00028584 | 2.0065 | 6.7817e-05 | 0.63852 | True |
+| f1-s1703-library-rppo-fit | duration | terminal | 75913 | 0.0013628 | 1.7981 | 0.0077553 | 0.57415 | False |
 
 ## Validation spending
 
@@ -578,3 +593,15 @@ Minutes are per week. Quantiles give the 5th, 25th, 50th, 75th and 95th percenti
 | f1-s1702-matched-rppo-prior | deterministic | 180.000 | 180 / 180 / 180 / 180 / 180 | 0.000 | 0 | 0 | 0.37605 | 57 | 80.9 / 7.7 / 4.4 / 3.1 / 1.6 / 1.7 / 0.2 / 0.4 / 0.1 / 0.0 |
 | f1-s1702-matched-rppo-prior | sampled | 180.000 | 180 / 180 / 180 / 180 / 180 | 0.000 | 0 | 0 | 0.00020938 | 4776 | 52.5 / 23.5 / 11.9 / 5.9 / 2.9 / 1.7 / 0.8 / 0.4 / 0.2 / 0.1 |
 | f1-s1702-matched-rppo-prior | random | 180.000 | 180 / 180 / 180 / 180 / 180 | 0.000 | 0 | 0 | 0.00020938 | 4776 | 49.9 / 25.0 / 12.5 / 6.3 / 3.2 / 1.7 / 0.8 / 0.4 / 0.2 / 0.1 |
+| f1-s1703-free-ppo-fit | deterministic | 62.409 | 55 / 59 / 63 / 66 / 68 | 117.591 | 0 | 0 | 0.065955 | 490 | 9.5 / 12.2 / 13.0 / 10.0 / 12.3 / 12.2 / 4.5 / 4.7 / 6.1 / 15.4 |
+| f1-s1703-free-ppo-fit | sampled | 174.507 | 152 / 176 / 180 / 180 / 180 | 5.493 | 0 | 0.02366 | 0.00020938 | 4776 | 9.9 / 11.3 / 10.0 / 9.7 / 10.8 / 11.3 / 8.9 / 9.4 / 9.5 / 9.2 |
+| f1-s1703-free-ppo-fit | random | 58.979 | 41 / 57 / 60 / 60 / 60 | 121.021 | 0.018007 | 0.99937 | 0.018007 | 3851 | 52.1 / 25.7 / 12.3 / 5.5 / 2.5 / 1.2 / 0.5 / 0.2 / 0.1 / 0.0 |
+| f1-s1703-free-rppo-fit | deterministic | 71.146 | 63 / 69 / 72 / 75 / 80 | 108.854 | 0 | 0 | 0.020519 | 1002 | 11.0 / 15.3 / 13.1 / 9.3 / 12.7 / 13.0 / 6.4 / 1.3 / 5.0 / 12.9 |
+| f1-s1703-free-rppo-fit | sampled | 174.161 | 151 / 174 / 180 / 180 / 180 | 5.839 | 0 | 0.017379 | 0.00020938 | 4776 | 9.7 / 12.3 / 10.5 / 9.6 / 10.3 / 11.1 / 8.9 / 9.1 / 9.2 / 9.3 |
+| f1-s1703-free-rppo-fit | random | 58.979 | 41 / 57 / 60 / 60 / 60 | 121.021 | 0.018007 | 0.99937 | 0.018007 | 3851 | 52.1 / 25.7 / 12.3 / 5.5 / 2.5 / 1.2 / 0.5 / 0.2 / 0.1 / 0.0 |
+| f1-s1703-library-ppo-fit | deterministic | 180.000 | 180 / 180 / 180 / 180 / 180 | 0.000 | 0 | 0 | 1 | 1 | 10.0 / 43.3 / 3.3 / 3.3 / 3.3 / 3.3 / 3.3 / 10.0 / 10.0 / 10.0 |
+| f1-s1703-library-ppo-fit | sampled | 180.000 | 180 / 180 / 180 / 180 / 180 | 0.000 | 0 | 0 | 0.24079 | 8 | 15.2 / 16.5 / 10.4 / 8.5 / 9.4 / 8.6 / 7.6 / 7.3 / 8.0 / 8.4 |
+| f1-s1703-library-ppo-fit | random | 180.000 | 180 / 180 / 180 / 180 / 180 | 0.000 | 0 | 0 | 0.13086 | 8 | 12.6 / 12.6 / 12.7 / 11.6 / 10.7 / 10.0 / 9.8 / 5.9 / 6.7 / 7.6 |
+| f1-s1703-library-rppo-fit | deterministic | 180.000 | 180 / 180 / 180 / 180 / 180 | 0.000 | 0 | 0 | 0.92944 | 2 | 10.0 / 12.4 / 9.5 / 9.5 / 9.5 / 9.5 / 9.5 / 10.0 / 10.0 / 10.0 |
+| f1-s1703-library-rppo-fit | sampled | 180.000 | 180 / 180 / 180 / 180 / 180 | 0.000 | 0 | 0 | 0.3861 | 8 | 12.7 / 15.7 / 10.4 / 8.9 / 9.1 / 9.7 / 8.5 / 8.0 / 8.4 / 8.7 |
+| f1-s1703-library-rppo-fit | random | 180.000 | 180 / 180 / 180 / 180 / 180 | 0.000 | 0 | 0 | 0.13086 | 8 | 12.6 / 12.6 / 12.7 / 11.6 / 10.7 / 10.0 / 9.8 / 5.9 / 6.7 / 7.6 |
