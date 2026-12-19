@@ -874,7 +874,7 @@ Execution, integrity, implementation validity and benefit are independent. A das
 | f0-s1703-t9-diverse | planned | pending | pending | pending | — |
 | f0-s1703-t9-explain | planned | pending | pending | pending | — |
 | f0-s1703-t9-feedback | planned | pending | pending | pending | — |
-| f0-s1703-t9-fit | complete | pending | pending | pending | — |
+| f0-s1703-t9-fit | complete | restored | pending | pending | — |
 | f0-s1703-t9-fixed | planned | pending | pending | pending | — |
 | f0-s1703-t9-fork | planned | pending | pending | pending | — |
 | f0-s1703-t9-frozen | planned | pending | pending | pending | — |
