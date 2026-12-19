@@ -27,7 +27,11 @@ Each row is an authenticated restoration followed by numerical replay. Each fold
 | f0-s1703-t0-fit | p4c | 3600 | 750 | 833.169 | ELBO passed, posterior unsupported |
 | f0-s1703-t1-fit | p4d | 3600 | 650 | 772.770 | ELBO passed, posterior unsupported |
 | f0-s1703-t2-fit | p40 | 3600 | 200 | 672.246 | ELBO passed, posterior unsupported |
+| f0-s1703-t3-fit | qwen3-8b | 6278 | 33 | 1044.519 | small-batch check passed |
+| f0-s1703-t4-fit | chronos2 | 3066 | 11 | 132.947 | small-batch check passed |
 | f0-s1703-t5-fit | boosting | 300 | — | 689.858 | validation reconstructed |
+| f0-s1703-t6-fit | gru | 5548 | 28 | 134.406 | small-batch check passed |
+| f0-s1703-t7-fit | transformer | 3796 | 16 | 195.000 | small-batch check passed |
 | f0-s1703-t8-fit | mamba2 | 828 | 8 | 289.457 | small-batch check passed |
 | f0-world-alternate | transformer | 5244 | 28 | 315.217 | small-batch check passed |
 | f0-world-disjoint | P4C and primary rival | 10398 | — | 1102.189 | two training halves |
@@ -208,6 +212,9 @@ These simulated interventions isolate response sensitivity. They do not estimate
 | f1-s1702-t9-fork | validation warm | 29 | 87 | 13 | -0.004127 [-0.013126, 0.0057361] | -0.0072275 [-0.027529, 0.011725] | 0.024434 [-0.0015888, 0.052745] |
 | f1-s1702-t9-fork | validation cold | 29 | 87 | 6 | -0.00047677 [-0.0047092, 0.0026789] | 0.0072928 [-0.022307, 0.037561] | 0.038386 [0.0024331, 0.080138] |
 | f1-s1702-t9-fork | training support | 809 | 2427 | 226 | 0.00028343 [-0.0016386, 0.0022071] | 0.011279 [0.0021343, 0.020425] | 0.024343 [0.014815, 0.034268] |
+| f1-s1703-t3-fork | validation warm | 29 | 87 | 67 | 5.1965e-05 [-0.048414, 0.056002] | -0.56332 [-0.70387, -0.43111] | -0.10049 [-0.26234, 0.047559] |
+| f1-s1703-t3-fork | validation cold | 29 | 87 | 70 | 0.0034419 [-0.068557, 0.0726] | -0.70491 [-0.86711, -0.5556] | -0.068605 [-0.25897, 0.11635] |
+| f1-s1703-t3-fork | training support | 809 | 2427 | 1751 | -0.012014 [-0.020426, -0.0039691] | -0.49453 [-0.52893, -0.46449] | -0.097384 [-0.12469, -0.068886] |
 | f1-s1703-t4-fork | validation warm | 29 | 87 | 73 | -0.021962 [-0.064439, 0.018795] | -0.34291 [-0.47854, -0.22046] | -0.12541 [-0.21814, -0.042727] |
 | f1-s1703-t4-fork | validation cold | 29 | 87 | 69 | -0.057509 [-0.12312, -0.0015005] | -0.3692 [-0.46913, -0.27247] | -0.12288 [-0.22841, -0.028596] |
 | f1-s1703-t4-fork | training support | 809 | 2427 | 2080 | -0.0032529 [-0.012839, 0.0055778] | -0.27806 [-0.31083, -0.24935] | -0.074068 [-0.096023, -0.052513] |
