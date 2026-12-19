@@ -114,6 +114,8 @@ def report():
     if (DIR/'expanded.json').exists():
         future=f"{len(slots):,} downstream slots are assigned by the [selection report](SELECTION.md). The register records {totals['excluded']} exclusions."
         status=status.replace('Scheduling still requires panel selection and the fold locks.','Panel selection has been committed. Test outcomes require the bilateral lock.')
+    if (DIR/"paired.lock").is_file():
+        status=status.replace("Neither fold has been released.","Both folds have locked selections.").replace("Test outcomes require the bilateral lock.","The bilateral lock is committed.")
     write('STATUS',[status,'','## Snapshot on '+date,'',f"Of {len(jobs)} jobs including supplemental diagnostics, {totals['complete']} finished, {totals['restored']} passed encrypted restoration, {totals['replayed']} passed numerical replay, {totals['running']} running, {totals['paused']} paused and {totals['planned']} planned. {totals['failed']} currently have failed execution status. {future} See [fold development](DEVELOPMENT.md), [Qwen recovery](RECOVERY.md), [acceptance](ACCEPTANCE.md), [screening](SCREENING.md), [release and compute accounting](COMPUTE.md) and the [ledger](RUN_LEDGER.md)."])
     print(totals)
 
