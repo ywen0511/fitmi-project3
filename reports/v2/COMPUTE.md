@@ -379,6 +379,7 @@ Elapsed time includes initialization. CUDA time measures process access only. De
 | [f1-s1703-t3-fit](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1703-t3-fit) | 1053.35 | 0.29088 | 473 | 31.6 | 16274 | 5461 | 4466 | 16830150 | 29 | 19 | 58626 |
 | [f1-s1703-t4-feedback](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1703-t4-feedback) | 1022.73 | 0.28278 | 416 | 12.5 | 497 | 2644 | 2601 | 2663424 | - | - | - |
 | [f1-s1703-t4-fit](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1703-t4-fit) | 165.15 | 0.04479 | 78 | 11.9 | 590 | 2888 | 4466 | 16830150 | 29 | 19 | 58626 |
+| [f1-s1703-t4-fork](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1703-t4-fork) | 5505.52 | 1.52759 | 2487 | 22.7 | 497 | 7994 | 330 | 187272 | - | - | - |
 | [f1-s1703-t5-feedback](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1703-t5-feedback) | 5987.76 | 0.00000 | 0 | - | - | 1363 | 2601 | 2663424 | - | - | - |
 | [f1-s1703-t5-fit](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1703-t5-fit) | 716.71 | 0.00000 | 0 | - | - | 2220 | 300 | 580350 | - | - | - |
 | [f1-s1703-t6-feedback](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1703-t6-feedback) | 528.12 | 0.14591 | 248 | 19.0 | 31 | 2291 | 2601 | 2663424 | - | - | - |
