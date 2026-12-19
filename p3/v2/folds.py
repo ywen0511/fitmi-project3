@@ -69,7 +69,7 @@ def jobs_for(grid,base):
 
 def authorize(job):
     """Read only paired lock digests. Neither trainer browses the other fold's scores."""
-    if job['model']==9 and ((job['id'].startswith(('f1-s1702-','f1-s1701-')) or '-s1703-' in job['id']) and job['settings']['stage'] in ('feedback','fork') or job['access']=='holdout'):
+    if job['model']==9 and ((job['id'].startswith(('f1-s1702-','f1-s1701-','f0-s1702-')) or '-s1703-' in job['id']) and job['settings']['stage'] in ('feedback','fork') or job['access']=='holdout'):
         # Configure upstream Mamba before the first lazy import, for both execution and replay.
         os.environ.update(MAMBA_DETERMINISTIC='1',TRITON_CACHE_AUTOTUNING='0')
         for suffix in ('M','N','K','DSTATE'):

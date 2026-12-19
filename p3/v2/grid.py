@@ -103,7 +103,7 @@ def registered():
 
 # Immutable releases from a rejected replay remain addressable at their original tags.
 def release_key(key):
-    return key+'-det2' if key in ('f1-s1702-t8-feedback','f1-s1701-t8-feedback','f1-s1701-t8-fork') else key
+    return key+'-det2' if key in ('f1-s1702-t8-feedback','f1-s1701-t8-feedback','f1-s1701-t8-fork','f0-s1702-t8-feedback','f0-s1702-t8-fork') else key
 
 def stage_name(key):
     return RUN+'-'+release_key(key)

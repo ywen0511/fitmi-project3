@@ -35,3 +35,7 @@ The [original fold 1 seed 1702 feedback evidence](https://github.com/ywen0511/fi
 ## Continuation replay, 18 December 2026
 
 Fold 1 seed 1701 Mamba-2 completed its fifth attempt. Two independent replay processes failed the weekly allocation comparison. The [original continuation](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1701-t8-fork) remains rejected. The [original feedback evidence](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f1-s1701-t8-feedback) passed its standalone replay. To keep both stages on identical kernels, we repeat both using the original fit, the entire locked probe set and a separate deterministic release lineage. The original execution and replay records remain archived. No holdout scores were available for this decision.
+
+## Fold 0 continuation replay, 19 December 2026
+
+The [original seed 1702 continuation](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f0-s1702-t8-fork) failed the weekly allocation replay. The [original feedback comparison](https://github.com/ywen0511/fitmi-project3/releases/tag/results-v2-20261217a-f0-s1702-t8-feedback) had passed its standalone replay. We archive both and repeat the paired stages in the deterministic lineage with the same fitted checkpoint and unchanged probes. The previous result remains rejected. The two fold 1 deterministic feedback repeats have passed replay. Their continuation results are still pending.
