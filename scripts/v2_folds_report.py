@@ -1,7 +1,7 @@
 """Public development statistics. No holdout data are read by this report."""
 import os,json
 from pathlib import Path
-from p3.v2.selection import receipt
+from p3.v2.aggregate_cache import memo,evidence as receipt,digest
 from p3.v2.grid import ROOT,registered,NAMES
 from p3.v2.runtime import load
 from p3.v2.milestone import restored
@@ -22,6 +22,19 @@ def report():
     import v2_validation_tables as tables
     updates,spending=tables.policy_tables()
     paths=tables.fork_table()
+    version=[digest(Path(__file__)),digest(Path(tables.__file__))]
+    def summarize(k,r,v):
+        paths,updates,spending,policies=[],[],[],[]
+        if r['stage']=='fork':
+            tables.forks(k,load(k,True),r,paths)
+        else:
+            s=load(k,True)
+            tables.policy(k,s,updates,spending)
+            a=s['validation']['deterministic']
+            y=s['validation']['sampled']
+            policies.append(f"| {k} | {v['rounds']} | {v['weeks']} | {v['updates']} | {v['selected']} | {a['gain'].mean():.6g} | {y['gain'].mean():.6g} | {s['random']['gain'].mean():.6g} | {a['accounting']['zero']:.4g} | {a['accounting']['modal']:.4g} | {v['provisional']} |")
+        return paths,updates,spending,policies
+
     for k,j in registered().items():
         if j.get('access')!='development' or not (b/(k+'.replayed')).is_file():continue
         r=j['settings'];result=receipt(k)
@@ -31,14 +44,10 @@ def report():
         if r['stage']=='feedback':
             q=v['feedback']
             feedback.append(f"| {k} | {q['probes']} | {q['responsive']} | {q['span'][2]:.6g} | {q['rank_changes']} | {q['action_changes']} | {result['repeated']} | {q['passed']} |")
-        elif 'method' in r and r['stage'] in ('fit','prior','credit'):
-            s=load(k,True)
-            tables.policy(k,s,updates,spending)
-            a=s['validation']['deterministic']
-            y=s['validation']['sampled']
-            policies.append(f"| {k} | {v['rounds']} | {v['weeks']} | {v['updates']} | {v['selected']} | {a['gain'].mean():.6g} | {y['gain'].mean():.6g} | {s['random']['gain'].mean():.6g} | {a['accounting']['zero']:.4g} | {a['accounting']['modal']:.4g} | {v['provisional']} |")
-        elif r['stage']=='fork':
-            tables.forks(k,load(k,True),r,paths)
+        elif r['stage']=='fork' or ('method' in r and r['stage'] in ('fit','prior','credit')):
+            summary=memo(restored(k),[version,r,v,result],lambda:summarize(k,r,v))
+            for target,entries in zip((paths,updates,spending,policies),summary):
+                target.extend(entries)
         elif r['stage']=='fit':
             if r.get('world')=='disjoint':
                 name='P4C and primary rival'

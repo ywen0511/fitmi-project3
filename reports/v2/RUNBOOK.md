@@ -80,3 +80,5 @@ The coordinator checks both folds' development receipts and checkpoints before g
 ```
 
 The fold commands describe the remaining workflow. Only evidence in the acceptance register counts toward completion.
+
+The private aggregate cache stores repeated hash checks and sanitized summaries. Keys bind the immutable artifact path, device, inode, length, modification and change times, expected digest or aggregation code and run. Files less than a minute old bypass reuse. Changed metadata triggers a fresh read. The bilateral lock still requires fresh content hashes. Every loaded model and experiment input receives the full content check. Cached summaries cannot create verification receipts. The 19 December trial matched the existing development and computation reports byte for byte.

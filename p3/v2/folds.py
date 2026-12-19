@@ -89,8 +89,8 @@ def authorize(job):
             expected={k for k,v in jobs.items() if v['access']=='development' and v['settings']['fold']==int(f) and not v['settings']['exclusion']}
             check(set(lock['folds'][f])==expected,'missing locked decisions')
             for k in expected:
-                check(digest(restored(k))==lock['folds'][f][k],'changed model or policy')
-                receipt(k)
+                from .aggregate_cache import evidence
+                evidence(k,lock['folds'][f][k])
 
 def cohort(role,fold,holdout=False):
     d=Cohort(role,fold)

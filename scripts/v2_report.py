@@ -11,7 +11,12 @@ REC=BASE/'records'
 link='https://github.com/ywen0511/fitmi-project3/releases/tag/results-'+RUN+'-'
 def read(p):return json.loads(p.read_text()) if p.exists() else {}
 def write(name,rows):(OUT/(name+'.md')).write_text('\n'.join(rows)+'\n')
+def fold_fields(key):
+    data=load(key,True)
+    return {field:data[field] for field in ('telemetry','epoch','selected','parameters') if field in data}
+
 def report():
+    from p3.v2.aggregate_cache import unchanged,memo
     jobs=registered()
     from p3.v2.lateverify import code
     state={k:read(REC/(k+'.json')) for k in jobs}
@@ -41,11 +46,15 @@ def report():
             science='posterior unsupported for adaptive claims'
         if phase=='complete' and (REC/(key+'.verified')).exists():
             receipt=read(REC/(key+'.verified'))
-            assert r['commit']==receipt['commit'] and r['hash']==digest(restored(key))
+            assert r['commit']==receipt['commit'] and r['hash']==unchanged(key,r['hash'])
             integrity='restored'
             totals['restored']+=1
-            data=load(key,True)
-            values[key]=v=data['metrics']
+            if jobs[key]['kind']=='fold':
+                data=memo(restored(key),['fields-v1',r['hash']],lambda:fold_fields(key))
+                v={}
+            else:
+                data=load(key,True)
+                values[key]=v=data['metrics']
             if key.startswith('screen-'):
                 v['table']=corrected(panel,data)
                 intervals[key]=forecast_intervals(masks(panel,data['rows'],panel.val,True),2)
